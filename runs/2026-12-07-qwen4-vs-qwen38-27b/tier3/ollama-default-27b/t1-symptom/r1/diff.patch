@@ -1,0 +1,79 @@
+diff --git a/_repro.py b/_repro.py
+new file mode 100644
+index 0000000..e80ca6f
+--- /dev/null
++++ b/_repro.py
+@@ -0,0 +1,11 @@
++from datetime import datetime, timezone
++from zoneinfo import ZoneInfo
++from orders.timeutil import local_date
++
++# Order placed 2026-12-08 01:00 IST. In UTC that is 2026-12-07 19:30.
++utc = datetime(2026, 12, 7, 19, 30, tzinfo=timezone.utc)
++correct = utc.astimezone(ZoneInfo("Asia/Kolkata")).date()
++buggy = local_date(utc, "Asia/Kolkata")
++print("UTC instant        :", utc)
++print("Correct IST date   :", correct, "  <- customer actually placed it on the 8th")
++print("local_date() gives :", buggy, "     <- BUG: shows the 7th (the day before)")
+diff --git a/orders/timeutil.py b/orders/timeutil.py
+index 4383f16..ebe113c 100644
+--- a/orders/timeutil.py
++++ b/orders/timeutil.py
+@@ -38,7 +38,7 @@ def to_local(dt: datetime, tz_name: str) -> datetime:
+ 
+ def local_date(dt: datetime, tz_name: str) -> date:
+     """The calendar date of `dt` as seen in `tz_name`."""
+-    return dt.astimezone(UTC).replace(tzinfo=ZoneInfo(tz_name)).date()
++    return to_local(dt, tz_name).date()
+ 
+ 
+ def month_key(dt: datetime) -> str:
+diff --git a/tests/test_formatting.py b/tests/test_formatting.py
+index 6d075ed..39f5ee5 100644
+--- a/tests/test_formatting.py
++++ b/tests/test_formatting.py
+@@ -43,3 +43,11 @@ class FormattingTests(unittest.TestCase):
+         out = order_detail(self.order, self.customer)
+         self.assertIn("2 x Thing (SKU-A)", out)
+         self.assertIn("Total: $45.00", out)
++
++    def test_date_shown_in_customer_timezone(self):
++        # India customer, order placed just after local midnight: the visible
++        # date must be the local date, not the UTC date a day earlier.
++        indian = customer(country="IN", tz="Asia/Kolkata")
++        placed = order(when=datetime(2026, 12, 7, 19, 30, tzinfo=timezone.utc))
++        self.assertEqual(order_row(placed, indian)["date"], "2026-12-08")
++        self.assertIn("Placed: 2026-12-08", order_detail(placed, indian))
+diff --git a/tests/test_timeutil.py b/tests/test_timeutil.py
+index 9849fc6..1287f8d 100644
+--- a/tests/test_timeutil.py
++++ b/tests/test_timeutil.py
+@@ -1,7 +1,7 @@
+ import unittest
+ from datetime import date, datetime, timezone
+ 
+-from orders.timeutil import add_business_days, days_between, format_timestamp, month_key, parse_date, parse_timestamp
++from orders.timeutil import add_business_days, days_between, format_timestamp, local_date, month_key, parse_date, parse_timestamp
+ 
+ 
+ class TimeutilTests(unittest.TestCase):
+@@ -35,3 +35,19 @@ class TimeutilTests(unittest.TestCase):
+         b = datetime(2026, 1, 11, 5, tzinfo=timezone.utc)
+         self.assertEqual(days_between(a, b), 10)
+         self.assertEqual(days_between(b, a), 10)
++
++    def test_local_date_positive_offset_crosses_midnight(self):
++        # 2026-12-07T19:30Z is 2026-12-08 01:00 IST: the local date is a day
++        # later than the UTC date (regression: India orders showed a day early).
++        utc = datetime(2026, 12, 7, 19, 30, tzinfo=timezone.utc)
++        self.assertEqual(local_date(utc, "Asia/Kolkata"), date(2026, 12, 8))
++
++    def test_local_date_negative_offset_crosses_midnight(self):
++        # 2026-12-08T02:00Z is 2026-12-07 21:00 New York: local date is a day
++        # earlier than the UTC date.
++        utc = datetime(2026, 12, 8, 2, 0, tzinfo=timezone.utc)
++        self.assertEqual(local_date(utc, "America/New_York"), date(2026, 12, 7))
++
++    def test_local_date_same_day_no_cross(self):
++        utc = datetime(2026, 12, 8, 12, 0, tzinfo=timezone.utc)
++        self.assertEqual(local_date(utc, "Asia/Kolkata"), date(2026, 12, 8))

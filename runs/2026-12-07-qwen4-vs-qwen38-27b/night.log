@@ -37,3 +37,5 @@
 01:37:01 tier3 ollama-default t8-speed r3
 01:53:40   PASS []
 01:53:41 tier3 ollama-default-27b t1-symptom r1
+01:59:27   PASS []
+01:59:27 tier3 ollama-default-27b t2-since r1
