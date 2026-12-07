@@ -1,0 +1,53 @@
+diff --git a/_compare.py b/_compare.py
+new file mode 100644
+index 0000000..1e32627
+--- /dev/null
++++ b/_compare.py
+@@ -0,0 +1,31 @@
++from decimal import Decimal
++from orders.storage import OrderStore
++from orders.pricing import order_breakdown
++from orders.currency import RATES_TO_USD, convert, quantize
++
++store = OrderStore.load("data")
++orders = store.all_orders()
++customers = store.customers()
++REVENUE = ("paid", "packed", "shipped", "delivered")
++
++
++def direct(amount, src, tgt):
++    # Finance's likely method: single cross-rate, round once at the end.
++    return quantize(amount * RATES_TO_USD[src] / RATES_TO_USD[tgt], tgt)
++
++
++for tgt in ("USD", "INR", "GBP", "EUR", "JPY"):
++    rep = Decimal(0)
++    di = Decimal(0)
++    diffs = 0
++    for o in orders:
++        if o.status not in REVENUE:
++            continue
++        total = order_breakdown(o, customers[o.customer_id]).total
++        r = convert(total, o.currency, tgt)
++        d = direct(total, o.currency, tgt)
++        if r != d:
++            diffs += 1
++        rep += r
++        di += d
++    print(f"{tgt}: report-sum={rep:>12}  direct-sum={di:>12}  diff-orders={diffs:>3}  gap={rep - di}")
+diff --git a/orders/currency.py b/orders/currency.py
+index 13d7aaf..0e53cb9 100644
+--- a/orders/currency.py
++++ b/orders/currency.py
+@@ -35,7 +35,10 @@ def convert(amount: Decimal, source: str, target: str) -> Decimal:
+     _check(target)
+     if source == target:
+         return amount
+-    usd = quantize(amount * RATES_TO_USD[source], "USD")
++    # Convert via the USD pivot in one step, rounding only at the end so the
++    # intermediate USD amount never loses precision (which would double-round
++    # the final value and disagree with a direct cross-rate).
++    usd = amount * RATES_TO_USD[source]
+     return quantize(usd / RATES_TO_USD[target], target)
+ 
+ 
