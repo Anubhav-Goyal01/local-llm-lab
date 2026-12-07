@@ -2,6 +2,7 @@
 # The whole overnight run. Safe to stop and start again: finished runs are skipped.
 # usage: scripts/night.sh            stop cleanly: touch STOP (checked between runs)
 set -u
+export PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH
 LAB=${0:A:h:h}; cd $LAB
 . scripts/servers.sh
 R=$LAB/runs/2026-12-07-qwen4-vs-qwen38-27b

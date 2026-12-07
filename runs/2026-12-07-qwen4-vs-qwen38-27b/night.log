@@ -66,3 +66,5 @@
 03:33:42 bench ollama-qwen4
 {"label": "ollama-qwen4", "ok": true, "median": {"ttft_s": 1.04, "prefill_tps": 1948.6, "decode_tps": 66.5, "completion_tokens": 500}, "error": null}
 03:34:26 bench ollama-qwen4-35b-a3b-q4_K_M
+{"label": "ollama-qwen4-35b-a3b-q4_K_M", "ok": true, "median": {"ttft_s": 2.14, "prefill_tps": 949.7, "decode_tps": 57.0, "completion_tokens": 500}, "error": null}
+03:35:15 STOP file found, exiting
