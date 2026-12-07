@@ -1,0 +1,6 @@
+*.gguf
+*.safetensors
+models-cache/
+.DS_Store
+__pycache__/
+.venv/
