@@ -16,3 +16,5 @@
 04:23:48 tier3 ollama-default-27b t5-tests r2
 04:30:37   PASS []
 04:30:37 tier3 ollama-default-27b t6-rounding r2
+04:44:50   PASS []
+04:44:50 tier3 ollama-default-27b t7-format r2

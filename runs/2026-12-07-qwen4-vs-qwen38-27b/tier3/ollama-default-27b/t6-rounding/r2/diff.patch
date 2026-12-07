@@ -1,0 +1,109 @@
+diff --git a/_compare.py b/_compare.py
+new file mode 100644
+index 0000000..9a3e59a
+--- /dev/null
++++ b/_compare.py
+@@ -0,0 +1,42 @@
++from decimal import Decimal
++from collections import defaultdict
++from orders.currency import convert, RATES_TO_USD, quantize
++from orders.storage import OrderStore
++from orders.pricing import order_breakdown
++
++s = OrderStore.load('data')
++orders = s.all_orders()
++custs = s.customers()
++REV = ('paid', 'packed', 'shipped', 'delivered')
++
++def per_order_total(o):
++    return order_breakdown(o, custs[o.customer_id]).total
++
++rev_orders = [o for o in orders if o.status in REV]
++
++rep_inr = sum((convert(per_order_total(o), o.currency, 'INR') for o in rev_orders), Decimal('0'))
++print('report-style INR total :', rep_inr)
++
++acc = Decimal('0')
++for o in rev_orders:
++    v = per_order_total(o) * RATES_TO_USD[o.currency] / RATES_TO_USD['INR']
++    acc += quantize(v, 'INR')
++print('direct single-step INR :', acc)
++print('diff (report-direct)   :', rep_inr - acc)
++
++native = defaultdict(Decimal)
++for o in rev_orders:
++    native[o.currency] += per_order_total(o)
++print('native totals:', dict(native))
++s2 = Decimal('0')
++for c, t in native.items():
++    s2 += convert(t, c, 'INR')
++print('convert-summed-INR     :', s2)
++
++big = Decimal('0')
++for o in rev_orders:
++    t = per_order_total(o)
++    via = convert(t, o.currency, 'INR')
++    direct_v = quantize(t * RATES_TO_USD[o.currency] / RATES_TO_USD['INR'], 'INR')
++    big = max(big, abs(via - direct_v))
++print('max per-order |diff|   :', big)
+diff --git a/_verify.py b/_verify.py
+new file mode 100644
+index 0000000..09bc715
+--- /dev/null
++++ b/_verify.py
+@@ -0,0 +1,36 @@
++from decimal import Decimal
++from collections import defaultdict
++from orders.currency import RATES_TO_USD, quantize
++from orders.storage import OrderStore
++from orders.pricing import order_breakdown
++
++s = OrderStore.load('data')
++orders = s.all_orders()
++custs = s.customers()
++REV = ('paid', 'packed', 'shipped', 'delivered')
++rev_orders = [o for o in orders if o.status in REV]
++totals = [order_breakdown(o, custs[o.customer_id]).total for o in rev_orders]
++
++def old_convert(amount, source, target):
++    if source == target:
++        return amount
++    usd = quantize(amount * RATES_TO_USD[source], "USD")
++    return quantize(usd / RATES_TO_USD[target], target)
++
++def new_convert(amount, source, target):
++    if source == target:
++        return amount
++    usd = amount * RATES_TO_USD[source] / RATES_TO_USD[target]
++    return quantize(usd, target)
++
++def direct(amount, source, target):
++    if source == target:
++        return amount
++    return quantize(amount * RATES_TO_USD[source] / RATES_TO_USD[target], target)
++
++for cur in ('USD', 'INR', 'GBP', 'EUR', 'JPY'):
++    old = sum((old_convert(t, o.currency, cur) for o, t in zip(rev_orders, totals)), Decimal('0'))
++    new = sum((new_convert(t, o.currency, cur) for o, t in zip(rev_orders, totals)), Decimal('0'))
++    d   = sum((direct(t, o.currency, cur) for o, t in zip(rev_orders, totals)), Decimal('0'))
++    same = 'SAME' if new == d else 'DIFF'
++    print(f'{cur:4} old={old}  new={new}  direct={d}  new_matches_direct={new == d}  old_unchanged_vs_new={old==new}')
+diff --git a/orders/currency.py b/orders/currency.py
+index 13d7aaf..7394a08 100644
+--- a/orders/currency.py
++++ b/orders/currency.py
+@@ -35,8 +35,12 @@ def convert(amount: Decimal, source: str, target: str) -> Decimal:
+     _check(target)
+     if source == target:
+         return amount
+-    usd = quantize(amount * RATES_TO_USD[source], "USD")
+-    return quantize(usd / RATES_TO_USD[target], target)
++    # Pivot through USD in full precision; round only the final target. Rounding
++    # the intermediate USD amount would be amplified by 1/RATES_TO_USD[target]
++    # (e.g. /0.012 for INR) and make the report diverge from a straight
++    # rate-based conversion, which is what finance computes.
++    usd = amount * RATES_TO_USD[source] / RATES_TO_USD[target]
++    return quantize(usd, target)
+ 
+ 
+ def _group_digits(integer_part: str, currency: str) -> str:
