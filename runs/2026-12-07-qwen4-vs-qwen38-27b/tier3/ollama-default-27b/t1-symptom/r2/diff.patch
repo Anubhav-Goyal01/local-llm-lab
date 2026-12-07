@@ -1,0 +1,41 @@
+diff --git a/orders/timeutil.py b/orders/timeutil.py
+index 4383f16..ebe113c 100644
+--- a/orders/timeutil.py
++++ b/orders/timeutil.py
+@@ -38,7 +38,7 @@ def to_local(dt: datetime, tz_name: str) -> datetime:
+ 
+ def local_date(dt: datetime, tz_name: str) -> date:
+     """The calendar date of `dt` as seen in `tz_name`."""
+-    return dt.astimezone(UTC).replace(tzinfo=ZoneInfo(tz_name)).date()
++    return to_local(dt, tz_name).date()
+ 
+ 
+ def month_key(dt: datetime) -> str:
+diff --git a/tests/test_timeutil.py b/tests/test_timeutil.py
+index 9849fc6..10fce41 100644
+--- a/tests/test_timeutil.py
++++ b/tests/test_timeutil.py
+@@ -1,7 +1,7 @@
+ import unittest
+ from datetime import date, datetime, timezone
+ 
+-from orders.timeutil import add_business_days, days_between, format_timestamp, month_key, parse_date, parse_timestamp
++from orders.timeutil import add_business_days, days_between, format_timestamp, local_date, month_key, parse_date, parse_timestamp
+ 
+ 
+ class TimeutilTests(unittest.TestCase):
+@@ -35,3 +35,14 @@ class TimeutilTests(unittest.TestCase):
+         b = datetime(2026, 1, 11, 5, tzinfo=timezone.utc)
+         self.assertEqual(days_between(a, b), 10)
+         self.assertEqual(days_between(b, a), 10)
++
++    def test_local_date_uses_local_calendar(self):
++        # 01:00 IST on 2026-12-08 is 19:30 UTC on 2026-12-07. A positive
++        # offset must roll the calendar date forward, not stay on the UTC day.
++        utc = datetime(2026, 12, 7, 19, 30, tzinfo=timezone.utc)
++        self.assertEqual(local_date(utc, "Asia/Kolkata"), date(2026, 12, 8))
++
++    def test_local_date_negative_offset(self):
++        # 01:00 UTC on 2026-12-08 is still 2026-12-07 in New York (UTC-5).
++        utc = datetime(2026, 12, 8, 1, 0, tzinfo=timezone.utc)
++        self.assertEqual(local_date(utc, "America/New_York"), date(2026, 12, 7))
