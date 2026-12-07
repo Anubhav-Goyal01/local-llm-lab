@@ -1,1 +1,0 @@
-[claude-code:unrecognized_model] {"model":"qwen4","query_source":"sdk"}
