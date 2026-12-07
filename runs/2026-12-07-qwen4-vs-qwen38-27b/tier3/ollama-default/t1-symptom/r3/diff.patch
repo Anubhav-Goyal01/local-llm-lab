@@ -1,0 +1,44 @@
+diff --git a/orders/timeutil.py b/orders/timeutil.py
+index 4383f16..afa762c 100644
+--- a/orders/timeutil.py
++++ b/orders/timeutil.py
+@@ -38,7 +38,7 @@ def to_local(dt: datetime, tz_name: str) -> datetime:
+ 
+ def local_date(dt: datetime, tz_name: str) -> date:
+     """The calendar date of `dt` as seen in `tz_name`."""
+-    return dt.astimezone(UTC).replace(tzinfo=ZoneInfo(tz_name)).date()
++    return dt.astimezone(ZoneInfo(tz_name)).date()
+ 
+ 
+ def month_key(dt: datetime) -> str:
+diff --git a/tests/test_timeutil.py b/tests/test_timeutil.py
+index 9849fc6..30281d4 100644
+--- a/tests/test_timeutil.py
++++ b/tests/test_timeutil.py
+@@ -1,7 +1,7 @@
+ import unittest
+ from datetime import date, datetime, timezone
+ 
+-from orders.timeutil import add_business_days, days_between, format_timestamp, month_key, parse_date, parse_timestamp
++from orders.timeutil import add_business_days, days_between, format_timestamp, local_date, month_key, parse_date, parse_timestamp
+ 
+ 
+ class TimeutilTests(unittest.TestCase):
+@@ -30,6 +30,17 @@ class TimeutilTests(unittest.TestCase):
+         self.assertEqual(add_business_days(date(2026, 3, 6), 1), date(2026, 3, 9))
+         self.assertEqual(add_business_days(date(2026, 3, 2), 5), date(2026, 3, 9))
+ 
++    def test_local_date_converts_to_customer_timezone(self):
++        # 02:00 IST on Feb 1 is 20:30 UTC on Jan 31; the customer's
++        # calendar date must be Feb 1, not the previous day.
++        dt = parse_timestamp("2026-01-31T20:30:00Z")
++        self.assertEqual(local_date(dt, "Asia/Kolkata"), date(2026, 2, 1))
++
++    def test_local_date_can_roll_forward(self):
++        # 23:00 UTC on Feb 1 is 04:30 IST on Feb 2.
++        dt = parse_timestamp("2026-02-01T23:00:00Z")
++        self.assertEqual(local_date(dt, "Asia/Kolkata"), date(2026, 2, 2))
++
+     def test_days_between(self):
+         a = datetime(2026, 1, 1, tzinfo=timezone.utc)
+         b = datetime(2026, 1, 11, 5, tzinfo=timezone.utc)
