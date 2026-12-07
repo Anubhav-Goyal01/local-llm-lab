@@ -8,7 +8,7 @@ set -u
 setup=$1 model=$2 base=$3 task=$4 rid=$5 outdir=$6
 lab=${0:A:h:h}
 svc=$lab/tasks/orders-service
-out=$outdir/$setup/$task/$rid
+out=${outdir:A}/$setup/$task/$rid
 mkdir -p $out
 work=$(mktemp -d /tmp/orders-XXXX)/work
 python3 $svc/tools/make_variant.py $task $work
@@ -38,7 +38,7 @@ t1=$(python3 -c 'import time; print(time.time())')
 kill $mw 2>/dev/null
 
 python3 $svc/hidden/check.py $task $work > $out/check.json 2> $out/check_err.txt
-(cd $work && git status --short > $out/changed_files.txt && git diff > $out/diff.patch)
+(cd $work && git status --short > $out/changed_files.txt && git add -A && git diff --cached > $out/diff.patch)
 printf '{"setup":"%s","model":"%s","task":"%s","run":"%s","wall_s":%.1f,"workdir":"%s"}\n' \
   $setup $model $task $rid $(( t1 - t0 )) $work > $out/meta.json
 cat $out/check.json
