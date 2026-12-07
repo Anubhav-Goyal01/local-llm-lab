@@ -1,0 +1,17 @@
+diff --git a/orders/currency.py b/orders/currency.py
+index 13d7aaf..2a8abe4 100644
+--- a/orders/currency.py
++++ b/orders/currency.py
+@@ -35,8 +35,10 @@ def convert(amount: Decimal, source: str, target: str) -> Decimal:
+     _check(target)
+     if source == target:
+         return amount
+-    usd = quantize(amount * RATES_TO_USD[source], "USD")
+-    return quantize(usd / RATES_TO_USD[target], target)
++    # Convert in one step and round once, at the target currency. Rounding an
++    # intermediate USD value first loses precision (e.g. a JPY order converted
++    # to INR rounds to whole US cents, ~83 INR, before dividing back).
++    return quantize(amount * RATES_TO_USD[source] / RATES_TO_USD[target], target)
+ 
+ 
+ def _group_digits(integer_part: str, currency: str) -> str:

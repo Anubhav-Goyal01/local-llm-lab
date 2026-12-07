@@ -29,3 +29,7 @@
 01:04:30 tier3 ollama-default t4-refactor r3
 01:14:27   PASS []
 01:14:27 tier3 ollama-default t5-tests r3
+01:18:20   PASS []
+01:18:20 tier3 ollama-default t6-rounding r3
+01:20:58   PASS []
+01:20:58 tier3 ollama-default t7-format r3

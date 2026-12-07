@@ -1,0 +1,1 @@
+{"task": "t5-tests", "pass": true, "checks": {"test_file_exists": true, "passes_on_correct_code": true, "catches_tax_before_discount": true, "catches_free_shipping_boundary": true}}
