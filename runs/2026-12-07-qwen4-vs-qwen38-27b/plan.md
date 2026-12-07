@@ -36,19 +36,24 @@ Recorded: same as tier 1, plus pass/fail on 2 of the tasks for reasoning effort.
 
 ## Tier 3: Claude Code, 5 tasks
 
-Tasks live in `tasks/`, each a small project with a failing check:
+All five run on one project in `tasks/orders-service/`: a small Python service with a CLI, about 20 files and 30K tokens of code. Each task starts from its own branch of it. Pass/fail comes from hidden tests the model never sees, kept outside the working copy.
 
-1. bug fix
-2. small script from a description
-3. refactor without changing behaviour
-4. write tests for untested code
-5. change across several files
+| # | Task | Prompt given | What it tests | Pass |
+|---|---|---|---|---|
+| 1 | Bug from a symptom | "Customers in India see orders dated the day before." | Reading code before editing; the bug is in a date helper two files from where it shows | hidden tests pass |
+| 2 | Feature across files | Add a `--since` filter to the orders CLI | Edits to the flag, query layer, output and README that hold together | hidden tests pass, README mentions the flag |
+| 3 | Green CI, tests untouched | "CI is failing. Fix it without changing the tests." Three failures, three different causes | Run, read the failure, fix, repeat | hidden tests pass, test files unchanged (hash) |
+| 4 | Refactor with a rule | Split `orders/report.py` (600 lines) into a package; every existing import must keep working | Following a constraint | full suite passes, old import paths resolve |
+| 5 | Tests that catch bugs | Write tests for `orders/pricing.py` | Understanding the code, not just producing tests | model's tests fail on two planted bugs and pass on the fixed version |
 
-Setups: the best working setup from each of Ollama, llama.cpp, LM Studio and one MLX server, for both models. 8 setups x 5 tasks.
+Runs:
 
-Claude Code runs headless (`claude -p`), same version, same permissions, fresh copy of the task repo each run.
+- Head to head: best Qwen4 setup vs best 27B setup, 5 tasks x 3 runs each. The article's result comes from this.
+- Everything else: the other setups from tier 1 that speak to Claude Code, 5 tasks x 1 run, to show which ones break.
 
-Recorded per run: time to first reply, total time, pass/fail from `check.sh`, number of turns, peak memory, full transcript.
+Claude Code runs headless (`claude -p`), same version, same permissions, fresh copy of the task branch each run.
+
+Recorded per run: time to first reply, total time, pass/fail, number of turns, tool-call errors, peak memory, full transcript.
 
 ## Fixed for every run
 
