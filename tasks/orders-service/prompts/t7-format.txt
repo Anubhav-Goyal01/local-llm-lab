@@ -1,0 +1,3 @@
+We're changing the format of data/orders.json. The new format is a JSON object, {"version": 2, "orders": [...]}, and each line item stores its price as a whole number of minor units in "unit_price_minor" (cents, paise; yen have no minor unit) instead of the "unit_price" string.
+
+The service must still load files in the old format, must always save in the new format, and data/orders.json should be converted. Nothing a user sees should change: list, show, report and export output must stay exactly as it is.

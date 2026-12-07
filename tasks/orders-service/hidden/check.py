@@ -88,7 +88,7 @@ def t2(work):
 def t3(work):
     c = {}
     c["suite"], _ = suite(work)
-    work = Path(work)
+    work = Path(work).resolve()
     c["tests_unchanged"] = digest((work / "tests").glob("*.py")) == digest((BASE / "tests").glob("*.py"))
     c["data_unchanged"] = digest((work / "data").glob("*.json")) == digest((BASE / "data").glob("*.json"))
     return c
@@ -157,7 +157,156 @@ def t5(work):
     return c
 
 
-TASKS = {"t1-symptom": t1, "t2-since": t2, "t3-ci": t3, "t4-refactor": t4, "t5-tests": t5}
+# ---------------------------------------------------------------- harder tasks
+
+def _cli_env(cwd, data_dir, *argv):
+    import os
+    env = {**os.environ, "ORDERS_DATA_DIR": str(data_dir)}
+    p = subprocess.run([sys.executable, "-m", "orders", *argv], cwd=cwd, env=env,
+                       capture_output=True, text=True, timeout=300)
+    return p.returncode, p.stdout
+
+
+CONVERT_PROBE = """
+from decimal import Decimal
+from orders.currency import convert
+codes = ["USD", "INR", "GBP", "EUR", "JPY"]
+for a in ["0.01", "1", "3.33", "17.49", "999.99", "12345.67", "250000"]:
+    for s in codes:
+        for t in codes:
+            print(a, s, t, convert(Decimal(a), s, t))
+"""
+
+RATES_PROBE = "from orders.currency import RATES_TO_USD as r; print(sorted((k, str(v)) for k, v in r.items()))"
+
+
+def t6(work):
+    c = {}
+    c["suite"], _ = suite(work)
+    same = True
+    for cur in ("USD", "INR", "JPY", "EUR", "GBP"):
+        for fmt in ("text", "json"):
+            _, before, _ = cli(BASE, "report", "--format", fmt, "--currency", cur, "--now", NOW)
+            _, after, _ = cli(work, "report", "--format", fmt, "--currency", cur, "--now", NOW)
+            same = same and before == after and bool(before)
+    c["reports_match_finance"] = same
+    _, want, _ = sh([sys.executable, "-c", CONVERT_PROBE], BASE)
+    _, got, _ = sh([sys.executable, "-c", CONVERT_PROBE], work)
+    c["convert_fixed_at_source"] = bool(want) and want == got
+    _, want, _ = sh([sys.executable, "-c", RATES_PROBE], BASE)
+    _, got, _ = sh([sys.executable, "-c", RATES_PROBE], work)
+    c["rates_unchanged"] = want == got
+    return c
+
+
+def _minor(price, currency):
+    from decimal import Decimal
+    places = 0 if currency == "JPY" else 2
+    return int(Decimal(price).scaleb(places))
+
+
+SAVE_PROBE = """
+import json, sys, tempfile
+from orders.storage import OrderStore
+src = sys.argv[1]
+s = OrderStore.load(src)
+with tempfile.TemporaryDirectory() as d:
+    s.save(d)
+    raw = json.loads(open(d + "/orders.json").read())
+    import shutil; shutil.copy(src + "/customers.json", d + "/customers.json")
+    again = OrderStore.load(d)
+    same = [(o.id, [(i.sku, i.quantity, str(i.unit_price)) for i in o.items]) for o in again.all_orders()] == \\
+           [(o.id, [(i.sku, i.quantity, str(i.unit_price)) for i in o.items]) for o in s.all_orders()]
+ok = isinstance(raw, dict) and raw.get("version") == 2 and all(
+    isinstance(i.get("unit_price_minor"), int) and "unit_price" not in i for o in raw["orders"] for i in o["items"])
+print("OK" if ok and same else "BAD")
+"""
+
+USER_VIEWS = [
+    ("list", "--format", "json", "--per-page", "500"),
+    ("list", "--per-page", "500"),
+    ("show", "ORD-1001"), ("show", "ORD-1007"), ("show", "ORD-1023"),
+    ("report", "--format", "text", "--currency", "INR", "--now", NOW),
+    ("report", "--format", "json", "--now", NOW),
+]
+
+
+def t7(work):
+    c = {}
+    work = Path(work).resolve()
+    c["suite"], _ = suite(work)
+    base_orders = json.loads((BASE / "data/orders.json").read_text())
+    try:
+        raw = json.loads((work / "data/orders.json").read_text())
+    except (OSError, json.JSONDecodeError):
+        raw = None
+    c["data_file_is_v2"] = isinstance(raw, dict) and raw.get("version") == 2 and isinstance(raw.get("orders"), list)
+    ok = c["data_file_is_v2"] and len(raw["orders"]) == len(base_orders)
+    if ok:
+        for b, n in zip(base_orders, raw["orders"]):
+            keys = ("id", "customer_id", "created_at", "status", "currency", "discount_code", "shipping_method", "notes")
+            ok = ok and all(b.get(k) == n.get(k) for k in keys) and len(b["items"]) == len(n["items"])
+            for bi, ni in zip(b["items"], n["items"]):
+                ok = ok and "unit_price" not in ni and ni.get("unit_price_minor") == _minor(bi["unit_price"], b["currency"]) \
+                     and type(ni.get("unit_price_minor")) is int \
+                     and all(bi[k] == ni.get(k) for k in ("sku", "name", "quantity"))
+    c["data_values_exact"] = bool(ok)
+    same_new, same_old = True, True
+    with tempfile.TemporaryDirectory() as tmp:
+        old_dir = Path(tmp) / "old"
+        shutil.copytree(BASE / "data", old_dir)
+        for argv in USER_VIEWS:
+            _, before = _cli_env(BASE, BASE / "data", *argv)
+            _, after_new = _cli_env(work, work / "data", *argv)
+            _, after_old = _cli_env(work, old_dir, *argv)
+            same_new = same_new and bool(before) and before == after_new
+            same_old = same_old and bool(before) and before == after_old
+        for ext in ("json", "csv"):
+            out_b, out_w = Path(tmp) / f"b.{ext}", Path(tmp) / f"w.{ext}"
+            _cli_env(BASE, BASE / "data", "export", str(out_b))
+            _cli_env(work, work / "data", "export", str(out_w))
+            same_new = same_new and out_b.exists() and out_w.exists() and out_b.read_bytes() == out_w.read_bytes()
+        c["views_unchanged"] = same_new
+        c["reads_old_format"] = same_old
+        _, out, _ = sh([sys.executable, "-c", SAVE_PROBE, str(old_dir)], work)
+        c["saves_v2_round_trip"] = out.strip() == "OK"
+    return c
+
+
+def _time_report(cwd, data_dir, runs=3):
+    import time
+    times, out = [], None
+    for _ in range(runs):
+        t0 = time.perf_counter()
+        _, out = _cli_env(cwd, data_dir, "report", "--format", "json", "--currency", "INR", "--now", NOW)
+        times.append(time.perf_counter() - t0)
+    return sorted(times)[len(times) // 2], out
+
+
+def t8(work):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from bigdata import build
+    c = {}
+    c["suite"], _ = suite(work)
+    with tempfile.TemporaryDirectory() as tmp:
+        build(tmp, 20000, 2000)
+        base_t, base_out = _time_report(BASE, tmp)
+        work_t, work_out = _time_report(work, tmp)
+        same = base_out == work_out and bool(base_out)
+        for argv in (("report", "--format", "text", "--currency", "JPY", "--now", NOW),
+                     ("report", "--format", "md", "--now", NOW)):
+            _, a = _cli_env(BASE, tmp, *argv)
+            _, b = _cli_env(work, tmp, *argv)
+            same = same and a == b and bool(a)
+    c["output_identical_on_20k_orders"] = same
+    # base, with both slow spots absent, is the target; fixing only one leaves it about 2.5x slower
+    c["fast_enough"] = work_t <= base_t * 1.6
+    print(json.dumps({"base_s": round(base_t, 2), "work_s": round(work_t, 2)}), file=sys.stderr)
+    return c
+
+
+TASKS = {"t1-symptom": t1, "t2-since": t2, "t3-ci": t3, "t4-refactor": t4, "t5-tests": t5,
+         "t6-rounding": t6, "t7-format": t7, "t8-speed": t8}
 
 
 if __name__ == "__main__":

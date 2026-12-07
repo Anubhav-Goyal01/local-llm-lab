@@ -1,0 +1,1 @@
+Finance says `orders report --currency INR` doesn't match their spreadsheet. They take each order's total and convert it with the rates in orders/currency.py. The USD report matches them. Find the cause and fix it.

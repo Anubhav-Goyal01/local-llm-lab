@@ -1,0 +1,1 @@
+`orders report` gets very slow once there are tens of thousands of orders. Make it fast. The report output must not change.

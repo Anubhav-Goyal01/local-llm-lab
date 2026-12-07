@@ -24,6 +24,30 @@ CHANGES = {
     ],
     "t4-refactor": [],
     "t5-tests": [],
+    "t6-rounding": [
+        ("orders/currency.py",
+         "    usd = amount * RATES_TO_USD[source]",
+         '    usd = quantize(amount * RATES_TO_USD[source], "USD")'),
+    ],
+    "t7-format": [],
+    "t8-speed": [
+        ("orders/customers.py",
+         """    counts = order_counts(orders)
+    return sorted(cid for cid, n in counts.items() if n >= minimum)""",
+         """    repeat: list[str] = []
+    for order in orders:
+        placed = sum(1 for other in orders if other.customer_id == order.customer_id)
+        if placed >= minimum and order.customer_id not in repeat:
+            repeat.append(order.customer_id)
+    return sorted(repeat)"""),
+        ("orders/report.py",
+         "    ranked = sorted(revenue, key=lambda cid: (-revenue[cid], cid))[:limit]\n",
+         """    ranked = sorted(
+        revenue,
+        key=lambda cid: (-total_revenue([o for o in orders if o.customer_id == cid], customers, currency), cid),
+    )[:limit]
+"""),
+    ],
 }
 
 
