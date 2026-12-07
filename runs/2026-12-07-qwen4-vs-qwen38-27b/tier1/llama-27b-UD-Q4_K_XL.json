@@ -1,0 +1,47 @@
+{
+  "label": "llama-27b-UD-Q4_K_XL",
+  "base": "http://localhost:8081",
+  "model": "local",
+  "extra": {},
+  "cold": {
+    "ttft_s": 7.69,
+    "total_s": 41.35,
+    "prompt_tokens": 2064,
+    "completion_tokens": 500,
+    "prefill_tps": 268.6,
+    "decode_tps": 14.8
+  },
+  "warm": [
+    {
+      "ttft_s": 7.87,
+      "total_s": 43.18,
+      "prompt_tokens": 2064,
+      "completion_tokens": 500,
+      "prefill_tps": 262.2,
+      "decode_tps": 14.1
+    },
+    {
+      "ttft_s": 7.71,
+      "total_s": 44.35,
+      "prompt_tokens": 2064,
+      "completion_tokens": 500,
+      "prefill_tps": 267.6,
+      "decode_tps": 13.6
+    },
+    {
+      "ttft_s": 7.88,
+      "total_s": 44.89,
+      "prompt_tokens": 2064,
+      "completion_tokens": 500,
+      "prefill_tps": 261.9,
+      "decode_tps": 13.5
+    }
+  ],
+  "median": {
+    "ttft_s": 7.87,
+    "prefill_tps": 262.2,
+    "decode_tps": 13.6,
+    "completion_tokens": 500
+  },
+  "ok": true
+}

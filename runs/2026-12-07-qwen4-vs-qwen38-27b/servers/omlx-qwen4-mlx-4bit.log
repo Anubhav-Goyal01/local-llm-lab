@@ -1,0 +1,11 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+2026-12-08 03:53:16,387 - omlx.settings - INFO - Saved settings to /Users/anubhavgoyal/.omlx/settings.json
+ERROR:    [Errno 48] Address already in use
+[33moMLX - LLM inference, optimized for your Mac[0m
+[33m├─ https://github.com/jundot/omlx[0m
+[33m├─ Version: 0.8.5[0m
+[33m└─ Build: 261204110725-macos26-27[0m
+
+Saved CLI arguments to settings.json
+Log directory: /Users/anubhavgoyal/.omlx/logs
+Binding server at http://127.0.0.1:8000

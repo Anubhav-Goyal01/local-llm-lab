@@ -89,3 +89,9 @@
 03:48:05 bench llama-qwen4-bartowski-IQ4_XS
 {"label": "llama-qwen4-bartowski-IQ4_XS", "ok": true, "median": {"ttft_s": 1.99, "prefill_tps": 1020.3, "decode_tps": 55.1, "completion_tokens": 500}, "error": null}
 03:49:06 bench llama-qwen4-UD-Q6_K
+{"label": "llama-qwen4-UD-Q6_K", "ok": true, "median": {"ttft_s": 2.14, "prefill_tps": 951.0, "decode_tps": 53.0, "completion_tokens": 500}, "error": null}
+03:50:08 bench llama-27b-UD-Q4_K_XL
+{"label": "llama-27b-UD-Q4_K_XL", "ok": true, "median": {"ttft_s": 7.87, "prefill_tps": 262.2, "decode_tps": 13.6, "completion_tokens": 500}, "error": null}
+03:53:12 bench omlx-qwen4-mlx-4bit
+{"label": "omlx-qwen4-mlx-4bit", "ok": true, "median": {"ttft_s": 0.91, "prefill_tps": 2226.4, "decode_tps": 97.8, "completion_tokens": 500}, "error": null}
+03:53:51 bench omlx-qwen38-27b-mlx-4bit
