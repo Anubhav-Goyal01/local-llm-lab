@@ -8,3 +8,5 @@
 00:59:33 tier3 ollama-default t2-since r3
 01:01:41   PASS []
 01:01:41 tier3 ollama-default t3-ci r3
+01:04:30   PASS []
+01:04:30 tier3 ollama-default t4-refactor r3
