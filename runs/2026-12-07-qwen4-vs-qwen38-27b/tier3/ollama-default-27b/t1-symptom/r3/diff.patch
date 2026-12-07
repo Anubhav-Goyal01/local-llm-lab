@@ -1,0 +1,48 @@
+diff --git a/orders/timeutil.py b/orders/timeutil.py
+index 4383f16..ebe113c 100644
+--- a/orders/timeutil.py
++++ b/orders/timeutil.py
+@@ -38,7 +38,7 @@ def to_local(dt: datetime, tz_name: str) -> datetime:
+ 
+ def local_date(dt: datetime, tz_name: str) -> date:
+     """The calendar date of `dt` as seen in `tz_name`."""
+-    return dt.astimezone(UTC).replace(tzinfo=ZoneInfo(tz_name)).date()
++    return to_local(dt, tz_name).date()
+ 
+ 
+ def month_key(dt: datetime) -> str:
+diff --git a/tests/test_timeutil.py b/tests/test_timeutil.py
+index 9849fc6..6bd61f7 100644
+--- a/tests/test_timeutil.py
++++ b/tests/test_timeutil.py
+@@ -1,7 +1,7 @@
+ import unittest
+ from datetime import date, datetime, timezone
+ 
+-from orders.timeutil import add_business_days, days_between, format_timestamp, month_key, parse_date, parse_timestamp
++from orders.timeutil import add_business_days, days_between, format_timestamp, local_date, month_key, parse_date, parse_timestamp, to_local
+ 
+ 
+ class TimeutilTests(unittest.TestCase):
+@@ -35,3 +35,21 @@ class TimeutilTests(unittest.TestCase):
+         b = datetime(2026, 1, 11, 5, tzinfo=timezone.utc)
+         self.assertEqual(days_between(a, b), 10)
+         self.assertEqual(days_between(b, a), 10)
++
++    def test_to_local_shifts_clock(self):
++        # 21:30 UTC is 03:00 IST the next day, not 21:30 IST.
++        local = to_local(datetime(2026, 12, 7, 21, 30, tzinfo=timezone.utc), "Asia/Kolkata")
++        self.assertEqual((local.year, local.month, local.day, local.hour, local.minute),
++                         (2026, 12, 8, 3, 0))
++
++    def test_local_date_positive_offset(self):
++        # Indian customer placing an order in the early morning is stored the
++        # previous day in UTC; the calendar date must still be the local one.
++        stored = datetime(2026, 12, 7, 21, 30, tzinfo=timezone.utc)  # 03:00 IST Dec 8
++        self.assertEqual(local_date(stored, "Asia/Kolkata"), date(2026, 12, 8))
++
++    def test_local_date_negative_offset(self):
++        # Mirror image: an evening order on the US East Coast stored late UTC
++        # must not roll forward a day.
++        stored = datetime(2026, 12, 9, 3, 0, tzinfo=timezone.utc)  # 22:00 ET Dec 8
++        self.assertEqual(local_date(stored, "America/New_York"), date(2026, 12, 8))
