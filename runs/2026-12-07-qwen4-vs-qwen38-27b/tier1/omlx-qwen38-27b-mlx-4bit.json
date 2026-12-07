@@ -1,0 +1,47 @@
+{
+  "label": "omlx-qwen38-27b-mlx-4bit",
+  "base": "http://localhost:8000",
+  "model": "mlx-community--Qwen3.8-27B-4bit",
+  "extra": {},
+  "cold": {
+    "ttft_s": 28.76,
+    "total_s": 57.48,
+    "prompt_tokens": 2064,
+    "completion_tokens": 500,
+    "prefill_tps": 71.8,
+    "decode_tps": 17.4
+  },
+  "warm": [
+    {
+      "ttft_s": 5.23,
+      "total_s": 34.02,
+      "prompt_tokens": 2064,
+      "completion_tokens": 500,
+      "prefill_tps": 394.8,
+      "decode_tps": 17.3
+    },
+    {
+      "ttft_s": 5.35,
+      "total_s": 34.21,
+      "prompt_tokens": 2064,
+      "completion_tokens": 500,
+      "prefill_tps": 386.1,
+      "decode_tps": 17.3
+    },
+    {
+      "ttft_s": 5.41,
+      "total_s": 34.31,
+      "prompt_tokens": 2064,
+      "completion_tokens": 500,
+      "prefill_tps": 381.8,
+      "decode_tps": 17.3
+    }
+  ],
+  "median": {
+    "ttft_s": 5.35,
+    "prefill_tps": 386.1,
+    "decode_tps": 17.3,
+    "completion_tokens": 500
+  },
+  "ok": true
+}

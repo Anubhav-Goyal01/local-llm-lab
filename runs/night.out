@@ -6,3 +6,5 @@
 03:50:08 bench llama-27b-UD-Q4_K_XL
 03:53:12 bench omlx-qwen4-mlx-4bit
 03:53:51 bench omlx-qwen38-27b-mlx-4bit
+03:56:44 bench mlxvlm-qwen4-mlx-4bit
+03:56:50 tier3 ollama-default-27b t2-since r2

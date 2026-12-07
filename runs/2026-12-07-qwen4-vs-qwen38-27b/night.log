@@ -95,3 +95,7 @@
 03:53:12 bench omlx-qwen4-mlx-4bit
 {"label": "omlx-qwen4-mlx-4bit", "ok": true, "median": {"ttft_s": 0.91, "prefill_tps": 2226.4, "decode_tps": 97.8, "completion_tokens": 500}, "error": null}
 03:53:51 bench omlx-qwen38-27b-mlx-4bit
+{"label": "omlx-qwen38-27b-mlx-4bit", "ok": true, "median": {"ttft_s": 5.35, "prefill_tps": 386.1, "decode_tps": 17.3, "completion_tokens": 500}, "error": null}
+03:56:44 bench mlxvlm-qwen4-mlx-4bit
+{"label": "mlxvlm-qwen4-mlx-4bit", "ok": false, "median": null, "error": "HTTPError: HTTP Error 400: Bad Request"}
+03:56:50 tier3 ollama-default-27b t2-since r2
