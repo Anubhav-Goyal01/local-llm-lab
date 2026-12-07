@@ -32,3 +32,9 @@
 0.00.299.178 W model has unused tensor blk.40.nextn.hc_head_norm.weight (size = 32768 bytes) -- ignoring
 0.00.299.180 W model has unused tensor blk.40.nextn.hc_head_down.weight (size = 1179648 bytes) -- ignoring
 0.00.299.190 W model has unused tensor blk.40.nextn.hc_head_up.weight (size = 1179648 bytes) -- ignoring
+0.03.138.515 I cmn          init: llama threadpool init, n_threads = 5
+0.03.262.471 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 65536, kv_unified = 'true'
+0.03.265.192 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.03.265.206 I srv  server_run_i: model loaded
+0.03.265.238 I srv  server_on_li: listening on http://127.0.0.1:8081
+0.06.068.405 I srv    operator(): operator(): cleaning up before exit...

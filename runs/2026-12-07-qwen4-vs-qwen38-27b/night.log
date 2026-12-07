@@ -76,3 +76,8 @@
 03:38:40 night run start
 03:39:10   FAILED to load: llama-qwen4-UD-Q4_K_XL
 03:39:26   FAILED to load: llama-qwen4-UD-IQ4_XS
+03:39:43   FAILED to load: llama-qwen4-bartowski-IQ4_XS
+03:39:59   FAILED to load: llama-qwen4-UD-Q6_K
+03:40:15   FAILED to load: llama-27b-UD-Q4_K_XL
+03:44:32 restart: wait helper returned failure after any wait; oMLX model ids fixed; smoke tests pass
+03:44:32 night run start

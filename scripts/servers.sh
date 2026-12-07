@@ -16,6 +16,7 @@ wait_url() {  # wait_url URL
     sleep 3; t=$((t + 3))
     (( t >= LOAD_TIMEOUT )) && return 1
   done
+  return 0  # the loop's own status is the last body command, not success
 }
 
 ollama_unload_all() {

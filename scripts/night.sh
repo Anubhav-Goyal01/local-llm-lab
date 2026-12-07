@@ -69,10 +69,11 @@ for pair in "llama-qwen4-UD-Q4_K_XL $Q4_XL" "llama-qwen4-UD-IQ4_XS $Q4_IQ4" "lla
   if LOAD_TIMEOUT=300 start_llama $R/servers/$label.log $gguf_file; then bench $T1 $label $LLAMA local; else load_fail $label $T1; fi
   stop_all_but_ollama
 done
-for m in qwen4-mlx-4bit qwen38-27b-mlx-4bit; do
-  [[ -f $T1/omlx-$m.json ]] && continue
+for pair in "qwen4-mlx-4bit mlx-community--Qwen4-35B-A3B-4bit-text" "qwen38-27b-mlx-4bit mlx-community--Qwen3.8-27B-4bit"; do
+  label=${pair%% *} model_id=${pair#* }
+  [[ -f $T1/omlx-$label.json ]] && continue
   check_stop
-  if start_omlx $R/servers/omlx-$m.log; then bench $T1 omlx-$m $OMLX $m; else load_fail omlx-$m $T1; fi
+  if start_omlx $R/servers/omlx-$label.log; then bench $T1 omlx-$label $OMLX $model_id; else load_fail omlx-$label $T1; fi
   stop_all_but_ollama
 done
 if [[ ! -f $T1/mlxvlm-qwen4-mlx-4bit.json ]]; then
@@ -93,8 +94,8 @@ ollama_unload_all
 if start_llama $R/servers/t3-llama-qwen4.log $Q4_XL; then all_tasks llama-qwen4-UD-Q4_K_XL local $LLAMA r1; fi
 stop_all_but_ollama
 if start_omlx $R/servers/t3-omlx.log; then
-  all_tasks omlx-qwen4 qwen4-mlx-4bit $OMLX r1
-  all_tasks omlx-27b qwen38-27b-mlx-4bit $OMLX r1
+  all_tasks omlx-qwen4 mlx-community--Qwen4-35B-A3B-4bit-text $OMLX r1
+  all_tasks omlx-27b mlx-community--Qwen3.8-27B-4bit $OMLX r1
 fi
 stop_all_but_ollama
 if start_llama $R/servers/t3-llama-27b.log $B27_XL; then all_tasks llama-27b-UD-Q4_K_XL local $LLAMA r1; fi
