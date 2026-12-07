@@ -33,3 +33,5 @@
 01:18:20 tier3 ollama-default t6-rounding r3
 01:20:58   PASS []
 01:20:58 tier3 ollama-default t7-format r3
+01:37:01   PASS []
+01:37:01 tier3 ollama-default t8-speed r3
