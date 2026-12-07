@@ -1,0 +1,88 @@
+diff --git a/orders/timeutil.py b/orders/timeutil.py
+index 4383f16..d1d1ace 100644
+--- a/orders/timeutil.py
++++ b/orders/timeutil.py
+@@ -37,8 +37,13 @@ def to_local(dt: datetime, tz_name: str) -> datetime:
+ 
+ 
+ def local_date(dt: datetime, tz_name: str) -> date:
+-    """The calendar date of `dt` as seen in `tz_name`."""
+-    return dt.astimezone(UTC).replace(tzinfo=ZoneInfo(tz_name)).date()
++    """The calendar date of `dt` as seen in `tz_name`.
++
++    Must convert the wall clock, not just relabel it: `replace(tzinfo=...)`
++    keeps the UTC time-of-day and is off by a day for any customer whose
++    offset pushes the clock across midnight.
++    """
++    return dt.astimezone(ZoneInfo(tz_name)).date()
+ 
+ 
+ def month_key(dt: datetime) -> str:
+diff --git a/tests/test_timeutil.py b/tests/test_timeutil.py
+index 9849fc6..98e09cf 100644
+--- a/tests/test_timeutil.py
++++ b/tests/test_timeutil.py
+@@ -1,7 +1,17 @@
+ import unittest
+ from datetime import date, datetime, timezone
+ 
+-from orders.timeutil import add_business_days, days_between, format_timestamp, month_key, parse_date, parse_timestamp
++from orders.timeutil import (
++    UTC,
++    add_business_days,
++    days_between,
++    format_timestamp,
++    local_date,
++    month_key,
++    parse_date,
++    parse_timestamp,
++    to_local,
++)
+ 
+ 
+ class TimeutilTests(unittest.TestCase):
+@@ -35,3 +45,44 @@ class TimeutilTests(unittest.TestCase):
+         b = datetime(2026, 1, 11, 5, tzinfo=timezone.utc)
+         self.assertEqual(days_between(a, b), 10)
+         self.assertEqual(days_between(b, a), 10)
++
++
++class LocalDateTests(unittest.TestCase):
++    """local_date must convert the wall clock, not relabel the UTC time."""
++
++    def test_east_of_utc_rolls_forward_past_midnight(self):
++        # 22:00Z is 03:30 the next morning in Kolkata (+05:30).
++        dt = parse_timestamp("2026-12-07T22:00:00Z")
++        self.assertEqual(local_date(dt, "Asia/Kolkata"), date(2026, 12, 8))
++
++    def test_west_of_utc_rolls_back_before_midnight(self):
++        # 03:37Z is still the previous day in Los Angeles (-08:00).
++        dt = parse_timestamp("2026-01-25T03:37:00Z")
++        self.assertEqual(local_date(dt, "America/Los_Angeles"), date(2026, 1, 24))
++
++    def test_same_date_when_offset_does_not_cross_midnight(self):
++        dt = parse_timestamp("2026-12-07T05:00:00Z")
++        self.assertEqual(local_date(dt, "Asia/Kolkata"), date(2026, 12, 7))
++
++    def test_aware_timestamp_is_converted_not_dropped(self):
++        # Input already carries an offset; local_date must not assume UTC.
++        dt = parse_timestamp("2026-12-08T01:30:00+05:30")
++        self.assertEqual(dt.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"), "2026-12-07T20:00:00Z")
++        self.assertEqual(local_date(dt, "Asia/Kolkata"), date(2026, 12, 8))
++
++    def test_dst_transition_uses_the_offset_in_effect(self):
++        # London is UTC in January but BST (+01:00) at the end of March.
++        jan = parse_timestamp("2026-01-15T23:30:00Z")
++        mar = parse_timestamp("2026-03-29T23:30:00Z")
++        self.assertEqual(local_date(jan, "Europe/London"), date(2026, 1, 15))
++        self.assertEqual(local_date(mar, "Europe/London"), date(2026, 3, 30))
++
++    def test_agrees_with_to_local(self):
++        for value, tz in [
++            ("2026-12-07T22:00:00Z", "Asia/Kolkata"),
++            ("2026-01-25T03:37:00Z", "America/Los_Angeles"),
++            ("2026-03-29T23:30:00Z", "Europe/London"),
++            ("2026-06-01T12:00:00Z", "America/Chicago"),
++        ]:
++            dt = parse_timestamp(value)
++            self.assertEqual(local_date(dt, tz), to_local(dt, tz).date(), f"{value} {tz}")

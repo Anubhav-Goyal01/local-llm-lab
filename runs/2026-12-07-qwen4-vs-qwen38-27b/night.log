@@ -2,3 +2,9 @@
 22:49:49 tier3 ollama-default t8-speed r1
 23:07:28   PASS []
 23:07:28 tier3 ollama-default t1-symptom r2
+23:10:10   PASS []
+23:10:10 tier3 ollama-default t2-since r2
+23:11:56   PASS []
+23:11:56 tier3 ollama-default t3-ci r2
+23:13:22   PASS []
+23:13:22 tier3 ollama-default t4-refactor r2
