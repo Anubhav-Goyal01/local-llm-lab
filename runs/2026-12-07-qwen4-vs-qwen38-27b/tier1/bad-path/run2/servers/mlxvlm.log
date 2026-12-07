@@ -13699,3 +13699,7 @@ model.layers.9.mlp_hyper_connection.input_mix_weight_down.weight,
 model.layers.9.mlp_hyper_connection.input_mix_weight_up.biases,
 model.layers.9.mlp_hyper_connection.input_mix_weight_up.scales,
 model.layers.9.mlp_hyper_connection.input_mix_weight_up.weight.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [88279]

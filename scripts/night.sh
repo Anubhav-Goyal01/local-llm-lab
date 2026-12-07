@@ -63,10 +63,10 @@ done
 ollama_unload_all
 for pair in "llama-qwen4-UD-Q4_K_XL $Q4_XL" "llama-qwen4-UD-IQ4_XS $Q4_IQ4" "llama-qwen4-bartowski-IQ4_XS $Q4_BART" \
             "llama-qwen4-UD-Q6_K $Q4_Q6" "llama-27b-UD-Q4_K_XL $B27_XL"; do
-  label=${pair%% *} path=${pair#* }
+  label=${pair%% *} gguf_file=${pair#* }
   [[ -f $T1/$label.json ]] && continue
   check_stop
-  if LOAD_TIMEOUT=300 start_llama $R/servers/$label.log $path; then bench $T1 $label $LLAMA local; else load_fail $label $T1; fi
+  if LOAD_TIMEOUT=300 start_llama $R/servers/$label.log $gguf_file; then bench $T1 $label $LLAMA local; else load_fail $label $T1; fi
   stop_all_but_ollama
 done
 for m in qwen4-mlx-4bit qwen38-27b-mlx-4bit; do
