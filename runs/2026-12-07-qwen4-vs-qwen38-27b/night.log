@@ -8,3 +8,7 @@
 23:11:56 tier3 ollama-default t3-ci r2
 23:13:22   PASS []
 23:13:22 tier3 ollama-default t4-refactor r2
+23:18:08   PASS []
+23:18:08 tier3 ollama-default t5-tests r2
+23:19:32   PASS []
+23:19:32 tier3 ollama-default t6-rounding r2
