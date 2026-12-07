@@ -27,3 +27,5 @@
 01:01:41 tier3 ollama-default t3-ci r3
 01:04:30   PASS []
 01:04:30 tier3 ollama-default t4-refactor r3
+01:14:27   PASS []
+01:14:27 tier3 ollama-default t5-tests r3
