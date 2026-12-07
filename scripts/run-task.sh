@@ -29,7 +29,7 @@ t0=$(python3 -c 'import time; print(time.time())')
     --model $model \
     --output-format stream-json --verbose \
     --max-turns 60 \
-    --allowedTools "Read,Edit,Write,Glob,Grep,Bash(python3:*),Bash(ls:*),Bash(cat:*),Bash(git diff:*),Bash(git status:*),Bash(mkdir:*),Bash(git mv:*),Bash(mv:*)" \
+    --allowedTools "Read,Edit,Write,Glob,Grep,Bash(python3:*),Bash(ls:*),Bash(cat:*),Bash(git diff:*),Bash(git status:*),Bash(mkdir:*),Bash(git mv:*),Bash(git rm:*),Bash(mv:*)" \
     --disallowedTools "WebFetch,WebSearch" \
     < /dev/null 2> $out/stderr.txt | python3 $lab/scripts/stamp.py > $out/stream.jsonl
   echo $? > $out/exit_code
