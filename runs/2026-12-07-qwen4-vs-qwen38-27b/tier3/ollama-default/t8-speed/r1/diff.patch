@@ -1,0 +1,312 @@
+diff --git a/orders/customers.py b/orders/customers.py
+index 54ad39b..4cea34e 100644
+--- a/orders/customers.py
++++ b/orders/customers.py
+@@ -28,12 +28,8 @@ def order_counts(orders: list[Order]) -> Counter:
+ 
+ 
+ def repeat_customers(orders: list[Order], minimum: int = 2) -> list[str]:
+-    repeat: list[str] = []
+-    for order in orders:
+-        placed = sum(1 for other in orders if other.customer_id == order.customer_id)
+-        if placed >= minimum and order.customer_id not in repeat:
+-            repeat.append(order.customer_id)
+-    return sorted(repeat)
++    counts = Counter(o.customer_id for o in orders)
++    return sorted(cid for cid, placed in counts.items() if placed >= minimum)
+ 
+ 
+ def find_customer(customers: dict[str, Customer], query: str) -> list[Customer]:
+diff --git a/orders/report.py b/orders/report.py
+index ddff01c..4a7c125 100644
+--- a/orders/report.py
++++ b/orders/report.py
+@@ -11,7 +11,7 @@ from datetime import datetime
+ from decimal import Decimal
+ 
+ from .currency import convert, format_money
+-from .customers import country_name, display_name, repeat_customers
++from .customers import country_name, display_name
+ from .models import CLOSED_STATUSES, OPEN_STATUSES, STATUSES, Customer, Order
+ from .pricing import order_breakdown
+ from .timeutil import UTC, days_between, month_key
+@@ -108,11 +108,6 @@ def _in_currency(amount: Decimal, source: str, target: str) -> Decimal:
+     return convert(amount, source, target)
+ 
+ 
+-def _order_value(order: Order, customer: Customer, currency: str) -> Decimal:
+-    total = order_breakdown(order, customer).total
+-    return _in_currency(total, order.currency, currency)
+-
+-
+ def _share(part: int, whole: int) -> Decimal:
+     if whole == 0:
+         return Decimal("0")
+@@ -123,33 +118,74 @@ def _revenue_orders(orders: list[Order]) -> list[Order]:
+     return [o for o in orders if _counts_toward_revenue(o)]
+ 
+ 
++# ---------------------------------------------------------------------------
++# per-order facts
++#
++# Every section needs the same derived values for the same orders, and deriving
++# them means pricing the order and converting each figure. Doing that once, up
++# front, keeps it O(orders) rather than O(orders) per section.
++
++
++@dataclass(frozen=True)
++class _Fact:
++    order: Order
++    customer: Customer
++    month: str
++    total: Decimal
++    tax: Decimal
++    discount: Decimal
++
++
++def _facts(orders: list[Order], customers: dict[str, Customer], currency: str) -> list[_Fact]:
++    out: list[_Fact] = []
++    for order in orders:
++        if not _counts_toward_revenue(order):
++            continue
++        customer = customers[order.customer_id]
++        b = order_breakdown(order, customer)
++        out.append(
++            _Fact(
++                order=order,
++                customer=customer,
++                month=month_key(order.created_at),
++                total=_in_currency(b.total, order.currency, currency),
++                tax=_in_currency(b.tax, order.currency, currency),
++                discount=_in_currency(b.discount, order.currency, currency),
++            )
++        )
++    return out
++
++
+ # ---------------------------------------------------------------------------
+ # sections
+ 
+ 
+ def monthly_totals(orders: list[Order], customers: dict[str, Customer], currency: str) -> list[MonthlyTotal]:
++    return _monthly_totals(_facts(orders, customers, currency))
++
++
++def _monthly_totals(facts: list[_Fact]) -> list[MonthlyTotal]:
+     counts: Counter = Counter()
+     revenue: dict[str, Decimal] = defaultdict(Decimal)
+-    for order in _revenue_orders(orders):
+-        key = month_key(order.created_at)
+-        counts[key] += 1
+-        revenue[key] += _order_value(order, customers[order.customer_id], currency)
++    for fact in facts:
++        counts[fact.month] += 1
++        revenue[fact.month] += fact.total
+     return [MonthlyTotal(m, counts[m], revenue[m]) for m in sorted(counts)]
+ 
+ 
+ def top_customers(
+     orders: list[Order], customers: dict[str, Customer], currency: str, limit: int = 5
+ ) -> list[CustomerTotal]:
++    return _top_customers(_facts(orders, customers, currency), customers, limit)
++
++
++def _top_customers(facts: list[_Fact], customers: dict[str, Customer], limit: int = 5) -> list[CustomerTotal]:
+     counts: Counter = Counter()
+     revenue: dict[str, Decimal] = defaultdict(Decimal)
+-    for order in _revenue_orders(orders):
+-        customer = customers[order.customer_id]
+-        counts[customer.id] += 1
+-        revenue[customer.id] += _order_value(order, customer, currency)
+-    ranked = sorted(
+-        revenue,
+-        key=lambda cid: (-total_revenue([o for o in orders if o.customer_id == cid], customers, currency), cid),
+-    )[:limit]
++    for fact in facts:
++        counts[fact.customer.id] += 1
++        revenue[fact.customer.id] += fact.total
++    ranked = sorted(revenue, key=lambda cid: (-revenue[cid], cid))[:limit]
+     return [
+         CustomerTotal(cid, display_name(customers[cid]), counts[cid], revenue[cid])
+         for cid in ranked
+@@ -161,9 +197,10 @@ def top_skus(orders: list[Order], currency: str, limit: int = 5) -> list[SkuTota
+     revenue: dict[str, Decimal] = defaultdict(Decimal)
+     names: dict[str, str] = {}
+     for order in _revenue_orders(orders):
++        source = order.currency
+         for item in order.items:
+             units[item.sku] += item.quantity
+-            revenue[item.sku] += _in_currency(item.subtotal, order.currency, currency)
++            revenue[item.sku] += _in_currency(item.subtotal, source, currency)
+             names[item.sku] = item.name
+     ranked = sorted(units, key=lambda sku: (-units[sku], sku))[:limit]
+     return [SkuTotal(sku, names[sku], units[sku], revenue[sku]) for sku in ranked]
+@@ -176,28 +213,35 @@ def status_breakdown(orders: list[Order]) -> list[StatusCount]:
+ 
+ 
+ def country_breakdown(orders: list[Order], customers: dict[str, Customer], currency: str) -> list[CountryTotal]:
++    return _country_breakdown(_facts(orders, customers, currency))
++
++
++def _country_breakdown(facts: list[_Fact]) -> list[CountryTotal]:
+     counts: Counter = Counter()
+     revenue: dict[str, Decimal] = defaultdict(Decimal)
+     tax: dict[str, Decimal] = defaultdict(Decimal)
+-    for order in _revenue_orders(orders):
+-        customer = customers[order.customer_id]
+-        b = order_breakdown(order, customer)
+-        counts[customer.country] += 1
+-        revenue[customer.country] += _in_currency(b.total, order.currency, currency)
+-        tax[customer.country] += _in_currency(b.tax, order.currency, currency)
++    for fact in facts:
++        country = fact.customer.country
++        counts[country] += 1
++        revenue[country] += fact.total
++        tax[country] += fact.tax
+     ranked = sorted(counts, key=lambda c: (-revenue[c], c))
+     return [CountryTotal(c, country_name(c), counts[c], revenue[c], tax[c]) for c in ranked]
+ 
+ 
+ def discount_usage(orders: list[Order], customers: dict[str, Customer], currency: str) -> list[DiscountUsage]:
++    return _discount_usage(_facts(orders, customers, currency))
++
++
++def _discount_usage(facts: list[_Fact]) -> list[DiscountUsage]:
+     counts: Counter = Counter()
+     given: dict[str, Decimal] = defaultdict(Decimal)
+-    for order in _revenue_orders(orders):
+-        if not order.discount_code:
++    for fact in facts:
++        code = fact.order.discount_code
++        if not code:
+             continue
+-        b = order_breakdown(order, customers[order.customer_id])
+-        counts[order.discount_code] += 1
+-        given[order.discount_code] += _in_currency(b.discount, order.currency, currency)
++        counts[code] += 1
++        given[code] += fact.discount
+     return [DiscountUsage(code, counts[code], given[code]) for code in sorted(counts)]
+ 
+ 
+@@ -219,24 +263,31 @@ def cancellation_rate(orders: list[Order]) -> Decimal:
+ 
+ 
+ def repeat_customer_rate(orders: list[Order]) -> Decimal:
+-    buyers = {o.customer_id for o in _revenue_orders(orders)}
+-    repeat = set(repeat_customers(_revenue_orders(orders)))
+-    return _share(len(repeat), len(buyers))
++    return _repeat_rate(o.customer_id for o in _revenue_orders(orders))
++
++
++def _repeat_rate(customer_ids) -> Decimal:
++    counts = Counter(customer_ids)
++    repeat = sum(1 for placed in counts.values() if placed >= 2)
++    return _share(repeat, len(counts))
+ 
+ 
+ def total_revenue(orders: list[Order], customers: dict[str, Customer], currency: str) -> Decimal:
+-    return sum(
+-        (_order_value(o, customers[o.customer_id], currency) for o in _revenue_orders(orders)),
+-        Decimal("0"),
+-    )
++    return _total_revenue(_facts(orders, customers, currency))
++
++
++def _total_revenue(facts: list[_Fact]) -> Decimal:
++    return sum((fact.total for fact in facts), Decimal("0"))
+ 
+ 
+ def average_order_value(orders: list[Order], customers: dict[str, Customer], currency: str) -> Decimal:
+-    counted = _revenue_orders(orders)
+-    if not counted:
++    return _average_order_value(_facts(orders, customers, currency))
++
++
++def _average_order_value(facts: list[_Fact]) -> Decimal:
++    if not facts:
+         return Decimal("0")
+-    total = total_revenue(orders, customers, currency)
+-    return (total / len(counted)).quantize(Decimal("0.01"))
++    return (_total_revenue(facts) / len(facts)).quantize(Decimal("0.01"))
+ 
+ 
+ # ---------------------------------------------------------------------------
+@@ -250,20 +301,21 @@ def build_summary(
+     now: datetime | None = None,
+ ) -> Summary:
+     now = now or datetime.now(UTC)
++    facts = _facts(orders, customers, currency)
+     return Summary(
+         currency=currency,
+         generated_at=now,
+         order_count=len(orders),
+-        revenue=total_revenue(orders, customers, currency),
+-        average_order_value=average_order_value(orders, customers, currency),
++        revenue=_total_revenue(facts),
++        average_order_value=_average_order_value(facts),
+         cancellation_rate=cancellation_rate(orders),
+-        repeat_customer_rate=repeat_customer_rate(orders),
+-        monthly=monthly_totals(orders, customers, currency),
+-        top_customers=top_customers(orders, customers, currency),
++        repeat_customer_rate=_repeat_rate(fact.order.customer_id for fact in facts),
++        monthly=_monthly_totals(facts),
++        top_customers=_top_customers(facts, customers),
+         top_skus=top_skus(orders, currency),
+         statuses=status_breakdown(orders),
+-        countries=country_breakdown(orders, customers, currency),
+-        discounts=discount_usage(orders, customers, currency),
++        countries=_country_breakdown(facts),
++        discounts=_discount_usage(facts),
+         shipping_mix=shipping_mix(orders),
+         oldest_open=oldest_open_orders(orders, now),
+     )
+diff --git a/tests/test_customers.py b/tests/test_customers.py
+new file mode 100644
+index 0000000..898e345
+--- /dev/null
++++ b/tests/test_customers.py
+@@ -0,0 +1,43 @@
++import unittest
++
++from orders.customers import repeat_customers
++
++from .helpers import order
++
++
++class RepeatCustomerTests(unittest.TestCase):
++    def test_empty(self):
++        self.assertEqual(repeat_customers([]), [])
++
++    def test_no_repeats(self):
++        orders = [order(cid="A", oid="1"), order(cid="B", oid="2")]
++        self.assertEqual(repeat_customers(orders), [])
++
++    def test_repeats_are_sorted_and_unique(self):
++        orders = [
++            order(cid="B", oid="1"),
++            order(cid="A", oid="2"),
++            order(cid="B", oid="3"),
++            order(cid="A", oid="4"),
++        ]
++        self.assertEqual(repeat_customers(orders), ["A", "B"])
++
++    def test_minimum_threshold(self):
++        orders = [
++            order(cid="A", oid="1"),
++            order(cid="A", oid="2"),
++            order(cid="A", oid="3"),
++            order(cid="B", oid="4"),
++        ]
++        self.assertEqual(repeat_customers(orders, minimum=3), ["A"])
++        self.assertEqual(repeat_customers(orders, minimum=2), ["A"])
++        self.assertEqual(repeat_customers(orders, minimum=1), ["A", "B"])
++
++    def test_status_is_not_consulted(self):
++        # filtering to revenue orders is the caller's job
++        orders = [order(cid="A", oid="1", status="cancelled"), order(cid="A", oid="2")]
++        self.assertEqual(repeat_customers(orders), ["A"])
++
++
++if __name__ == "__main__":
++    unittest.main()
+\ No newline at end of file
