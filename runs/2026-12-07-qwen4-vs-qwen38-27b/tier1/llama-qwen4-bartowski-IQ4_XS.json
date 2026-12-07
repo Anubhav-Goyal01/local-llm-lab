@@ -1,1 +1,47 @@
-{"label":"llama-qwen4-bartowski-IQ4_XS","ok":false,"error":"server did not come up in 600s"}
+{
+  "label": "llama-qwen4-bartowski-IQ4_XS",
+  "base": "http://localhost:8081",
+  "model": "local",
+  "extra": {},
+  "cold": {
+    "ttft_s": 2.04,
+    "total_s": 11.11,
+    "prompt_tokens": 2034,
+    "completion_tokens": 500,
+    "prefill_tps": 995.0,
+    "decode_tps": 55.0
+  },
+  "warm": [
+    {
+      "ttft_s": 1.99,
+      "total_s": 11.07,
+      "prompt_tokens": 2034,
+      "completion_tokens": 500,
+      "prefill_tps": 1023.9,
+      "decode_tps": 54.9
+    },
+    {
+      "ttft_s": 1.99,
+      "total_s": 11.05,
+      "prompt_tokens": 2034,
+      "completion_tokens": 500,
+      "prefill_tps": 1020.3,
+      "decode_tps": 55.1
+    },
+    {
+      "ttft_s": 2.05,
+      "total_s": 11.1,
+      "prompt_tokens": 2034,
+      "completion_tokens": 500,
+      "prefill_tps": 992.4,
+      "decode_tps": 55.2
+    }
+  ],
+  "median": {
+    "ttft_s": 1.99,
+    "prefill_tps": 1020.3,
+    "decode_tps": 55.1,
+    "completion_tokens": 500
+  },
+  "ok": true
+}

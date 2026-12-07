@@ -1,1 +1,47 @@
-{"label":"llama-qwen4-UD-Q4_K_XL","ok":false,"error":"server did not come up in 600s"}
+{
+  "label": "llama-qwen4-UD-Q4_K_XL",
+  "base": "http://localhost:8081",
+  "model": "local",
+  "extra": {},
+  "cold": {
+    "ttft_s": 2.57,
+    "total_s": 11.84,
+    "prompt_tokens": 2034,
+    "completion_tokens": 500,
+    "prefill_tps": 790.4,
+    "decode_tps": 53.9
+  },
+  "warm": [
+    {
+      "ttft_s": 2.06,
+      "total_s": 11.24,
+      "prompt_tokens": 2034,
+      "completion_tokens": 500,
+      "prefill_tps": 987.4,
+      "decode_tps": 54.4
+    },
+    {
+      "ttft_s": 2.06,
+      "total_s": 11.18,
+      "prompt_tokens": 2034,
+      "completion_tokens": 500,
+      "prefill_tps": 986.9,
+      "decode_tps": 54.7
+    },
+    {
+      "ttft_s": 2.06,
+      "total_s": 11.2,
+      "prompt_tokens": 2034,
+      "completion_tokens": 500,
+      "prefill_tps": 987.5,
+      "decode_tps": 54.6
+    }
+  ],
+  "median": {
+    "ttft_s": 2.06,
+    "prefill_tps": 987.4,
+    "decode_tps": 54.6,
+    "completion_tokens": 500
+  },
+  "ok": true
+}

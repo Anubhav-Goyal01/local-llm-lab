@@ -81,3 +81,11 @@
 03:40:15   FAILED to load: llama-27b-UD-Q4_K_XL
 03:44:32 restart: wait helper returned failure after any wait; oMLX model ids fixed; smoke tests pass
 03:44:32 night run start
+03:44:51 night run start
+03:46:05 bench llama-qwen4-UD-Q4_K_XL
+{"label": "llama-qwen4-UD-Q4_K_XL", "ok": true, "median": {"ttft_s": 2.06, "prefill_tps": 987.4, "decode_tps": 54.6, "completion_tokens": 500}, "error": null}
+03:47:07 bench llama-qwen4-UD-IQ4_XS
+{"label": "llama-qwen4-UD-IQ4_XS", "ok": true, "median": {"ttft_s": 2.0, "prefill_tps": 1016.7, "decode_tps": 59.6, "completion_tokens": 500}, "error": null}
+03:48:05 bench llama-qwen4-bartowski-IQ4_XS
+{"label": "llama-qwen4-bartowski-IQ4_XS", "ok": true, "median": {"ttft_s": 1.99, "prefill_tps": 1020.3, "decode_tps": 55.1, "completion_tokens": 500}, "error": null}
+03:49:06 bench llama-qwen4-UD-Q6_K

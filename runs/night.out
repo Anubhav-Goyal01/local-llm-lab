@@ -1,1 +1,5 @@
-03:44:32 night run start
+03:44:51 night run start
+03:46:05 bench llama-qwen4-UD-Q4_K_XL
+03:47:07 bench llama-qwen4-UD-IQ4_XS
+03:48:05 bench llama-qwen4-bartowski-IQ4_XS
+03:49:06 bench llama-qwen4-UD-Q6_K
