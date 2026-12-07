@@ -43,3 +43,7 @@
 02:06:21 tier3 ollama-default-27b t3-ci r1
 02:09:58   PASS []
 02:09:58 tier3 ollama-default-27b t4-refactor r1
+02:39:20   PASS []
+02:39:20 tier3 ollama-default-27b t5-tests r1
+02:43:00   PASS []
+02:43:00 tier3 ollama-default-27b t6-rounding r1

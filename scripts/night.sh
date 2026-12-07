@@ -51,8 +51,8 @@ say "night run start"; snap night-start
 # 1. head to head, Ollama defaults, 8 tasks x 3 runs each
 for r in r1 r2 r3; do all_tasks ollama-default qwen4 $OLLAMA $r; done
 snap after-h2h-qwen4
-for r in r1 r2 r3; do all_tasks ollama-default-27b qwen3.8:27b $OLLAMA $r; done
-snap after-h2h-27b
+all_tasks ollama-default-27b qwen3.8:27b $OLLAMA r1
+snap after-h2h-27b-r1
 
 # 2. tier 1 speed, every app and copy
 T1=$R/tier1
@@ -81,6 +81,10 @@ if [[ ! -f $T1/mlxvlm-qwen4-mlx-4bit.json ]]; then
   stop_all_but_ollama
 fi
 snap after-tier1
+
+# 2b. rest of the head to head (the 27B is slow, so speed numbers come first)
+for r in r2 r3; do all_tasks ollama-default-27b qwen3.8:27b $OLLAMA $r; done
+snap after-h2h-27b
 
 # 3. the other setups in Claude Code, 8 tasks x 1 run
 all_tasks ollama-q4km qwen4:35b-a3b-q4_K_M $OLLAMA r1
