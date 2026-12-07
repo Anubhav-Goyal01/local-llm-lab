@@ -19,6 +19,7 @@ wait_url() {  # wait_url URL
 }
 
 ollama_unload_all() {
+  local m
   for m in $(curl -s localhost:11434/api/ps | python3 -c 'import json,sys; print(" ".join(x["name"] for x in json.load(sys.stdin).get("models", [])))'); do
     curl -s localhost:11434/api/generate -d "{\"model\":\"$m\",\"keep_alive\":0}" > /dev/null
   done

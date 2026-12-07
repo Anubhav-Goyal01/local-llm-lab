@@ -17,8 +17,9 @@ SOURCE = LAB / "tasks/orders-service/base/orders/report.py"
 
 
 def prompt() -> str:
+    # a fresh first line every call, so no server can reuse a cached prompt
     code = SOURCE.read_text()[:7600]  # about 2,000 tokens
-    return ("Here is part of a Python module.\n\n```python\n" + code +
+    return (f"Request {time.time_ns()}. Here is part of a Python module.\n\n```python\n" + code +
             "\n```\n\nExplain what this module does, section by section, in about 400 words.")
 
 

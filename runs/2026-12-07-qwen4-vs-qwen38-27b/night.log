@@ -55,3 +55,9 @@
 03:27:18 tier3 ollama-default-27b t1-symptom r2
 03:31:11   PASS []
 03:31:11 STOP file found, exiting
+03:31:16 restarting with new order (speed tests before 27B r2, r3)
+03:31:17 night run start
+03:31:22 bench ollama-qwen3-8-27b
+{"label": "ollama-qwen3-8-27b", "ok": true, "median": {"ttft_s": 0.12, "prefill_tps": 16623.6, "decode_tps": 31.6, "completion_tokens": 500}, "error": null}
+03:32:44 bench ollama-qwen4-35b-a3b-q4_K_M
+{"label": "ollama-qwen4-35b-a3b-q4_K_M", "ok": true, "median": {"ttft_s": 0.04, "prefill_tps": 52941.5, "decode_tps": 55.2, "completion_tokens": 500}, "error": null}

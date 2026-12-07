@@ -1,0 +1,6 @@
+INFO:     Started server process [82752]
+INFO:     Waiting for application startup.
+2026-12-08 03:33:30,808 - INFO - Pre-loading language model: /Users/anubhavgoyal/Desktop/projects/local-llm-lab/models-cache/omlx/qwen4-mlx-4bit
+2026-12-08 03:33:30,809 - INFO - Loading model: /Users/anubhavgoyal/Desktop/projects/local-llm-lab/models-cache/omlx/qwen4-mlx-4bit
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8082 (Press CTRL+C to quit)

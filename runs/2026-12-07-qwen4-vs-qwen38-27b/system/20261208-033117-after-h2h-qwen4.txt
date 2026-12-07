@@ -1,0 +1,32 @@
+# after-h2h-qwen4  2026-12-08 03:31:17
+
+## disk
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1s1   926Gi    13Gi   420Gi     4%    487k  4.3G    0%   /
+/dev/disk3s5     926Gi   462Gi   420Gi    53%    4.0M  4.4G    0%   /System/Volumes/Data
+
+## memory
+Pages free: 431546 
+Pages active: 650698 
+Pages inactive: 568373 
+Pages wired down: 1326210 
+System-wide memory free percentage: 55%
+
+## swap
+total = 7168.00M  used = 5731.38M  free = 1436.62M  (encrypted)
+
+## gpu wired limit
+0
+
+## model dirs
+ 85G	/Users/anubhavgoyal/.ollama/models
+197G	/Users/anubhavgoyal/.cache/huggingface
+
+## brew
+llama.cpp 1.1.1
+ollama 0.40.21
+uv 0.13.13
+
+## casks
+lm-studio 0.4.30,2
+unsloth 0.1.929-beta

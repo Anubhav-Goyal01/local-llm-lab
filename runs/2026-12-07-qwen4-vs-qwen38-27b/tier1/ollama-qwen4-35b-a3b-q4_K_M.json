@@ -1,0 +1,47 @@
+{
+  "label": "ollama-qwen4-35b-a3b-q4_K_M",
+  "base": "http://localhost:11434",
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "extra": {},
+  "cold": {
+    "ttft_s": 6.64,
+    "total_s": 15.79,
+    "prompt_tokens": 2012,
+    "completion_tokens": 500,
+    "prefill_tps": 302.8,
+    "decode_tps": 54.5
+  },
+  "warm": [
+    {
+      "ttft_s": 0.04,
+      "total_s": 9.11,
+      "prompt_tokens": 2012,
+      "completion_tokens": 500,
+      "prefill_tps": 48364.5,
+      "decode_tps": 55.0
+    },
+    {
+      "ttft_s": 0.04,
+      "total_s": 9.08,
+      "prompt_tokens": 2012,
+      "completion_tokens": 500,
+      "prefill_tps": 52941.5,
+      "decode_tps": 55.2
+    },
+    {
+      "ttft_s": 0.04,
+      "total_s": 9.06,
+      "prompt_tokens": 2012,
+      "completion_tokens": 500,
+      "prefill_tps": 55077.5,
+      "decode_tps": 55.3
+    }
+  ],
+  "median": {
+    "ttft_s": 0.04,
+    "prefill_tps": 52941.5,
+    "decode_tps": 55.2,
+    "completion_tokens": 500
+  },
+  "ok": true
+}
