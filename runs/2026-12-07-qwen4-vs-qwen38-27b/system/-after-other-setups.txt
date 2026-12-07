@@ -1,0 +1,15 @@
+# after-other-setups  
+
+## disk
+
+## memory
+
+## swap
+
+## gpu wired limit
+
+## model dirs
+
+## brew
+
+## casks

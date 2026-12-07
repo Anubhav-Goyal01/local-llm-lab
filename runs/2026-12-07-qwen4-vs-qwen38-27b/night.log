@@ -68,3 +68,7 @@
 03:34:26 bench ollama-qwen4-35b-a3b-q4_K_M
 {"label": "ollama-qwen4-35b-a3b-q4_K_M", "ok": true, "median": {"ttft_s": 2.14, "prefill_tps": 949.7, "decode_tps": 57.0, "completion_tokens": 500}, "error": null}
 03:35:15 STOP file found, exiting
+03:35:22 restart: full PATH (llama-server, oMLX, sleep were not found)
+03:35:22 night run start
+03:35:35 bench ollama-qwen3-8-27b
+{"label": "ollama-qwen3-8-27b", "ok": true, "median": {"ttft_s": 5.58, "prefill_tps": 362.3, "decode_tps": 33.8, "completion_tokens": 500}, "error": null}

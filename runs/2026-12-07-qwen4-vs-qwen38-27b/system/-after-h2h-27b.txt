@@ -1,0 +1,15 @@
+# after-h2h-27b  
+
+## disk
+
+## memory
+
+## swap
+
+## gpu wired limit
+
+## model dirs
+
+## brew
+
+## casks
