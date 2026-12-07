@@ -1,3 +1,19 @@
 14:35:40 start unsloth-qwen4-UD-Q4_K_XL
 14:56:50 ok
 14:56:50 start unsloth-qwen38-27b-UD-Q4_K_XL
+15:09:59 ok
+15:10:00 start mlx-qwen4-4bit-text
+15:38:14 ok
+15:38:15 start mlx-qwen38-27b-4bit
+15:46:31 ok
+15:46:31 start unsloth-qwen4-MTP
+15:53:26 ok
+15:53:27 start unsloth-qwen4-UD-IQ4_XS
+16:07:16 ok
+16:07:16 start ollama-qwen4-q4_K_M
+16:23:20 ok
+16:23:20 start bartowski-qwen4-IQ4_XS
+16:43:40 ok
+16:43:40 start unsloth-qwen4-UD-Q6_K
+17:17:47 ok
+17:17:48 queue done

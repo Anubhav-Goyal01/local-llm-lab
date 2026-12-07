@@ -1,0 +1,32 @@
+# after-bartowski-qwen4-IQ4_XS-ok  2026-12-07 16:43:40
+
+## disk
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1s1   926Gi    13Gi   481Gi     3%    487k  4.3G    0%   /
+/dev/disk3s5     926Gi   409Gi   481Gi    46%    4.0M  5.0G    0%   /System/Volumes/Data
+
+## memory
+Pages free: 262142 
+Pages active: 1116542 
+Pages inactive: 1191430 
+Pages wired down: 186431 
+System-wide memory free percentage: 83%
+
+## swap
+total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+
+## gpu wired limit
+0
+
+## model dirs
+ 85G	/Users/anubhavgoyal/.ollama/models
+150G	/Users/anubhavgoyal/.cache/huggingface
+
+## brew
+llama.cpp 1.1.1
+ollama 0.40.21
+uv 0.13.13
+
+## casks
+lm-studio 0.4.30,2
+unsloth 0.1.929-beta
