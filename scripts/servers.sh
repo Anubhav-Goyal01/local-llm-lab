@@ -25,6 +25,7 @@ ollama_unload_all() {
 }
 
 ollama_load() {  # ollama_load MODEL
+  ensure_ollama
   ollama_unload_all
   curl -s localhost:11434/api/generate -d "{\"model\":\"$1\",\"prompt\":\"hi\",\"stream\":false,\"options\":{\"num_predict\":1}}" > /dev/null
 }
@@ -53,4 +54,10 @@ stop_all_but_ollama() {
   pkill -f "omlx-cli serve" 2>/dev/null
   pkill -f "mlx_vlm.server" 2>/dev/null
   sleep 5
+}
+
+ensure_ollama() {  # start Ollama if it is not running (64K context, 30 min keep-alive)
+  curl -sf -o /dev/null localhost:11434/api/version && return
+  OLLAMA_CONTEXT_LENGTH=65536 OLLAMA_KEEP_ALIVE=30m nohup ollama serve >> $LAB/runs/ollama-serve.log 2>&1 &
+  wait_url localhost:11434/api/version
 }

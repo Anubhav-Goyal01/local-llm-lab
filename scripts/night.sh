@@ -17,6 +17,7 @@ snap() { scripts/snapshot.sh $1 $R/system > /dev/null; }
 task() {  # task SETUP MODEL BASE TASK RUN
   check_stop
   [[ -f $R/tier3/$1/$4/$5/check.json ]] && return
+  ensure_ollama
   say "tier3 $1 $4 $5"
   scripts/run-task.sh $1 $2 $3 $4 $5 $R/tier3 > /dev/null 2>&1
   say "  $(python3 -c "import json;d=json.load(open('$R/tier3/$1/$4/$5/check.json'));print('PASS' if d['pass'] else 'FAIL', [k for k,v in d['checks'].items() if not v])" 2>/dev/null || echo 'no check result')"
