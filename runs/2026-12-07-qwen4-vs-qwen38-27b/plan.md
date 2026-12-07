@@ -63,4 +63,16 @@ Recorded per run: time to first reply, total time, pass/fail, number of turns, t
 
 ## Versions
 
-(filled in at install)
+| | Version | Installed from |
+|---|---|---|
+| Ollama | 0.40.21 | Homebrew |
+| llama.cpp | build 12977 (1579b0254) | Homebrew |
+| LM Studio | 0.4.30+2 | Homebrew cask |
+| Unsloth Desktop | 0.1.929-beta | Homebrew cask |
+| oMLX | 0.8.5 | GitHub release DMG (first stable with Qwen4) |
+| mlx | 0.32.5 | PyPI |
+| mlx-lm | 0.32.2 (no Qwen4 model yet) | PyPI |
+| mlx-vlm | 0.8.3 (has qwen4_moe_text) | PyPI |
+| vllm-metal | not installed: Homebrew refuses, Command Line Tools don't support macOS 27 | - |
+
+System snapshots before and after each step: `system/`.

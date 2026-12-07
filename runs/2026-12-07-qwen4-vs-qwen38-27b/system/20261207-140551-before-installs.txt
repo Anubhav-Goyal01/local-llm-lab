@@ -1,0 +1,26 @@
+# before-installs  2026-12-07 14:05:51
+
+## disk
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1s1   926Gi    13Gi   741Gi     2%    487k  4.3G    0%   /
+/dev/disk3s5     926Gi   161Gi   741Gi    18%    3.7M  7.8G    0%   /System/Volumes/Data
+
+## memory
+Pages free: 150162 
+Pages active: 1287008 
+Pages inactive: 1289832 
+Pages wired down: 240870 
+System-wide memory free percentage: 88%
+
+## swap
+total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+
+## gpu wired limit
+0
+
+## model dirs
+4.5G	/Users/anubhavgoyal/.cache/huggingface
+
+## brew
+
+## casks
