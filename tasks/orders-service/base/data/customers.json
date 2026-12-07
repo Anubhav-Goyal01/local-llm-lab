@@ -1,0 +1,98 @@
+[
+  {
+    "id": "C001",
+    "name": "Aarav Mehta",
+    "email": "aarav@example.com",
+    "country": "IN",
+    "timezone": "Asia/Kolkata",
+    "tier": "vip"
+  },
+  {
+    "id": "C002",
+    "name": "Priya Nair",
+    "email": "priya@example.com",
+    "country": "IN",
+    "timezone": "Asia/Kolkata",
+    "tier": "standard"
+  },
+  {
+    "id": "C003",
+    "name": "Rohan Gupta",
+    "email": "rohan@example.com",
+    "country": "IN",
+    "timezone": "Asia/Kolkata",
+    "tier": "standard"
+  },
+  {
+    "id": "C004",
+    "name": "Ishita Rao",
+    "email": "ishita@example.com",
+    "country": "IN",
+    "timezone": "Asia/Kolkata",
+    "tier": "standard"
+  },
+  {
+    "id": "C005",
+    "name": "Emily Carter",
+    "email": "emily@example.com",
+    "country": "US",
+    "timezone": "America/New_York",
+    "tier": "standard"
+  },
+  {
+    "id": "C006",
+    "name": "Jake Morales",
+    "email": "jake@example.com",
+    "country": "US",
+    "timezone": "America/Los_Angeles",
+    "tier": "vip"
+  },
+  {
+    "id": "C007",
+    "name": "Hannah Lee",
+    "email": "hannah@example.com",
+    "country": "US",
+    "timezone": "America/Chicago",
+    "tier": "standard"
+  },
+  {
+    "id": "C008",
+    "name": "Oliver Bennett",
+    "email": "oliver@example.com",
+    "country": "GB",
+    "timezone": "Europe/London",
+    "tier": "standard"
+  },
+  {
+    "id": "C009",
+    "name": "Sophie Turner",
+    "email": "sophie@example.com",
+    "country": "GB",
+    "timezone": "Europe/London",
+    "tier": "standard"
+  },
+  {
+    "id": "C010",
+    "name": "Lukas Weber",
+    "email": "lukas@example.com",
+    "country": "DE",
+    "timezone": "Europe/Berlin",
+    "tier": "standard"
+  },
+  {
+    "id": "C011",
+    "name": "Mia Schneider",
+    "email": "mia@example.com",
+    "country": "DE",
+    "timezone": "Europe/Berlin",
+    "tier": "vip"
+  },
+  {
+    "id": "C012",
+    "name": "Yuki Tanaka",
+    "email": "yuki@example.com",
+    "country": "JP",
+    "timezone": "Asia/Tokyo",
+    "tier": "standard"
+  }
+]

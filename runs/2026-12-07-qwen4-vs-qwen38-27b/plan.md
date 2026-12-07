@@ -36,7 +36,7 @@ Recorded: same as tier 1, plus pass/fail on 2 of the tasks for reasoning effort.
 
 ## Tier 3: Claude Code, 5 tasks
 
-All five run on one project in `tasks/orders-service/`: a small Python service with a CLI, about 20 files and 30K tokens of code. Each task starts from its own branch of it. Pass/fail comes from hidden tests the model never sees, kept outside the working copy.
+All five run on one project in [`tasks/orders-service/`](../../tasks/orders-service/): a small Python service with a CLI, 31 files, about 1,800 lines (15K tokens), 62 tests, standard library only. Each task starts from its own copy built by `tools/make_variant.py`. Pass/fail comes from hidden tests the model never sees, kept outside the working copy.
 
 | # | Task | Prompt given | What it tests | Pass |
 |---|---|---|---|---|

@@ -1,0 +1,1 @@
+orders/report.py has grown too big. Split it into a package, orders/report/, with separate modules for the calculations and for each output format. Every existing import from orders.report must keep working, and the report output must not change.
