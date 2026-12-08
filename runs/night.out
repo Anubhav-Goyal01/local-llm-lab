@@ -30,3 +30,5 @@
 08:40:11 tier3 llama-qwen4-UD-Q4_K_XL t8-speed r1
 08:59:31   PASS []
 08:59:41 tier3 omlx-qwen4 t1-symptom r1
+09:03:53   PASS []
+09:03:53 tier3 omlx-qwen4 t2-since r1

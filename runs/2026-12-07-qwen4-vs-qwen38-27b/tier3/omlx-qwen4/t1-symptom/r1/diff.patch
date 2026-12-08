@@ -1,0 +1,85 @@
+diff --git a/orders/timeutil.py b/orders/timeutil.py
+index 4383f16..ebe113c 100644
+--- a/orders/timeutil.py
++++ b/orders/timeutil.py
+@@ -38,7 +38,7 @@ def to_local(dt: datetime, tz_name: str) -> datetime:
+ 
+ def local_date(dt: datetime, tz_name: str) -> date:
+     """The calendar date of `dt` as seen in `tz_name`."""
+-    return dt.astimezone(UTC).replace(tzinfo=ZoneInfo(tz_name)).date()
++    return to_local(dt, tz_name).date()
+ 
+ 
+ def month_key(dt: datetime) -> str:
+diff --git a/tests/test_formatting.py b/tests/test_formatting.py
+index 6d075ed..c158d3d 100644
+--- a/tests/test_formatting.py
++++ b/tests/test_formatting.py
+@@ -43,3 +43,17 @@ class FormattingTests(unittest.TestCase):
+         out = order_detail(self.order, self.customer)
+         self.assertIn("2 x Thing (SKU-A)", out)
+         self.assertIn("Total: $45.00", out)
++
++    def test_row_date_uses_customer_timezone(self):
++        # 2026-02-10T20:30Z is 2026-02-11 02:00 in Kolkata, so the date
++        # column must show the 11th, not the UTC date (the 10th).
++        late = order(when=datetime(2026, 2, 10, 20, 30, tzinfo=timezone.utc))
++        kolkata = customer(country="IN", tz="Asia/Kolkata")
++        row = order_row(late, kolkata)
++        self.assertEqual(row["date"], "2026-02-11")
++
++    def test_detail_date_uses_customer_timezone(self):
++        late = order(when=datetime(2026, 2, 10, 20, 30, tzinfo=timezone.utc))
++        kolkata = customer(country="IN", tz="Asia/Kolkata")
++        out = order_detail(late, kolkata)
++        self.assertIn("Placed: 2026-02-11", out)
+diff --git a/tests/test_timeutil.py b/tests/test_timeutil.py
+index 9849fc6..863c936 100644
+--- a/tests/test_timeutil.py
++++ b/tests/test_timeutil.py
+@@ -1,7 +1,16 @@
+ import unittest
+ from datetime import date, datetime, timezone
+ 
+-from orders.timeutil import add_business_days, days_between, format_timestamp, month_key, parse_date, parse_timestamp
++from orders.timeutil import (
++    add_business_days,
++    days_between,
++    format_timestamp,
++    local_date,
++    month_key,
++    parse_date,
++    parse_timestamp,
++    to_local,
++)
+ 
+ 
+ class TimeutilTests(unittest.TestCase):
+@@ -35,3 +44,27 @@ class TimeutilTests(unittest.TestCase):
+         b = datetime(2026, 1, 11, 5, tzinfo=timezone.utc)
+         self.assertEqual(days_between(a, b), 10)
+         self.assertEqual(days_between(b, a), 10)
++
++    def test_to_local_converts_wall_clock(self):
++        # 2026-02-10T20:30Z is 2026-02-11 02:00 in Kolkata (UTC+5:30).
++        dt = datetime(2026, 2, 10, 20, 30, tzinfo=timezone.utc)
++        local = to_local(dt, "Asia/Kolkata")
++        self.assertEqual(local.utcoffset().total_seconds(), 5.5 * 3600)
++        self.assertEqual(
++            (local.year, local.month, local.day, local.hour, local.minute),
++            (2026, 2, 11, 2, 0),
++        )
++
++    def test_local_date_uses_timezone_not_utc(self):
++        # 2026-02-10T20:30Z is already 2026-02-11 02:00 in Kolkata; the
++        # customer's calendar date must be the local one, not the UTC one.
++        dt = datetime(2026, 2, 10, 20, 30, tzinfo=timezone.utc)
++        self.assertEqual(local_date(dt, "Asia/Kolkata"), date(2026, 2, 11))
++        self.assertEqual(local_date(dt, "UTC"), date(2026, 2, 10))
++
++    def test_local_date_near_midnight_utc(self):
++        # 23:30 UTC on the 10th is still the 10th in New York (UTC-5)
++        # but the 11th in Kolkata (UTC+5:30).
++        dt = datetime(2026, 2, 10, 23, 30, tzinfo=timezone.utc)
++        self.assertEqual(local_date(dt, "America/New_York"), date(2026, 2, 10))
++        self.assertEqual(local_date(dt, "Asia/Kolkata"), date(2026, 2, 11))
