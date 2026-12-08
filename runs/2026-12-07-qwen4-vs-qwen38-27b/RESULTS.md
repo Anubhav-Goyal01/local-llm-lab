@@ -6,13 +6,23 @@ Pass count per task across runs; time is the median wall time in minutes.
 
 | Setup | t1 | t2 | t3 | t4 | t5 | t6 | t7 | t8 | Total | Median min | Peak GB | Max swap GB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| llama-qwen4-UD-Q4_K_XL | 1/1 | 1/1 | 1/1 | 0/1 | 1/1 | 1/1 | 1/1 | 1/1 | 7/8 | 5.1 | 46.5 | 5.6 |
 | ollama-default | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 24/24 | 3.9 | 47.7 | 6.1 |
-| ollama-default-27b | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 2/2 | 2/2 | 22/22 | 7.1 | 47.0 | 5.9 |
+| ollama-default-27b | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 24/24 | 7.6 | 47.0 | 5.9 |
+| ollama-q4km | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 8/8 | 5.8 | 45.8 | 4.5 |
 
 ## Every run
 
 | Setup | Task | Run | Pass | Failed checks | Min | First reply s | Turns | Blocked | Errors |
 |---|---|---|---|---|---|---|---|---|---|
+| llama-qwen4-UD-Q4_K_XL | t1-symptom | r1 | yes |  | 3.8 | 18 | 41 | 4 | 2 |
+| llama-qwen4-UD-Q4_K_XL | t2-since | r1 | yes |  | 3.2 | 17 | 42 | 4 | 1 |
+| llama-qwen4-UD-Q4_K_XL | t3-ci | r1 | yes |  | 2.5 | 18 | 40 | 1 | 5 |
+| llama-qwen4-UD-Q4_K_XL | t4-refactor | r1 | no | is_package | 6.1 | 18 | 39 | 4 | 6 |
+| llama-qwen4-UD-Q4_K_XL | t5-tests | r1 | yes |  | 2.2 | 17 | 13 | 0 | 0 |
+| llama-qwen4-UD-Q4_K_XL | t6-rounding | r1 | yes |  | 5.1 | 17 | 27 | 2 | 0 |
+| llama-qwen4-UD-Q4_K_XL | t7-format | r1 | yes |  | 10.6 | 17 | 61 | 5 | 6 |
+| llama-qwen4-UD-Q4_K_XL | t8-speed | r1 | yes |  | 19.3 | 17 | 61 | 9 | 7 |
 | ollama-default | t1-symptom | r1 | yes |  | 2.9 | 42 | 30 | 7 | 2 |
 | ollama-default | t1-symptom | r2 | yes |  | 2.7 | 11 | 44 | 6 | 4 |
 | ollama-default | t1-symptom | r3 | yes |  | 1.1 | 11 | 15 | 3 | 0 |
@@ -57,8 +67,18 @@ Pass count per task across runs; time is the median wall time in minutes.
 | ollama-default-27b | t6-rounding | r3 | yes |  | 7.1 | 38 | 24 | 1 | 0 |
 | ollama-default-27b | t7-format | r1 | yes |  | 17.0 | 13 | 54 | 6 | 0 |
 | ollama-default-27b | t7-format | r2 | yes |  | 19.3 | 13 | 48 | 4 | 4 |
+| ollama-default-27b | t7-format | r3 | yes |  | 25.6 | 38 | 60 | 5 | 5 |
 | ollama-default-27b | t8-speed | r1 | yes |  | 21.4 | 16 | 64 | 8 | 6 |
 | ollama-default-27b | t8-speed | r2 | yes |  | 14.3 | 13 | 55 | 11 | 7 |
+| ollama-default-27b | t8-speed | r3 | yes |  | 21.4 | 39 | 65 | 9 | 6 |
+| ollama-q4km | t1-symptom | r1 | yes |  | 5.0 | 21 | 30 | 1 | 2 |
+| ollama-q4km | t2-since | r1 | yes |  | 6.2 | 22 | 40 | 5 | 1 |
+| ollama-q4km | t3-ci | r1 | yes |  | 1.7 | 18 | 24 | 1 | 0 |
+| ollama-q4km | t4-refactor | r1 | yes |  | 5.2 | 17 | 43 | 7 | 2 |
+| ollama-q4km | t5-tests | r1 | yes |  | 4.4 | 17 | 25 | 1 | 1 |
+| ollama-q4km | t6-rounding | r1 | yes |  | 5.8 | 18 | 25 | 2 | 0 |
+| ollama-q4km | t7-format | r1 | yes |  | 13.5 | 18 | 59 | 8 | 2 |
+| ollama-q4km | t8-speed | r1 | yes |  | 17.1 | 18 | 43 | 4 | 1 |
 
 ## Speed
 
