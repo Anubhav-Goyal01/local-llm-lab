@@ -171,3 +171,8 @@
 09:31:33 restart: settings round now, then oMLX Qwen4 until the user leaves
 09:31:34 night run start
 09:32:21 bench default
+{"label": "default", "ok": true, "median": {"ttft_s": 2.06, "prefill_tps": 986.0, "decode_tps": 54.4, "completion_tokens": 500}, "error": null}
+09:33:19 bench kv-q8_0
+{"label": "kv-q8_0", "ok": true, "median": {"ttft_s": 2.16, "prefill_tps": 940.0, "decode_tps": 54.4, "completion_tokens": 500}, "error": null}
+09:34:18 bench mtp
+{"label": "mtp", "ok": true, "median": {"ttft_s": 2.27, "prefill_tps": 894.9, "decode_tps": 57.3, "completion_tokens": 500}, "error": null}

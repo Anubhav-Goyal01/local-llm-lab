@@ -1,0 +1,47 @@
+{
+  "label": "kv-q8_0",
+  "base": "http://localhost:8081",
+  "model": "local",
+  "extra": {},
+  "cold": {
+    "ttft_s": 2.33,
+    "total_s": 11.59,
+    "prompt_tokens": 2034,
+    "completion_tokens": 500,
+    "prefill_tps": 873.1,
+    "decode_tps": 53.9
+  },
+  "warm": [
+    {
+      "ttft_s": 2.17,
+      "total_s": 11.39,
+      "prompt_tokens": 2034,
+      "completion_tokens": 500,
+      "prefill_tps": 935.5,
+      "decode_tps": 54.2
+    },
+    {
+      "ttft_s": 2.16,
+      "total_s": 11.33,
+      "prompt_tokens": 2034,
+      "completion_tokens": 500,
+      "prefill_tps": 940.0,
+      "decode_tps": 54.5
+    },
+    {
+      "ttft_s": 2.16,
+      "total_s": 11.33,
+      "prompt_tokens": 2034,
+      "completion_tokens": 500,
+      "prefill_tps": 940.8,
+      "decode_tps": 54.4
+    }
+  ],
+  "median": {
+    "ttft_s": 2.16,
+    "prefill_tps": 940.0,
+    "decode_tps": 54.4,
+    "completion_tokens": 500
+  },
+  "ok": true
+}

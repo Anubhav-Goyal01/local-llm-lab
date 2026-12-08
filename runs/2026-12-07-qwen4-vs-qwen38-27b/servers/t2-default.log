@@ -72,3 +72,13 @@
 0.40.186.785 I slot      release: id  2 | task 1008 | stop processing: n_tokens = 2533, truncated = 0
 0.40.188.798 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
 0.40.188.812 I slot launch_slot_: id  3 | task 1512 | processing task, is_child = 0
+0.45.255.522 I slot print_timing: id  3 | task 1512 | n_gen =    165, tg =  54.56 t/s, tg_3s =  54.89 t/s
+0.48.259.416 I slot print_timing: id  3 | task 1512 | n_gen =    328, tg =  54.41 t/s, tg_3s =  54.26 t/s
+0.51.260.736 I slot print_timing: id  3 | task 1512 | n_gen =    491, tg =  54.38 t/s, tg_3s =  54.31 t/s
+0.51.427.285 I slot print_timing: id  3 | task 1512 | prompt eval time =    2053.28 ms /  2034 tokens (    1.01 ms per token,   990.61 tokens per second)
+0.51.427.287 I slot print_timing: id  3 | task 1512 |        eval time =    9177.63 ms /   500 tokens (   18.39 ms per token,    54.37 tokens per second)
+0.51.427.289 I slot print_timing: id  3 | task 1512 |       total time =   11230.92 ms /  2534 tokens
+0.51.427.289 I slot print_timing: id  3 | task 1512 |    graphs reused =       1977
+0.51.427.289 I slot print_timing: id  3 | task 1512 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.51.427.343 I slot      release: id  3 | task 1512 | stop processing: n_tokens = 2533, truncated = 0
+0.51.444.897 I srv    operator(): operator(): cleaning up before exit...
