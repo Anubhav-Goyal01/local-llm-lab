@@ -115,3 +115,5 @@
 05:18:26 tier3 ollama-default-27b t1-symptom r3
 05:22:03   PASS []
 05:22:04 tier3 ollama-default-27b t2-since r3
+05:29:38   PASS []
+05:29:38 tier3 ollama-default-27b t3-ci r3
