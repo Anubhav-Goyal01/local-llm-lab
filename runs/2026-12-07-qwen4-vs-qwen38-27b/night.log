@@ -134,3 +134,7 @@
 07:12:17 restart: settings round moved before the slow 27B setups
 07:12:17 night run start
 07:12:31 tier3 ollama-q4km t2-since r1
+07:18:42   PASS []
+07:18:42 tier3 ollama-q4km t3-ci r1
+07:20:26   PASS []
+07:20:26 tier3 ollama-q4km t4-refactor r1
