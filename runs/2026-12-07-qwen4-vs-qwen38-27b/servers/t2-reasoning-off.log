@@ -1,0 +1,66 @@
+0.00.073.569 I srv  llama_server: initializing ...
+0.00.073.574 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.076.113 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.077.781 I srv    load_model: loading model '/Users/anubhavgoyal/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/85a51187d937d87d799be9a10fa30732ee31432c/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf'
+0.00.307.854 W model has unused tensor blk.40.hc_attn_norm.weight (size = 32768 bytes) -- ignoring
+0.00.307.860 W model has unused tensor blk.40.hc_attn_up.weight (size = 1441792 bytes) -- ignoring
+0.00.307.869 W model has unused tensor blk.40.hc_attn_down_inject.weight (size = 1464320 bytes) -- ignoring
+0.00.307.894 W model has unused tensor blk.40.hc_ffn_norm.weight (size = 32768 bytes) -- ignoring
+0.00.307.896 W model has unused tensor blk.40.hc_ffn_up.weight (size = 1441792 bytes) -- ignoring
+0.00.307.904 W model has unused tensor blk.40.hc_ffn_down_inject.weight (size = 1464320 bytes) -- ignoring
+0.00.307.938 W model has unused tensor blk.40.attn_q.weight (size = 11534336 bytes) -- ignoring
+0.00.307.947 W model has unused tensor blk.40.attn_k.weight (size = 720896 bytes) -- ignoring
+0.00.307.955 W model has unused tensor blk.40.attn_v.weight (size = 720896 bytes) -- ignoring
+0.00.307.969 W model has unused tensor blk.40.attn_output.weight (size = 5767168 bytes) -- ignoring
+0.00.307.977 W model has unused tensor blk.40.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.00.307.979 W model has unused tensor blk.40.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.00.307.981 W model has unused tensor blk.40.indexer.q_proj.weight (size = 2097152 bytes) -- ignoring
+0.00.307.990 W model has unused tensor blk.40.indexer.k_proj.weight (size = 524288 bytes) -- ignoring
+0.00.307.999 W model has unused tensor blk.40.indexer.q_norm.weight (size = 512 bytes) -- ignoring
+0.00.308.001 W model has unused tensor blk.40.indexer.k_norm.weight (size = 512 bytes) -- ignoring
+0.00.308.002 W model has unused tensor blk.40.ffn_gate_inp.weight (size = 2097152 bytes) -- ignoring
+0.00.308.011 W model has unused tensor blk.40.ffn_down_exps.weight (size = 184549376 bytes) -- ignoring
+0.00.308.027 W model has unused tensor blk.40.ffn_gate_exps.weight (size = 184549376 bytes) -- ignoring
+0.00.308.035 W model has unused tensor blk.40.ffn_up_exps.weight (size = 184549376 bytes) -- ignoring
+0.00.308.043 W model has unused tensor blk.40.ffn_gate_inp_shexp.weight (size = 8192 bytes) -- ignoring
+0.00.308.051 W model has unused tensor blk.40.ffn_gate_shexp.weight (size = 720896 bytes) -- ignoring
+0.00.308.060 W model has unused tensor blk.40.ffn_up_shexp.weight (size = 720896 bytes) -- ignoring
+0.00.308.068 W model has unused tensor blk.40.ffn_down_shexp.weight (size = 720896 bytes) -- ignoring
+0.00.308.077 W model has unused tensor blk.40.nextn.eh_proj.weight (size = 5767168 bytes) -- ignoring
+0.00.308.087 W model has unused tensor blk.40.nextn.enorm.weight (size = 8192 bytes) -- ignoring
+0.00.308.090 W model has unused tensor blk.40.nextn.hnorm.weight (size = 32768 bytes) -- ignoring
+0.00.308.093 W model has unused tensor blk.40.nextn.hc_head_norm.weight (size = 32768 bytes) -- ignoring
+0.00.308.095 W model has unused tensor blk.40.nextn.hc_head_down.weight (size = 1441792 bytes) -- ignoring
+0.00.308.104 W model has unused tensor blk.40.nextn.hc_head_up.weight (size = 1441792 bytes) -- ignoring
+0.01.252.308 I cmn          init: llama threadpool init, n_threads = 5
+0.01.327.111 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 65536, kv_unified = 'true'
+0.01.329.788 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.01.329.799 I srv  server_run_i: model loaded
+0.01.329.830 I srv  server_on_li: listening on http://127.0.0.1:8081
+0.03.083.808 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.03.083.824 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.08.153.307 I slot print_timing: id  0 | task 0 | n_gen =    163, tg =  53.99 t/s, tg_3s =  54.32 t/s
+0.11.154.288 I slot print_timing: id  0 | task 0 | n_gen =    325, tg =  53.98 t/s, tg_3s =  53.98 t/s
+0.14.165.508 I slot print_timing: id  0 | task 0 | n_gen =    488, tg =  54.03 t/s, tg_3s =  54.13 t/s
+0.14.386.406 I slot print_timing: id  0 | task 0 | prompt eval time =    2068.67 ms /  2035 tokens (    1.02 ms per token,   983.73 tokens per second)
+0.14.386.408 I slot print_timing: id  0 | task 0 |        eval time =    9233.90 ms /   500 tokens (   18.50 ms per token,    54.04 tokens per second)
+0.14.386.409 I slot print_timing: id  0 | task 0 |       total time =   11302.57 ms /  2535 tokens
+0.14.386.409 I slot print_timing: id  0 | task 0 |    graphs reused =        495
+0.14.386.410 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.14.386.494 I slot      release: id  0 | task 0 | stop processing: n_tokens = 2534, truncated = 0
+0.14.388.534 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.14.388.552 I slot launch_slot_: id  1 | task 504 | processing task, is_child = 0
+0.19.457.327 I slot print_timing: id  1 | task 504 | n_gen =    164, tg =  54.07 t/s, tg_3s =  54.40 t/s
+0.22.458.369 I slot print_timing: id  1 | task 504 | n_gen =    327, tg =  54.19 t/s, tg_3s =  54.31 t/s
+0.25.474.820 I slot print_timing: id  1 | task 504 | n_gen =    491, tg =  54.25 t/s, tg_3s =  54.37 t/s
+0.25.642.412 I slot print_timing: id  1 | task 504 | prompt eval time =    2046.41 ms /  2035 tokens (    1.01 ms per token,   994.43 tokens per second)
+0.25.642.415 I slot print_timing: id  1 | task 504 |        eval time =    9199.94 ms /   500 tokens (   18.44 ms per token,    54.24 tokens per second)
+0.25.642.415 I slot print_timing: id  1 | task 504 |       total time =   11246.34 ms /  2535 tokens
+0.25.642.416 I slot print_timing: id  1 | task 504 |    graphs reused =        989
+0.25.642.416 I slot print_timing: id  1 | task 504 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.25.642.469 I slot      release: id  1 | task 504 | stop processing: n_tokens = 2534, truncated = 0
+0.25.644.490 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.25.644.504 I slot launch_slot_: id  2 | task 1008 | processing task, is_child = 0
+0.30.721.073 I slot print_timing: id  2 | task 1008 | n_gen =    165, tg =  54.38 t/s, tg_3s =  54.71 t/s
+0.33.730.914 I slot print_timing: id  2 | task 1008 | n_gen =    328, tg =  54.27 t/s, tg_3s =  54.16 t/s
+0.36.747.888 I slot print_timing: id  2 | task 1008 | n_gen =    491, tg =  54.19 t/s, tg_3s =  54.03 t/s

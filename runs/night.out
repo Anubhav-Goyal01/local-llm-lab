@@ -2,3 +2,7 @@
 09:32:21 bench default
 09:33:19 bench kv-q8_0
 09:34:18 bench mtp
+09:45:17   FAILED to load: mlock
+09:45:31 bench ctx-32k
+09:46:29 bench ctx-128k
+09:47:27 bench reasoning-off

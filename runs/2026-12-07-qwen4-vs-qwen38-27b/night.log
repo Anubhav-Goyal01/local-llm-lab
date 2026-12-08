@@ -176,3 +176,9 @@
 {"label": "kv-q8_0", "ok": true, "median": {"ttft_s": 2.16, "prefill_tps": 940.0, "decode_tps": 54.4, "completion_tokens": 500}, "error": null}
 09:34:18 bench mtp
 {"label": "mtp", "ok": true, "median": {"ttft_s": 2.27, "prefill_tps": 894.9, "decode_tps": 57.3, "completion_tokens": 500}, "error": null}
+09:45:17   FAILED to load: mlock
+09:45:31 bench ctx-32k
+{"label": "ctx-32k", "ok": true, "median": {"ttft_s": 2.05, "prefill_tps": 990.0, "decode_tps": 54.4, "completion_tokens": 500}, "error": null}
+09:46:29 bench ctx-128k
+{"label": "ctx-128k", "ok": true, "median": {"ttft_s": 2.07, "prefill_tps": 981.9, "decode_tps": 54.5, "completion_tokens": 500}, "error": null}
+09:47:27 bench reasoning-off
