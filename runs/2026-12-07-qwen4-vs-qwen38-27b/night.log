@@ -166,3 +166,8 @@
 08:59:41 tier3 omlx-qwen4 t1-symptom r1
 09:03:53   PASS []
 09:03:53 tier3 omlx-qwen4 t2-since r1
+09:28:53   PASS []
+09:28:53 tier3 omlx-qwen4 t3-ci r1
+09:31:33 restart: settings round now, then oMLX Qwen4 until the user leaves
+09:31:34 night run start
+09:32:21 bench default

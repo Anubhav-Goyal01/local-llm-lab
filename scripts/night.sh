@@ -88,16 +88,6 @@ snap after-tier1
 for r in r2 r3; do all_tasks ollama-default-27b qwen3.8:27b $OLLAMA $r; done
 snap after-h2h-27b
 
-# 3. the other setups in Claude Code, 8 tasks x 1 run
-all_tasks ollama-q4km qwen4:35b-a3b-q4_K_M $OLLAMA r1
-ollama_unload_all
-if start_llama $R/servers/t3-llama-qwen4.log $Q4_XL; then all_tasks llama-qwen4-UD-Q4_K_XL local $LLAMA r1; fi
-stop_all_but_ollama
-if start_omlx $R/servers/t3-omlx.log; then
-  all_tasks omlx-qwen4 mlx-community--Qwen4-35B-A3B-4bit-text $OMLX r1
-fi
-stop_all_but_ollama
-
 # 4. tier 2 settings, llama.cpp with Unsloth UD-Q4_K_XL, one change at a time
 T2=$R/tier2
 t2() {  # t2 LABEL [llama-server flags...]
@@ -116,6 +106,17 @@ CTX=131072 t2 ctx-128k
 t2 reasoning-off --reasoning off
 for e in low high; do t2 reasoning-$e --reasoning-effort $e; done
 snap after-tier2
+
+# 3. the other setups in Claude Code, 8 tasks x 1 run
+all_tasks ollama-q4km qwen4:35b-a3b-q4_K_M $OLLAMA r1
+ollama_unload_all
+if start_llama $R/servers/t3-llama-qwen4.log $Q4_XL; then all_tasks llama-qwen4-UD-Q4_K_XL local $LLAMA r1; fi
+stop_all_but_ollama
+if start_omlx $R/servers/t3-omlx.log; then
+  all_tasks omlx-qwen4 mlx-community--Qwen4-35B-A3B-4bit-text $OMLX r1
+fi
+stop_all_but_ollama
+
 
 # the slow 27B setups last
 if start_omlx $R/servers/t3-omlx-27b.log; then
