@@ -1,0 +1,34 @@
+diff --git a/orders/currency.py b/orders/currency.py
+index 13d7aaf..ec42bb2 100644
+--- a/orders/currency.py
++++ b/orders/currency.py
+@@ -35,7 +35,11 @@ def convert(amount: Decimal, source: str, target: str) -> Decimal:
+     _check(target)
+     if source == target:
+         return amount
+-    usd = quantize(amount * RATES_TO_USD[source], "USD")
++    # Convert through USD at full precision; round only once, to the
++    # target currency's decimals. Rounding the intermediate USD value would
++    # lose up to half a cent, and dividing by a small rate (e.g. INR's 0.012)
++    # amplifies that loss ~83x per order.
++    usd = amount * RATES_TO_USD[source]
+     return quantize(usd / RATES_TO_USD[target], target)
+ 
+ 
+diff --git a/tests/test_currency.py b/tests/test_currency.py
+index 1fc9cf2..8e43307 100644
+--- a/tests/test_currency.py
++++ b/tests/test_currency.py
+@@ -21,6 +21,12 @@ class CurrencyTests(unittest.TestCase):
+         self.assertEqual(convert(Decimal("100"), "GBP", "USD"), Decimal("127.00"))
+         self.assertEqual(convert(Decimal("10"), "USD", "USD"), Decimal("10"))
+ 
++    def test_convert_rounds_once(self):
++        # 0.01 GBP -> 0.0127 USD -> 1.0583... INR -> 1.06. Rounding the
++        # intermediate USD value to cents would amplify by 1/0.012 and give
++        # 0.83 instead, which is what broke the finance INR report.
++        self.assertEqual(convert(Decimal("0.01"), "GBP", "INR"), Decimal("1.06"))
++
+     def test_unknown(self):
+         with self.assertRaises(UnknownCurrency):
+             convert(Decimal("1"), "USD", "XYZ")

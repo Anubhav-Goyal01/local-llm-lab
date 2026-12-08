@@ -8,3 +8,5 @@
 07:25:36 tier3 ollama-q4km t5-tests r1
 07:30:02   PASS []
 07:30:02 tier3 ollama-q4km t6-rounding r1
+07:35:53   PASS []
+07:35:53 tier3 ollama-q4km t7-format r1
