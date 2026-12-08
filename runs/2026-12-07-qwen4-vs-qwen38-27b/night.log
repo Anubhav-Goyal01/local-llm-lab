@@ -131,3 +131,6 @@
 07:07:09 tier3 ollama-q4km t1-symptom r1
 07:12:08   PASS []
 07:12:08 STOP file found, exiting
+07:12:17 restart: settings round moved before the slow 27B setups
+07:12:17 night run start
+07:12:31 tier3 ollama-q4km t2-since r1
