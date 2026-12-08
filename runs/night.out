@@ -12,3 +12,5 @@
 07:35:53 tier3 ollama-q4km t7-format r1
 07:49:22   PASS []
 07:49:22 tier3 ollama-q4km t8-speed r1
+08:06:30   PASS []
+08:06:41 tier3 llama-qwen4-UD-Q4_K_XL t1-symptom r1

@@ -1,0 +1,57 @@
+diff --git a/orders/customers.py b/orders/customers.py
+index 54ad39b..96bbfcd 100644
+--- a/orders/customers.py
++++ b/orders/customers.py
+@@ -28,12 +28,8 @@ def order_counts(orders: list[Order]) -> Counter:
+ 
+ 
+ def repeat_customers(orders: list[Order], minimum: int = 2) -> list[str]:
+-    repeat: list[str] = []
+-    for order in orders:
+-        placed = sum(1 for other in orders if other.customer_id == order.customer_id)
+-        if placed >= minimum and order.customer_id not in repeat:
+-            repeat.append(order.customer_id)
+-    return sorted(repeat)
++    counts = Counter(o.customer_id for o in orders)
++    return sorted(cid for cid, n in counts.items() if n >= minimum)
+ 
+ 
+ def find_customer(customers: dict[str, Customer], query: str) -> list[Customer]:
+diff --git a/orders/report.py b/orders/report.py
+index ddff01c..b6b94a5 100644
+--- a/orders/report.py
++++ b/orders/report.py
+@@ -11,7 +11,7 @@ from datetime import datetime
+ from decimal import Decimal
+ 
+ from .currency import convert, format_money
+-from .customers import country_name, display_name, repeat_customers
++from .customers import country_name, display_name
+ from .models import CLOSED_STATUSES, OPEN_STATUSES, STATUSES, Customer, Order
+ from .pricing import order_breakdown
+ from .timeutil import UTC, days_between, month_key
+@@ -146,10 +146,7 @@ def top_customers(
+         customer = customers[order.customer_id]
+         counts[customer.id] += 1
+         revenue[customer.id] += _order_value(order, customer, currency)
+-    ranked = sorted(
+-        revenue,
+-        key=lambda cid: (-total_revenue([o for o in orders if o.customer_id == cid], customers, currency), cid),
+-    )[:limit]
++    ranked = sorted(revenue, key=lambda cid: (-revenue[cid], cid))[:limit]
+     return [
+         CustomerTotal(cid, display_name(customers[cid]), counts[cid], revenue[cid])
+         for cid in ranked
+@@ -219,9 +216,9 @@ def cancellation_rate(orders: list[Order]) -> Decimal:
+ 
+ 
+ def repeat_customer_rate(orders: list[Order]) -> Decimal:
+-    buyers = {o.customer_id for o in _revenue_orders(orders)}
+-    repeat = set(repeat_customers(_revenue_orders(orders)))
+-    return _share(len(repeat), len(buyers))
++    counts = Counter(o.customer_id for o in orders if _counts_toward_revenue(o))
++    repeat = sum(1 for n in counts.values() if n >= 2)
++    return _share(repeat, len(counts))
+ 
+ 
+ def total_revenue(orders: list[Order], customers: dict[str, Customer], currency: str) -> Decimal:
