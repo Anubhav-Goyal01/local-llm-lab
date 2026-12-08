@@ -1,0 +1,1 @@
+[claude-code:unrecognized_model] {"model":"mlx-community--Qwen4-35B-A3B-4bit-text","query_source":"sdk"}

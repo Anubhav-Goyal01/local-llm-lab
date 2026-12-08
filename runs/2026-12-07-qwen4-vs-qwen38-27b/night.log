@@ -190,3 +190,7 @@
 09:50:33 tier3 omlx-qwen4 t3-ci r1
 09:56:43   PASS []
 09:56:43 tier3 omlx-qwen4 t4-refactor r1
+10:18:51   FAIL ['is_package', 'split_into_modules', 'actually_split']
+10:18:51 tier3 omlx-qwen4 t5-tests r1
+10:20:40   PASS []
+10:20:40 tier3 omlx-qwen4 t6-rounding r1
