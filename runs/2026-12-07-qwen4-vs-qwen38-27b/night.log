@@ -127,3 +127,5 @@
 06:19:59 tier3 ollama-default-27b t7-format r3
 06:45:38   PASS []
 06:45:38 tier3 ollama-default-27b t8-speed r3
+07:07:08   PASS []
+07:07:09 tier3 ollama-q4km t1-symptom r1

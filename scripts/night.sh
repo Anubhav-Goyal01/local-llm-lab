@@ -95,12 +95,8 @@ if start_llama $R/servers/t3-llama-qwen4.log $Q4_XL; then all_tasks llama-qwen4-
 stop_all_but_ollama
 if start_omlx $R/servers/t3-omlx.log; then
   all_tasks omlx-qwen4 mlx-community--Qwen4-35B-A3B-4bit-text $OMLX r1
-  all_tasks omlx-27b mlx-community--Qwen3.8-27B-4bit $OMLX r1
 fi
 stop_all_but_ollama
-if start_llama $R/servers/t3-llama-27b.log $B27_XL; then all_tasks llama-27b-UD-Q4_K_XL local $LLAMA r1; fi
-stop_all_but_ollama
-snap after-other-setups
 
 # 4. tier 2 settings, llama.cpp with Unsloth UD-Q4_K_XL, one change at a time
 T2=$R/tier2
@@ -120,5 +116,15 @@ CTX=131072 t2 ctx-128k
 t2 reasoning-off --reasoning off
 for e in low high; do t2 reasoning-$e --reasoning-effort $e; done
 snap after-tier2
+
+# the slow 27B setups last
+if start_omlx $R/servers/t3-omlx-27b.log; then
+  all_tasks omlx-27b mlx-community--Qwen3.8-27B-4bit $OMLX r1
+fi
+stop_all_but_ollama
+if start_llama $R/servers/t3-llama-27b.log $B27_XL; then all_tasks llama-27b-UD-Q4_K_XL local $LLAMA r1; fi
+stop_all_but_ollama
+snap after-other-setups
+
 
 say "night run done"
