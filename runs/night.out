@@ -26,3 +26,5 @@
 05:22:04 tier3 ollama-default-27b t2-since r3
 05:29:38   PASS []
 05:29:38 tier3 ollama-default-27b t3-ci r3
+05:33:19   PASS []
+05:33:19 tier3 ollama-default-27b t4-refactor r3
