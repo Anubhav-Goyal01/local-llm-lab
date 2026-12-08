@@ -15,7 +15,7 @@ WHITELIST_HINTS = ("requires approval", "can't be checked", "can hide arguments"
 
 
 def stream_stats(f: Path):
-    first, turns, blocked, real = None, 0, 0, 0
+    first, turns, blocked, real = None, None, 0, 0
     for raw in f.open():
         if "\t" not in raw:
             continue
@@ -39,6 +39,10 @@ def stream_stats(f: Path):
     return first, turns, blocked, real
 
 
+def finished(turns):
+    return turns is not None
+
+
 def peak(f: Path):
     used, swap = 0.0, 0.0
     if f.exists():
@@ -60,7 +64,7 @@ for check in sorted((run_dir / "tier3").glob("*/*/r[0-9]/check.json")):
     meta = json.loads((d / "meta.json").read_text())
     first, turns, blocked, real = stream_stats(d / "stream.jsonl")
     used, swap = peak(d / "mem.csv")
-    runs[setup][(task, rid)] = dict(passed=c["pass"], failed=[k for k, v in c["checks"].items() if not v],
+    runs[setup][(task, rid)] = dict(passed=c["pass"], timed_out=turns is None, failed=[k for k, v in c["checks"].items() if not v],
                                      wall=meta["wall_s"], first=first, turns=turns, blocked=blocked,
                                      real=real, used=used, swap=swap)
 
@@ -83,10 +87,11 @@ for setup, r in sorted(runs.items()):
 
 out += ["", "## Every run", "", "| Setup | Task | Run | Pass | Failed checks | Min | First reply s | Turns | Blocked | Errors |",
         "|---|---|---|---|---|---|---|---|---|---|"]
+# Pass "yes*" = the hidden checks pass but Claude Code hit the 30-minute limit before finishing
 for setup, r in sorted(runs.items()):
     for (task, rid), v in sorted(r.items()):
-        out.append(f"| {setup} | {task} | {rid} | {'yes' if v['passed'] else 'no'} | {', '.join(v['failed'])} | "
-                   f"{v['wall'] / 60:.1f} | {v['first'] or 0:.0f} | {v['turns']} | {v['blocked']} | {v['real']} |")
+        out.append(f"| {setup} | {task} | {rid} | {('yes*' if v['timed_out'] else 'yes') if v['passed'] else 'no'} | {', '.join(v['failed'])} | "
+                   f"{v['wall'] / 60:.1f} | {v['first'] or 0:.0f} | {v['turns'] if v['turns'] is not None else 'limit'} | {v['blocked']} | {v['real']} |")
 
 for tier in ("tier1", "tier2"):
     files = sorted((run_dir / tier).glob("*.json"))

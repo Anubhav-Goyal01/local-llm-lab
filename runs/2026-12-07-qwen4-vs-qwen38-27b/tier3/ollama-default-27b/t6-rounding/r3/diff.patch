@@ -1,0 +1,18 @@
+diff --git a/orders/currency.py b/orders/currency.py
+index 13d7aaf..72a2426 100644
+--- a/orders/currency.py
++++ b/orders/currency.py
+@@ -35,8 +35,11 @@ def convert(amount: Decimal, source: str, target: str) -> Decimal:
+     _check(target)
+     if source == target:
+         return amount
+-    usd = quantize(amount * RATES_TO_USD[source], "USD")
+-    return quantize(usd / RATES_TO_USD[target], target)
++    # Cross through USD in full precision, rounding only the final result.
++    # Rounding the intermediate USD figure too (double rounding) makes every
++    # non-USD report diverge from Finance's per-order spreadsheet.
++    converted = amount * RATES_TO_USD[source] / RATES_TO_USD[target]
++    return quantize(converted, target)
+ 
+ 
+ def _group_digits(integer_part: str, currency: str) -> str:

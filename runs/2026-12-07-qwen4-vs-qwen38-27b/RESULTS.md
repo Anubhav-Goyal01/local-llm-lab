@@ -6,7 +6,8 @@ Pass count per task across runs; time is the median wall time in minutes.
 
 | Setup | t1 | t2 | t3 | t4 | t5 | t6 | t7 | t8 | Total | Median min | Peak GB | Max swap GB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ollama-default | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 1/1 | 1/1 | 1/1 | 13/13 | 2.9 | 47.5 | 3.4 |
+| ollama-default | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 24/24 | 3.9 | 47.7 | 6.1 |
+| ollama-default-27b | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 2/2 | 2/2 | 22/22 | 7.1 | 47.0 | 5.9 |
 
 ## Every run
 
@@ -14,14 +15,63 @@ Pass count per task across runs; time is the median wall time in minutes.
 |---|---|---|---|---|---|---|---|---|---|
 | ollama-default | t1-symptom | r1 | yes |  | 2.9 | 42 | 30 | 7 | 2 |
 | ollama-default | t1-symptom | r2 | yes |  | 2.7 | 11 | 44 | 6 | 4 |
+| ollama-default | t1-symptom | r3 | yes |  | 1.1 | 11 | 15 | 3 | 0 |
 | ollama-default | t2-since | r1 | yes |  | 2.0 | 8 | 27 | 0 | 0 |
 | ollama-default | t2-since | r2 | yes |  | 1.7 | 5 | 26 | 1 | 0 |
+| ollama-default | t2-since | r3 | yes |  | 2.1 | 5 | 29 | 2 | 0 |
 | ollama-default | t3-ci | r1 | yes |  | 1.1 | 5 | 32 | 1 | 2 |
 | ollama-default | t3-ci | r2 | yes |  | 1.4 | 4 | 30 | 2 | 1 |
+| ollama-default | t3-ci | r3 | yes |  | 2.8 | 4 | 51 | 3 | 1 |
 | ollama-default | t4-refactor | r1 | yes |  | 6.9 | 9 | 49 | 4 | 5 |
 | ollama-default | t4-refactor | r2 | yes |  | 4.8 | 5 | 47 | 5 | 3 |
+| ollama-default | t4-refactor | r3 | yes |  | 9.9 | 5 | 51 | 6 | 11 |
 | ollama-default | t5-tests | r1 | yes |  | 3.5 | 9 | 22 | 5 | 3 |
 | ollama-default | t5-tests | r2 | yes |  | 1.4 | 7 | 14 | 0 | 0 |
+| ollama-default | t5-tests | r3 | yes |  | 3.9 | 5 | 21 | 0 | 3 |
 | ollama-default | t6-rounding | r1 | yes |  | 8.7 | 11 | 35 | 5 | 1 |
+| ollama-default | t6-rounding | r2 | yes |  | 5.3 | 4 | 31 | 4 | 1 |
+| ollama-default | t6-rounding | r3 | yes |  | 2.6 | 4 | 18 | 0 | 0 |
 | ollama-default | t7-format | r1 | yes |  | 5.6 | 10 | 58 | 4 | 4 |
+| ollama-default | t7-format | r2 | yes |  | 10.3 | 31 | 76 | 2 | 2 |
+| ollama-default | t7-format | r3 | yes |  | 16.0 | 6 | 61 | 6 | 4 |
 | ollama-default | t8-speed | r1 | yes |  | 17.6 | 9 | 61 | 7 | 4 |
+| ollama-default | t8-speed | r2 | yes |  | 25.4 | 9 | 18 | 7 | 4 |
+| ollama-default | t8-speed | r3 | yes |  | 16.6 | 8 | 61 | 7 | 6 |
+| ollama-default-27b | t1-symptom | r1 | yes |  | 5.8 | 45 | 28 | 3 | 2 |
+| ollama-default-27b | t1-symptom | r2 | yes |  | 3.9 | 40 | 19 | 2 | 0 |
+| ollama-default-27b | t1-symptom | r3 | yes |  | 3.6 | 15 | 24 | 2 | 4 |
+| ollama-default-27b | t2-since | r1 | yes |  | 6.9 | 16 | 39 | 6 | 1 |
+| ollama-default-27b | t2-since | r2 | yes |  | 6.8 | 43 | 33 | 4 | 0 |
+| ollama-default-27b | t2-since | r3 | yes |  | 7.6 | 39 | 34 | 3 | 1 |
+| ollama-default-27b | t3-ci | r1 | yes |  | 3.6 | 13 | 30 | 1 | 0 |
+| ollama-default-27b | t3-ci | r2 | yes |  | 3.6 | 16 | 26 | 0 | 0 |
+| ollama-default-27b | t3-ci | r3 | yes |  | 3.7 | 38 | 20 | 0 | 0 |
+| ollama-default-27b | t4-refactor | r1 | yes |  | 29.4 | 14 | 55 | 8 | 4 |
+| ollama-default-27b | t4-refactor | r2 | yes |  | 16.6 | 14 | 46 | 7 | 4 |
+| ollama-default-27b | t4-refactor | r3 | yes* |  | 30.0 | 39 | limit | 5 | 6 |
+| ollama-default-27b | t5-tests | r1 | yes |  | 3.6 | 13 | 13 | 2 | 1 |
+| ollama-default-27b | t5-tests | r2 | yes |  | 6.8 | 13 | 16 | 6 | 0 |
+| ollama-default-27b | t5-tests | r3 | yes |  | 9.6 | 39 | 28 | 4 | 8 |
+| ollama-default-27b | t6-rounding | r1 | yes |  | 5.8 | 16 | 27 | 4 | 2 |
+| ollama-default-27b | t6-rounding | r2 | yes |  | 14.2 | 14 | 36 | 5 | 6 |
+| ollama-default-27b | t6-rounding | r3 | yes |  | 7.1 | 38 | 24 | 1 | 0 |
+| ollama-default-27b | t7-format | r1 | yes |  | 17.0 | 13 | 54 | 6 | 0 |
+| ollama-default-27b | t7-format | r2 | yes |  | 19.3 | 13 | 48 | 4 | 4 |
+| ollama-default-27b | t8-speed | r1 | yes |  | 21.4 | 16 | 64 | 8 | 6 |
+| ollama-default-27b | t8-speed | r2 | yes |  | 14.3 | 13 | 55 | 11 | 7 |
+
+## Speed
+
+| Setup | Loads | First token s | Prefill tok/s | Decode tok/s | Peak GB | Note |
+|---|---|---|---|---|---|---|
+| llama-27b-UD-Q4_K_XL | yes | 7.87 | 262.2 | 13.6 | 38.0 |  |
+| llama-qwen4-UD-IQ4_XS | yes | 2.0 | 1016.7 | 59.6 | 34.2 |  |
+| llama-qwen4-UD-Q4_K_XL | yes | 2.06 | 987.4 | 54.6 | 38.8 |  |
+| llama-qwen4-UD-Q6_K | yes | 2.14 | 951.0 | 53.0 | 42.7 |  |
+| llama-qwen4-bartowski-IQ4_XS | yes | 1.99 | 1020.3 | 55.1 | 35.0 |  |
+| mlxvlm-qwen4-mlx-4bit | no |  |  |  | 28.2 | HTTPError: HTTP Error 400: Bad Request |
+| ollama-qwen3-8-27b | yes | 5.58 | 362.3 | 33.8 | 38.7 |  |
+| ollama-qwen4-35b-a3b-q4_K_M | yes | 2.14 | 949.7 | 57.0 | 40.6 |  |
+| ollama-qwen4 | yes | 1.04 | 1948.6 | 66.5 | 41.6 |  |
+| omlx-qwen38-27b-mlx-4bit | yes | 5.35 | 386.1 | 17.3 | 41.9 |  |
+| omlx-qwen4-mlx-4bit | yes | 0.91 | 2226.4 | 97.8 | 43.5 |  |
