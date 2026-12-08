@@ -194,3 +194,9 @@
 10:18:51 tier3 omlx-qwen4 t5-tests r1
 10:20:40   PASS []
 10:20:40 tier3 omlx-qwen4 t6-rounding r1
+10:34:29   PASS []
+10:34:29 tier3 omlx-qwen4 t7-format r1
+10:37:41   FAIL ['data_file_is_v2', 'data_values_exact', 'saves_v2_round_trip']
+10:37:41 tier3 omlx-qwen4 t8-speed r1
+10:38:02   FAIL ['fast_enough']
+10:38:12 tier3 omlx-27b t1-symptom r1

@@ -10,6 +10,7 @@ Pass count per task across runs; time is the median wall time in minutes.
 | ollama-default | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 24/24 | 3.9 | 47.7 | 6.1 |
 | ollama-default-27b | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 24/24 | 7.6 | 47.0 | 5.9 |
 | ollama-q4km | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 8/8 | 5.8 | 45.8 | 4.5 |
+| omlx-qwen4 | 1/1 | 1/1 | 1/1 | 0/1 | 1/1 | 1/1 | 0/1 | 0/1 | 5/8 | 6.2 | 45.9 | 5.5 |
 
 ## Every run
 
@@ -79,6 +80,14 @@ Pass count per task across runs; time is the median wall time in minutes.
 | ollama-q4km | t6-rounding | r1 | yes |  | 5.8 | 18 | 25 | 2 | 0 |
 | ollama-q4km | t7-format | r1 | yes |  | 13.5 | 18 | 59 | 8 | 2 |
 | ollama-q4km | t8-speed | r1 | yes |  | 17.1 | 18 | 43 | 4 | 1 |
+| omlx-qwen4 | t1-symptom | r1 | yes |  | 4.2 | 16 | 47 | 3 | 1 |
+| omlx-qwen4 | t2-since | r1 | yes |  | 25.0 | 3 | 46 | 1 | 1 |
+| omlx-qwen4 | t3-ci | r1 | yes |  | 6.2 | 8 | 54 | 1 | 1 |
+| omlx-qwen4 | t4-refactor | r1 | no | is_package, split_into_modules, actually_split | 22.1 | 3 | 25 | 2 | 0 |
+| omlx-qwen4 | t5-tests | r1 | yes |  | 1.8 | 3 | 14 | 0 | 1 |
+| omlx-qwen4 | t6-rounding | r1 | yes |  | 13.8 | 3 | 43 | 4 | 0 |
+| omlx-qwen4 | t7-format | r1 | no | data_file_is_v2, data_values_exact, saves_v2_round_trip | 3.2 | 3 | 24 | 0 | 1 |
+| omlx-qwen4 | t8-speed | r1 | no | fast_enough | 0.0 | 1 | 1 | 0 | 0 |
 
 ## Speed
 
@@ -95,3 +104,16 @@ Pass count per task across runs; time is the median wall time in minutes.
 | ollama-qwen4 | yes | 1.04 | 1948.6 | 66.5 | 41.6 |  |
 | omlx-qwen38-27b-mlx-4bit | yes | 5.35 | 386.1 | 17.3 | 41.9 |  |
 | omlx-qwen4-mlx-4bit | yes | 0.91 | 2226.4 | 97.8 | 43.5 |  |
+
+## Settings
+
+| Setup | Loads | First token s | Prefill tok/s | Decode tok/s | Peak GB | Note |
+|---|---|---|---|---|---|---|
+| ctx-128k | yes | 2.07 | 981.9 | 54.5 | 41.2 |  |
+| ctx-32k | yes | 2.05 | 990.0 | 54.4 | 39.4 |  |
+| default | yes | 2.06 | 986.0 | 54.4 | 38.8 |  |
+| kv-q8_0 | yes | 2.16 | 940.0 | 54.4 | 38.4 |  |
+| mtp | yes | 2.27 | 894.9 | 57.3 | 41.7 |  |
+| reasoning-high | yes | 2.07 | 980.8 | 54.6 | 39.5 |  |
+| reasoning-low | yes | 2.07 | 983.6 | 54.5 | 39.5 |  |
+| reasoning-off | yes | 2.06 | 986.7 | 54.2 | 39.3 |  |
