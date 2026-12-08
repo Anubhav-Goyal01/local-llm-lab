@@ -182,3 +182,9 @@
 09:46:29 bench ctx-128k
 {"label": "ctx-128k", "ok": true, "median": {"ttft_s": 2.07, "prefill_tps": 981.9, "decode_tps": 54.5, "completion_tokens": 500}, "error": null}
 09:47:27 bench reasoning-off
+{"label": "reasoning-off", "ok": true, "median": {"ttft_s": 2.06, "prefill_tps": 986.7, "decode_tps": 54.2, "completion_tokens": 500}, "error": null}
+09:48:26 bench reasoning-low
+{"label": "reasoning-low", "ok": true, "median": {"ttft_s": 2.07, "prefill_tps": 983.6, "decode_tps": 54.5, "completion_tokens": 500}, "error": null}
+09:49:24 bench reasoning-high
+{"label": "reasoning-high", "ok": true, "median": {"ttft_s": 2.07, "prefill_tps": 980.8, "decode_tps": 54.6, "completion_tokens": 500}, "error": null}
+09:50:33 tier3 omlx-qwen4 t3-ci r1

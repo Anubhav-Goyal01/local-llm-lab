@@ -100,7 +100,7 @@ t2() {  # t2 LABEL [llama-server flags...]
 t2 default
 t2 kv-q8_0 -ctk q8_0 -ctv q8_0
 t2 mtp --spec-type draft-mtp -md $Q4_MTP
-t2 mlock --mlock
+t2 mlock --load-mode mlock
 CTX=32768 t2 ctx-32k
 CTX=131072 t2 ctx-128k
 t2 reasoning-off --reasoning off

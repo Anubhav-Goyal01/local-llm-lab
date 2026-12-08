@@ -6,3 +6,6 @@
 09:45:31 bench ctx-32k
 09:46:29 bench ctx-128k
 09:47:27 bench reasoning-off
+09:48:26 bench reasoning-low
+09:49:24 bench reasoning-high
+09:50:33 tier3 omlx-qwen4 t3-ci r1

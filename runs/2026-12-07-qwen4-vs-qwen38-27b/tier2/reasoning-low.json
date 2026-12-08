@@ -1,0 +1,47 @@
+{
+  "label": "reasoning-low",
+  "base": "http://localhost:8081",
+  "model": "local",
+  "extra": {},
+  "cold": {
+    "ttft_s": 2.07,
+    "total_s": 11.25,
+    "prompt_tokens": 2034,
+    "completion_tokens": 500,
+    "prefill_tps": 980.8,
+    "decode_tps": 54.4
+  },
+  "warm": [
+    {
+      "ttft_s": 2.05,
+      "total_s": 11.21,
+      "prompt_tokens": 2034,
+      "completion_tokens": 500,
+      "prefill_tps": 990.5,
+      "decode_tps": 54.5
+    },
+    {
+      "ttft_s": 2.07,
+      "total_s": 11.22,
+      "prompt_tokens": 2034,
+      "completion_tokens": 500,
+      "prefill_tps": 983.6,
+      "decode_tps": 54.5
+    },
+    {
+      "ttft_s": 2.14,
+      "total_s": 11.31,
+      "prompt_tokens": 2034,
+      "completion_tokens": 500,
+      "prefill_tps": 948.6,
+      "decode_tps": 54.4
+    }
+  ],
+  "median": {
+    "ttft_s": 2.07,
+    "prefill_tps": 983.6,
+    "decode_tps": 54.5,
+    "completion_tokens": 500
+  },
+  "ok": true
+}

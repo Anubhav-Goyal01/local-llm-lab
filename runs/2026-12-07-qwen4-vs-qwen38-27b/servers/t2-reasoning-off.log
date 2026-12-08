@@ -64,3 +64,21 @@
 0.30.721.073 I slot print_timing: id  2 | task 1008 | n_gen =    165, tg =  54.38 t/s, tg_3s =  54.71 t/s
 0.33.730.914 I slot print_timing: id  2 | task 1008 | n_gen =    328, tg =  54.27 t/s, tg_3s =  54.16 t/s
 0.36.747.888 I slot print_timing: id  2 | task 1008 | n_gen =    491, tg =  54.19 t/s, tg_3s =  54.03 t/s
+0.36.915.651 I slot print_timing: id  2 | task 1008 | prompt eval time =    2052.97 ms /  2035 tokens (    1.01 ms per token,   991.25 tokens per second)
+0.36.915.654 I slot print_timing: id  2 | task 1008 |        eval time =    9210.53 ms /   500 tokens (   18.46 ms per token,    54.18 tokens per second)
+0.36.915.654 I slot print_timing: id  2 | task 1008 |       total time =   11263.50 ms /  2535 tokens
+0.36.915.657 I slot print_timing: id  2 | task 1008 |    graphs reused =       1483
+0.36.915.657 I slot print_timing: id  2 | task 1008 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.36.915.711 I slot      release: id  2 | task 1008 | stop processing: n_tokens = 2534, truncated = 0
+0.36.917.664 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.36.917.678 I slot launch_slot_: id  3 | task 1512 | processing task, is_child = 0
+0.42.026.926 I slot print_timing: id  3 | task 1512 | n_gen =    164, tg =  54.08 t/s, tg_3s =  54.41 t/s
+0.45.034.813 I slot print_timing: id  3 | task 1512 | n_gen =    327, tg =  54.13 t/s, tg_3s =  54.19 t/s
+0.48.038.557 I slot print_timing: id  3 | task 1512 | n_gen =    490, tg =  54.18 t/s, tg_3s =  54.27 t/s
+0.48.221.107 I slot print_timing: id  3 | task 1512 | prompt eval time =    2087.43 ms /  2035 tokens (    1.03 ms per token,   974.88 tokens per second)
+0.48.221.109 I slot print_timing: id  3 | task 1512 |        eval time =    9208.47 ms /   500 tokens (   18.45 ms per token,    54.19 tokens per second)
+0.48.221.110 I slot print_timing: id  3 | task 1512 |       total time =   11295.90 ms /  2535 tokens
+0.48.221.110 I slot print_timing: id  3 | task 1512 |    graphs reused =       1977
+0.48.221.111 I slot print_timing: id  3 | task 1512 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.48.221.164 I slot      release: id  3 | task 1512 | stop processing: n_tokens = 2534, truncated = 0
+0.48.237.465 I srv    operator(): operator(): cleaning up before exit...
