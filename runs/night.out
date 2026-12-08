@@ -20,3 +20,7 @@
 08:13:37 tier3 llama-qwen4-UD-Q4_K_XL t3-ci r1
 08:16:08   PASS []
 08:16:08 tier3 llama-qwen4-UD-Q4_K_XL t4-refactor r1
+08:22:17   FAIL ['is_package']
+08:22:17 tier3 llama-qwen4-UD-Q4_K_XL t5-tests r1
+08:24:28   PASS []
+08:24:28 tier3 llama-qwen4-UD-Q4_K_XL t6-rounding r1
