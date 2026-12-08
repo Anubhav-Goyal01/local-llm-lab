@@ -9,3 +9,5 @@
 09:48:26 bench reasoning-low
 09:49:24 bench reasoning-high
 09:50:33 tier3 omlx-qwen4 t3-ci r1
+09:56:43   PASS []
+09:56:43 tier3 omlx-qwen4 t4-refactor r1
