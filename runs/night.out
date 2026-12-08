@@ -26,3 +26,5 @@
 08:24:28 tier3 llama-qwen4-UD-Q4_K_XL t6-rounding r1
 08:29:33   PASS []
 08:29:33 tier3 llama-qwen4-UD-Q4_K_XL t7-format r1
+08:40:11   PASS []
+08:40:11 tier3 llama-qwen4-UD-Q4_K_XL t8-speed r1
