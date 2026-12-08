@@ -1,0 +1,40 @@
+diff --git a/orders/currency.py b/orders/currency.py
+index 13d7aaf..c02b5e9 100644
+--- a/orders/currency.py
++++ b/orders/currency.py
+@@ -35,7 +35,12 @@ def convert(amount: Decimal, source: str, target: str) -> Decimal:
+     _check(target)
+     if source == target:
+         return amount
+-    usd = quantize(amount * RATES_TO_USD[source], "USD")
++    # Cross through USD in a single step and round only at the end. Rounding
++    # the intermediate USD amount first would quantize it to a coarse step in
++    # the source currency -- one US cent is ~Rs 0.83 or ~yen 1.49 at these
++    # rates -- so every converted order would lose up to half a step and the
++    # error would accumulate across the whole report.
++    usd = amount * RATES_TO_USD[source]
+     return quantize(usd / RATES_TO_USD[target], target)
+ 
+ 
+diff --git a/tests/test_currency.py b/tests/test_currency.py
+index 1fc9cf2..124e2e0 100644
+--- a/tests/test_currency.py
++++ b/tests/test_currency.py
+@@ -21,6 +21,17 @@ class CurrencyTests(unittest.TestCase):
+         self.assertEqual(convert(Decimal("100"), "GBP", "USD"), Decimal("127.00"))
+         self.assertEqual(convert(Decimal("10"), "USD", "USD"), Decimal("10"))
+ 
++    def test_convert_rounds_only_once(self):
++        # The cross-rate must be applied in one step. Rounding the USD
++        # intermediate first truncates to a coarse step in the source
++        # currency (a cent is ~Rs 0.83 or ~yen 1.49 at these rates), and the
++        # error compounds across every order in a report.
++        self.assertEqual(convert(Decimal("14.67"), "GBP", "INR"), Decimal("1552.58"))
++        self.assertEqual(convert(Decimal("3960"), "JPY", "INR"), Decimal("2211.00"))
++        # A USD target has no intermediate to lose, which is why USD reports
++        # always reconciled.
++        self.assertEqual(convert(Decimal("14.67"), "GBP", "USD"), Decimal("18.63"))
++
+     def test_unknown(self):
+         with self.assertRaises(UnknownCurrency):
+             convert(Decimal("1"), "USD", "XYZ")
