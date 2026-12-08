@@ -1,0 +1,45 @@
+diff --git a/orders/timeutil.py b/orders/timeutil.py
+index 4383f16..ebe113c 100644
+--- a/orders/timeutil.py
++++ b/orders/timeutil.py
+@@ -38,7 +38,7 @@ def to_local(dt: datetime, tz_name: str) -> datetime:
+ 
+ def local_date(dt: datetime, tz_name: str) -> date:
+     """The calendar date of `dt` as seen in `tz_name`."""
+-    return dt.astimezone(UTC).replace(tzinfo=ZoneInfo(tz_name)).date()
++    return to_local(dt, tz_name).date()
+ 
+ 
+ def month_key(dt: datetime) -> str:
+diff --git a/tests/test_timeutil.py b/tests/test_timeutil.py
+index 9849fc6..e224c03 100644
+--- a/tests/test_timeutil.py
++++ b/tests/test_timeutil.py
+@@ -1,7 +1,7 @@
+ import unittest
+ from datetime import date, datetime, timezone
+ 
+-from orders.timeutil import add_business_days, days_between, format_timestamp, month_key, parse_date, parse_timestamp
++from orders.timeutil import add_business_days, days_between, format_timestamp, local_date, month_key, parse_date, parse_timestamp
+ 
+ 
+ class TimeutilTests(unittest.TestCase):
+@@ -26,6 +26,18 @@ class TimeutilTests(unittest.TestCase):
+     def test_month_key(self):
+         self.assertEqual(month_key(datetime(2026, 3, 31, 12, tzinfo=timezone.utc)), "2026-03")
+ 
++    def test_local_date_uses_customer_timezone(self):
++        # 21:37Z on Jan 3 is already Jan 4 in Kolkata (UTC+5:30) and still Jan 3
++        # in New York (UTC-5 in winter would be Jan 2 evening -- use a midday
++        # UTC instant to keep the New York expectation unambiguous).
++        dt = parse_timestamp("2026-01-03T21:37:00Z")
++        self.assertEqual(local_date(dt, "Asia/Kolkata"), date(2026, 1, 4))
++        self.assertEqual(local_date(dt, "UTC"), date(2026, 1, 3))
++        # Negative offset: 01:01Z on Jan 3 is Jan 2 evening in New York.
++        dt = parse_timestamp("2026-01-03T01:01:00Z")
++        self.assertEqual(local_date(dt, "America/New_York"), date(2026, 1, 2))
++        self.assertEqual(local_date(dt, "Asia/Tokyo"), date(2026, 1, 3))
++
+     def test_business_days_skip_weekend(self):
+         self.assertEqual(add_business_days(date(2026, 3, 6), 1), date(2026, 3, 9))
+         self.assertEqual(add_business_days(date(2026, 3, 2), 5), date(2026, 3, 9))

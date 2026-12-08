@@ -38,3 +38,5 @@
 06:45:38 tier3 ollama-default-27b t8-speed r3
 07:07:08   PASS []
 07:07:09 tier3 ollama-q4km t1-symptom r1
+07:12:08   PASS []
+07:12:08 STOP file found, exiting
