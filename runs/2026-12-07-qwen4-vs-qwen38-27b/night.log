@@ -140,3 +140,5 @@
 07:20:26 tier3 ollama-q4km t4-refactor r1
 07:25:36   PASS []
 07:25:36 tier3 ollama-q4km t5-tests r1
+07:30:02   PASS []
+07:30:02 tier3 ollama-q4km t6-rounding r1
