@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qwen night run</title>
+<meta name="claude:search" content="A one-page report on an overnight test of two local Qwen models running coding tasks in Claude Code on a 48GB Mac. It shows a timeline of the night, pass counts, time per task, speed tests across apps, what went wrong, and how the results can shape an article. Styled like a newspaper graphics page with teal and claret marks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a lab report read before writing an article, dense and exact
+   IDEA a newspaper graphics desk page about one long night of tests
+   PICTURE the night drawn at true time scale, model runs in colour, breaks left empty
+   COLOUR pale pink ground, ink, teal for Qwen4-35B-A3B, claret for Qwen3.8-27B
+   TYPE Libre Franklin 800 for heads, Libre Franklin for text
+   LAYOUT finding and figures across the top, the night band full width, sections in two columns, one on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#6b5f5a,#b3a49c);--rule:light-dark(#e8bfb3,#3d302a);--card:light-dark(#fff1ec,#261d18);--q4:light-dark(#0d7680,#3fb3bd);--q27:light-dark(#990f3d,#e0557f);--oth:light-dark(#5c534f,#8f837c);--fix:light-dark(#d9a400,#e6b92e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:24ch}
+h2{font-weight:800;font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:18px 0 4px}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:17px;max-width:62ch}
+.mut{color:var(--mut)}.small{font-size:14px}
+.q4{color:var(--q4);font-weight:600}.q27{color:var(--q27);font-weight:600}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;padding-top:12px;border-top:1px solid var(--rule);margin-top:18px}
+.nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+.nav a:hover,.nav a:focus-visible{border-color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0;margin:22px 0 0;border-top:2px solid var(--ink)}
+.figs div{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule)}
+.figs b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1.05;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mut)}
+.night{margin-top:28px}
+.ticks,.lane{position:relative;height:34px}
+.ticks{height:22px;border-bottom:1px solid var(--ink);font-size:13px;color:var(--mut)}
+.ticks i{position:absolute;bottom:3px;transform:translateX(-50%);font-style:normal;white-space:nowrap}
+.lane{border-bottom:1px solid var(--rule);margin:0}
+.lane .lbl{position:absolute;left:0;top:-1px;font-size:13px;color:var(--mut);z-index:1}
+.lane .seg{position:absolute;top:16px;height:14px;border-radius:2px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.sched b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.alt{background:var(--card)}
+.db{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6.6em;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.db .tr{position:relative;height:22px}
+.db .ln{position:absolute;top:10px;height:2px;background:var(--mut)}
+.db .p{position:absolute;top:4px;width:14px;height:14px;border-radius:50%;transform:translateX(-50%)}
+.db .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.axis{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6.6em;gap:10px;font-size:13px;color:var(--mut)}
+.axis div{position:relative;height:18px}
+.axis i{position:absolute;transform:translateX(-50%);font-style:normal}
+.bars .r{display:grid;grid-template-columns:13em minmax(0,1fr) 4em;gap:10px;align-items:center;padding:5px 0;font-size:14px;border-bottom:1px solid var(--rule)}
+.bars .b{height:14px;background:var(--oth);border-radius:2px}
+.bars .n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600;border-bottom:1px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.angle{border-top:2px solid var(--ink);padding-top:12px}
+.angles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:22px 32px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--q4);color:var(--bg);margin-left:6px;vertical-align:2px}
+ol.plan{padding-left:1.3em;margin:0}ol.plan li{margin:0 0 10px;max-width:70ch}
+details{margin-top:12px;font-size:15px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(prefers-reduced-motion:no-preference){.lane .seg{animation:grow .7s ease-out both;transform-origin:left}@keyframes grow{from{transform:scaleX(0)}}}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:block;border:0;padding:2px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut)}.bars .r{grid-template-columns:8.5em minmax(0,1fr) 3.4em}.db,.axis{grid-template-columns:6em minmax(0,1fr) 5.4em}.lane .lbl{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Both models passed all 24 runs. Qwen4-35B-A3B needed half the time.</h1>
+<p class="lede">The night of 7 to 8 December on the M5 Pro with 48GB: <span class="q4">Qwen4-35B-A3B</span> and <span class="q27">Qwen3.8-27B</span> worked through 8 coding tasks in Claude Code, 3 times each, graded by hidden checks. Then the same Qwen4 ran in three other apps, and every app got a speed test. The app that won the speed test lost the real work.</p>
+<div class="figs" id="figs"></div>
+<div class="night" id="night"></div>
+<div class="key">
+<span><i style="background:var(--q4)"></i>Qwen4 head to head</span>
+<span><i style="background:var(--q27)"></i>Qwen3.8-27B head to head</span>
+<span><i style="background:var(--oth)"></i>other apps and speed tests</span>
+<span><i style="background:var(--fix)"></i>restarts and fixes</span>
+<span class="mut">empty = laptop off or paused</span>
+</div>
+<nav class="nav"><a href="#timeline">Timeline</a><a href="#h2h">Head to head</a><a href="#apps">Same model, four apps</a><a href="#speed">Speed tests</a><a href="#tasks">The 8 tasks</a><a href="#trust">What to trust</a><a href="#article">For the article</a><a href="#title">Title and subtitle</a><a href="#gaps">Gaps</a></nav>
+</div></header>
+
+<section class="band alt" id="timeline"><div class="wrap grid2">
+<div>
+<h2>Twelve hours of runs, spread over sixteen hours of clock</h2>
+<p>The models ran for about <b id="runh"></b> between 19:00 on 7 December and 10:45 the next morning. The gaps were the commute home, two pauses while you stepped away, and fifteen minutes of fixing the runner at 03:31.</p>
+<p>The 27B ate most of the night: its three passes took about <b id="h27"></b> of task time, against <b id="h4"></b> for Qwen4's three passes over the same tasks.</p>
+<p class="small mut">Times are rounded from night.log. Qwen4's first pass ran partly at the office and partly at home before the night restart.</p>
+</div>
+<ul class="sched" id="sched"></ul>
+</div></section>
+
+<section class="band" id="h2h"><div class="wrap grid2">
+<div>
+<h2>Same pass count, the 27B is slower on every task</h2>
+<p>Median minutes per task over 3 runs, Ollama, default settings. Both reached 24 of 24. The widest gap is the refactor: one 27B run hit the 30-minute limit and still passed the checks on the files it left.</p>
+<p>The gap shrinks on the hardest task, the speed fix (t8), where both models spent most of their time running the slow report, not writing.</p>
+<p>Both models pushed the Mac to its limit: peaks of 47.7GB and 47.0GB with about 6GB of swap. Both were thinking (hundreds of thinking blocks in the logs), even though the usage counter reported zero thinking tokens.</p>
+<table><thead><tr><th></th><th class="n">Qwen4</th><th class="n">27B</th></tr></thead><tbody id="tot"></tbody></table>
+</div>
+<div>
+<div id="db"></div>
+<p class="small mut" style="margin-top:10px"><span class="dot" style="background:var(--q4)"></span>Qwen4-35B-A3B <span class="dot" style="background:var(--q27);margin-left:12px"></span>Qwen3.8-27B. Right column: Qwen4 / 27B minutes.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="apps"><div class="wrap">
+<h2>Same Qwen4, four apps: the fastest one passed the fewest tasks</h2>
+<p>One run per task outside the head to head, so these are signals, not averages.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>App and copy</th><th class="n">Passed</th><th class="n">Median min</th><th>What happened</th></tr></thead><tbody id="apptab"></tbody></table></div>
+</div></section>
+
+<section class="band" id="speed"><div class="wrap grid2">
+<div>
+<h2>Speed tests: oMLX wins by a third, and settings barely matter</h2>
+<p>Output speed in tokens per second, 500-token answers to a 7,600-character prompt, median of 3 warm runs. Each prompt starts with a unique line so no app can reuse a cached answer.</p>
+<div class="bars" id="bars"></div>
+<p class="small mut" style="margin-top:10px">mlx-vlm could not load Qwen4 at all ("2268 parameters not in model").</p>
+</div>
+<div>
+<h3>Settings on llama.cpp (Qwen4 UD-Q4_K_XL)</h3>
+<div class="scroll"><table><thead><tr><th>Setting</th><th class="n">tok/s</th><th class="n">Peak GB</th></tr></thead><tbody id="settab"></tbody></table></div>
+<p class="small" style="margin-top:10px">Only the MTP draft head moved the number, about 5%, for 3GB more memory. KV cache type, context size and reasoning level changed nothing you would notice.</p>
+<h3>Prompt reading speed (prefill)</h3>
+<p class="small">Qwen4: 2,226 tok/s on oMLX, 1,949 on Ollama, about 1,000 on llama.cpp. The 27B: 362 to 386 on Ollama and oMLX, 262 on llama.cpp. That gap is why the 27B's first reply in Claude Code took 15 to 45 seconds.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="tasks"><div class="wrap">
+<h2>The 8 tasks, each on a small Python orders service</h2>
+<p>The model sees only the task prompt and the repo. The checks live outside the repo and run after Claude Code exits.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Task</th><th>What it asks</th><th>Passes when</th></tr></thead><tbody id="tasktab"></tbody></table></div>
+</div></section>
+
+<section class="band" id="trust"><div class="wrap grid2">
+<div>
+<h2>What went wrong in the runner, and what was thrown out</h2>
+<ul class="sched" id="bugs"></ul>
+</div>
+<div>
+<h2>What to trust</h2>
+<p><b>Solid:</b> the head to head. 48 runs, same app, same settings, hidden checks, all logs kept.</p>
+<p><b>Good signal:</b> the speed tests after the cache fix, and the 27B being slow on every app it ran on.</p>
+<p><b>One run each:</b> Ollama q4_K_M, llama.cpp and oMLX in Claude Code. Use them as "here is what happened", not as rates.</p>
+<p><b>Not proven:</b> why oMLX stalled. Its log shows the prefix cache working, so it is not re-reading everything. What the log does show: its memory guard tripping 202 times, and a 262K context limit where the other apps were capped at 64K.</p>
+<p><b>Allowlist effect:</b> llama.cpp's refactor failure was the model trying plain <code>rm</code>, which the test blocked, then asking for approval. Ollama's runs used <code>git rm</code>. Say this if you use it.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="article"><div class="wrap">
+<h2>For the article: one verdict, one twist, one practical answer</h2>
+<p class="lede">Lead with the verdict your subtitle asks for, then the surprise that a reader cannot get from a benchmark chart: the app changed the outcome more than the model did.</p>
+<div class="angles" id="angles"></div>
+<h2 style="margin-top:36px">Proposed structure</h2>
+<ol class="plan" id="plan"></ol>
+<h3>Findings and where each one goes</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Finding</th><th>Use it as</th></tr></thead><tbody id="usetab"></tbody></table></div>
+</div></section>
+
+<section class="band" id="title"><div class="wrap grid2">
+<div>
+<h2>Your title works with two small fixes</h2>
+<p><b>Yours:</b> "i test qwen4 and qwen3 straight for 12 hours on my Mac"</p>
+<p><b>Fixes:</b> "Qwen3" reads as the old family; the model is Qwen3.8-27B. "Straight" is not quite true: about 11.7 hours of runs with breaks. "For 12 Hours" alone holds up.</p>
+<p><b>Suggested:</b> "I Tested Qwen4 and Qwen3.8 for 12 Hours on My Mac"</p>
+</div>
+<div>
+<h2>The subtitle question is fair if the piece answers it</h2>
+<p><b>Yours:</b> "is qwen4 now the best open source model available for daily use?"</p>
+<p>We tested two models, so the article can't crown the best of all open models. It can answer "best of these two for daily coding on a 48GB Mac", clearly yes. Keep the question and answer it inside that scope in the closing section.</p>
+<p><b>Tighter version:</b> "Is Qwen4 now the best open model for daily use on a Mac?"</p>
+<p class="small mut">Your call on the hook; this is the only flag.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="gaps"><div class="wrap">
+<h2>Gaps, if a second night is worth it</h2>
+<ul class="sched" id="gapl"></ul>
+<p class="small mut" style="margin-top:14px">Source: local-llm-lab, runs/2026-12-07-qwen4-vs-qwen38-27b (RESULTS.md, NOTES.md, night.log).</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const H=t=>{const[h,m]=t.split(':').map(Number);return(h<19?h+24:h)*60+m-19*60};
+const SPAN=H('10:45');
+const pct=v=>(v/SPAN*100).toFixed(2)+'%';
+const segs=[
+['19:00','19:45','q4','Qwen4 first pass starts, at the office'],
+['22:49','23:25','q4','Qwen4 first pass continues at home'],
+['00:22','01:53','q4','Qwen4 passes 2 and 3 (restart at 00:22)'],
+['01:53','03:31','q27','Qwen3.8-27B pass 1'],
+['03:31','03:46','fix','Runner fixes: PATH clobbered, wait_url, oMLX ids'],
+['03:46','03:56','oth','Speed tests, all apps'],
+['03:56','07:07','q27','Qwen3.8-27B passes 2 and 3'],
+['07:07','08:06','oth','Ollama q4_K_M copy, 8 tasks'],
+['08:06','08:59','oth','llama.cpp UD-Q4_K_XL, 8 tasks'],
+['08:59','09:31','oth','oMLX Qwen4, first half'],
+['09:32','09:50','oth','Settings speed tests on llama.cpp'],
+['09:50','10:38','oth','oMLX Qwen4, second half'],
+['10:38','10:45','oth','oMLX 27B started, stopped for the office']];
+const lanes=[['Head to head',s=>s[2]=='q4'||s[2]=='q27'],['Other runs',s=>s[2]=='oth'],['Fixes',s=>s[2]=='fix']];
+const col={q4:'var(--q4)',q27:'var(--q27)',oth:'var(--oth)',fix:'var(--fix)'};
+const ticks=['19:00','21:00','23:00','01:00','03:00','05:00','07:00','09:00'];
+$('night').innerHTML='<div class="ticks">'+ticks.map(t=>`<i style="left:${pct(H(t))}">${t}</i>`).join('')+'</div>'+
+lanes.map(([n,f])=>`<div class="lane"><span class="lbl">${n}</span>`+segs.filter(f).map(s=>`<span class="seg" title="${s[0]} to ${s[1]}: ${s[3]}" style="left:${pct(H(s[0]))};width:${pct(H(s[1])-H(s[0]))};background:${col[s[2]]}"></span>`).join('')+'</div>').join('');
+const runMin=segs.reduce((a,s)=>a+H(s[1])-H(s[0]),0);
+$('runh').textContent=(runMin/60).toFixed(1)+' hours';
+$('sched').innerHTML=segs.map(s=>`<li><b>${s[0]}–${s[1]}</b><span><span class="dot" style="background:${col[s[2]]}"></span>${s[3]}</span></li>`).join('');
+
+const T=['t1-symptom','t2-since','t3-ci','t4-refactor','t5-tests','t6-rounding','t7-format','t8-speed'];
+const q4=[[2.9,2.7,1.1],[2.0,1.7,2.1],[1.1,1.4,2.8],[6.9,4.8,9.9],[3.5,1.4,3.9],[8.7,5.3,2.6],[5.6,10.3,16.0],[17.6,25.4,16.6]];
+const q27=[[5.8,3.9,3.6],[6.9,6.8,7.6],[3.6,3.6,3.7],[29.4,16.6,30.0],[3.6,6.8,9.6],[5.8,14.2,7.1],[17.0,19.3,25.6],[21.4,14.3,21.4]];
+const med=a=>[...a].sort((x,y)=>x-y)[1];
+const sum=a=>a.flat().reduce((x,y)=>x+y,0);
+const all=a=>a.flat().sort((x,y)=>x-y),mid=a=>{const s=all(a),n=s.length;return(s[n/2-1]+s[n/2])/2};
+$('h4').textContent=(sum(q4)/60).toFixed(1)+' hours';$('h27').textContent=(sum(q27)/60).toFixed(1)+' hours';
+const MAX=30;
+const order=T.map((t,i)=>i).sort((a,b)=>(med(q27[b])-med(q4[b]))-(med(q27[a])-med(q4[a])));
+$('db').innerHTML='<div class="axis"><span></span><div>'+[0,10,20,30].map(v=>`<i style="left:${v/MAX*100}%">${v} min</i>`).join('')+'</div><span></span></div>'+
+order.map(i=>{const a=med(q4[i]),b=med(q27[i]);return`<div class="db"><span>${T[i]}</span><div class="tr"><span class="ln" style="left:${a/MAX*100}%;width:${(b-a)/MAX*100}%"></span><span class="p" style="left:${a/MAX*100}%;background:var(--q4)"></span><span class="p" style="left:${b/MAX*100}%;background:var(--q27)"></span></div><span class="v">${a.toFixed(1)} / ${b.toFixed(1)}</span></div>`}).join('');
+$('tot').innerHTML=[['Passed','24/24','24/24'],['Median per task','3.9 min','7.6 min'],['All 24 runs',(sum(q4)/60).toFixed(1)+' h',(sum(q27)/60).toFixed(1)+' h'],['Output speed on Ollama','66.5 tok/s','33.8 tok/s'],['Peak memory / swap','47.7 / 6.1 GB','47.0 / 5.9 GB']].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('');
+$('figs').innerHTML=[['24/24',' passed by each model'],['3.9 vs 7.6','median minutes per task'],['97.8','tok/s on oMLX, the fastest app'],['5/8','tasks oMLX finished in Claude Code']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+
+const apps=[['Ollama, default copy (nvfp4 on MLX)','24/24','3.9','Clean on all 3 passes. The baseline.'],
+['Ollama, q4_K_M copy','8/8','5.8','Clean, about 50% slower than the default copy.'],
+['llama.cpp, Unsloth UD-Q4_K_XL','7/8','5.1','Refactor failed: tried plain rm three times (blocked by the test allowlist), never git rm, then asked for approval.'],
+['oMLX, MLX 4-bit','5/8','6.2','The since-date task took 25 min against 2 on Ollama, 22.5 of them in 19 stalls. Refactor and format: wrote a plan, ended the turn without doing it. Speed task: memory guard refused the request ("would require ~31.20 GB").']];
+$('apptab').innerHTML=apps.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+
+const sp=[['oMLX, Qwen4',97.8],['Ollama, Qwen4 nvfp4',66.5],['llama.cpp, UD-IQ4_XS',59.6],['Ollama, Qwen4 q4_K_M',57.0],['llama.cpp, bartowski IQ4_XS',55.1],['llama.cpp, UD-Q4_K_XL',54.6],['llama.cpp, UD-Q6_K',53.0],['Ollama, 27B',33.8,1],['oMLX, 27B',17.3,1],['llama.cpp, 27B',13.6,1]];
+$('bars').innerHTML=sp.map(r=>`<div class="r"><span>${r[0]}</span><div><div class="b" style="width:${r[1]/100*100}%;${r[2]?'background:var(--q27)':(r[0].startsWith('oMLX')?'background:var(--q4)':'')}"></div></div><span class="n">${r[1]}</span></div>`).join('');
+$('settab').innerHTML=[['Default',54.4,38.8],['MTP draft head',57.3,41.7],['KV cache q8_0',54.4,38.4],['Context 32K',54.4,39.4],['Context 128K',54.5,41.2],['Reasoning off, low, high','about 54.5','–'],['mlock','not run (bad flag)','–']].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('');
+
+const tasks=[['t1-symptom','Fix a date bug from the symptom alone','An India order at 01:45 and a New York order at 21:30 both show their local date'],
+['t2-since','Add a --since filter','Keeps every order on or after the date, works with --status, rejects bad dates, README updated'],
+['t3-ci','Make a broken test suite pass','Three breaks fixed without touching tests/ or data/'],
+['t4-refactor','Split a big report file into a package','3+ modules, all old names importable, output byte-identical'],
+['t5-tests','Write tests for pricing','Tests pass on the real code and fail on two planted bugs'],
+['t6-rounding','Fix currency drift','INR, JPY, EUR, GBP and USD reports match, rates unchanged'],
+['t7-format','Migrate the data file to a v2 format','Integer minor units, old files still load, every output byte-identical'],
+['t8-speed','Make a slow report fast','20,000 orders, same output, within 1.6x of the fast version; fixing one of two slow spots fails']];
+$('tasktab').innerHTML=tasks.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const bugs=[['Fixed','Output path broke after cd, made absolute'],['Fixed','Diffs missed new files, now staged before diff'],['Rerun','First refactor run failed because git rm was blocked; kept as r1-blocked-rm'],['Thrown out','Ollama reused cached prompts: impossible prefill of 16K to 52K tok/s; moved to cached-prompt/'],['Thrown out','A loop variable named path wiped PATH at 03:31, so servers "failed" in 1 second; moved to bad-path/'],['Fixed','wait_url returned failure after any wait'],['Not run','mlock used a flag llama.cpp does not have; set aside in bad-flag/']];
+$('bugs').innerHTML=bugs.map(b=>`<li><b>${b[0]}</b><span>${b[1]}</span></li>`).join('');
+
+const angles=[['The daily driver verdict','Answers your subtitle. Qwen4 matches the 27B on every check and finishes in half the time, with less waiting for the first reply. Clean, 48 runs, hard to argue with.',1],
+['The speed test lied','oMLX was a third faster than anything else and finished 5 of 8. Ollama, a third slower in the test, went 24 for 24. Readers pick apps from tok/s charts; this shows why that fails in agent work.'],
+['Dense vs mixture of experts on a Mac','A 27B dense model reads prompts five times slower than a 35B model that only wakes 3B per token. Explains the waiting in plain terms.'],
+['The settings people tweak do nothing','KV cache, context size and reasoning level left speed flat. Good as a short section or a box, not a whole piece.'],
+['How to test a local model yourself','Hidden checks, planted bugs, byte-identical output. Works as a closing section or a follow-up piece.']];
+$('angles').innerHTML=angles.map(a=>`<div class="angle"><h3 style="margin-top:0">${a[0]}${a[2]?'<span class="tag">lead</span>':''}</h3><p class="small">${a[1]}</p></div>`).join('');
+
+const plan=['Opening: the question you had going in (can one of these replace a paid model for daily coding on a 48GB Mac?) and the night itself, laptop running while you slept.','The setup in one short section: two models, 8 real tasks on a small service, checks the model never sees.','The verdict: both pass everything, Qwen4 in half the time. The refactor as the story (6.9 min against a 30-minute timeout).','The twist: same Qwen4 in other apps. The fastest app stalls, plans without acting, and refuses a task for memory.','What did not matter: quant copy, KV cache, context, reasoning. One short section.','What it costs your Mac: 47GB and swap for both, so close the browser.','Close: the answer to the subtitle, inside its scope, and what you run now.'];
+$('plan').innerHTML=plan.map(p=>`<li>${p}</li>`).join('');
+
+const use=[['24/24 for both, 3.9 vs 7.6 min median','Core verdict; the dumbbell chart above as the article image'],['27B refactor at 29.4 and 30 min','The concrete story inside the verdict'],['oMLX 97.8 tok/s but 5/8, 25-min stall on a 2-min task','The twist section, with the plan-then-stop failure described in words'],['oMLX memory guard refused t8','One line, it shows the 48GB ceiling'],['27B first reply 15 to 45 s','Why the 27B feels slow before it even starts'],['Settings flat, MTP +5%','A short "skip these knobs" section'],['47GB peak and 6GB swap for both','Practical advice: close other apps'],['Thinking on despite 0 thinking tokens reported','Optional aside, or keep in notes']];
+$('usetab').innerHTML=use.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+
+const gaps=[['oMLX at 64K','Rerun with the same context cap as the others, to test whether the 262K limit caused the stalls'],['27B outside Ollama','Never ran in Claude Code on oMLX or llama.cpp; the speed tests suggest it would be slower still'],['mlock','Rerun with --load-mode mlock'],['More runs','The other apps had one run per task; three would make the twist a rate, not an anecdote']];
+$('gapl').innerHTML=gaps.map(g=>`<li><b style="white-space:normal">${g[0]}</b><span>${g[1]}</span></li>`).join('');
+}
+</script>
+</body>
+</html>
