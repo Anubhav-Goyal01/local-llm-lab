@@ -200,3 +200,4 @@
 10:37:41 tier3 omlx-qwen4 t8-speed r1
 10:38:02   FAIL ['fast_enough']
 10:38:12 tier3 omlx-27b t1-symptom r1
+10:41:00 stopped by user (leaving for office); omlx-27b and llama-27b not run
