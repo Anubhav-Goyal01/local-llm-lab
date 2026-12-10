@@ -1,0 +1,124 @@
+diff --git a/orders/currency.py b/orders/currency.py
+index 13d7aaf..6e6c71e 100644
+--- a/orders/currency.py
++++ b/orders/currency.py
+@@ -31,12 +31,19 @@ def quantize(amount: Decimal, currency: str) -> Decimal:
+ 
+ 
+ def convert(amount: Decimal, source: str, target: str) -> Decimal:
++    """Convert through the USD base rate.
++
++    The cross-rate is computed at full precision and rounded exactly once, at
++    the end, into `target`. Rounding the USD intermediate would pin every
++    figure to a $0.01 grid (about Rs0.83 wide in INR) and add up to half that
++    of error per order, so converted totals stop tying to the finance sheet
++    for any target currency other than USD.
++    """
+     _check(source)
+     _check(target)
+     if source == target:
+         return amount
+-    usd = quantize(amount * RATES_TO_USD[source], "USD")
+-    return quantize(usd / RATES_TO_USD[target], target)
++    return quantize(amount * RATES_TO_USD[source] / RATES_TO_USD[target], target)
+ 
+ 
+ def _group_digits(integer_part: str, currency: str) -> str:
+diff --git a/tests/test_currency.py b/tests/test_currency.py
+index 1fc9cf2..6df5964 100644
+--- a/tests/test_currency.py
++++ b/tests/test_currency.py
+@@ -1,7 +1,7 @@
+ import unittest
+-from decimal import Decimal
++from decimal import ROUND_HALF_UP, Decimal
+ 
+-from orders.currency import UnknownCurrency, convert, format_money
++from orders.currency import DECIMALS, RATES_TO_USD, UnknownCurrency, convert, format_money
+ 
+ 
+ class CurrencyTests(unittest.TestCase):
+@@ -21,6 +21,34 @@ class CurrencyTests(unittest.TestCase):
+         self.assertEqual(convert(Decimal("100"), "GBP", "USD"), Decimal("127.00"))
+         self.assertEqual(convert(Decimal("10"), "USD", "USD"), Decimal("10"))
+ 
++    def test_convert_keeps_full_precision_through_usd(self):
++        # 21450 JPY is 143.715 USD. Rounding that intermediate to cents
++        # before the INR cross-rate yields 11976.67; the correct figure is
++        # 143.715 / 0.012 = 11976.25.
++        self.assertEqual(convert(Decimal("21450"), "JPY", "INR"), Decimal("11976.25"))
++        # 17.79 GBP is 22.5933 USD; the intermediate must not be cut to 22.59.
++        self.assertEqual(convert(Decimal("17.79"), "GBP", "INR"), Decimal("1882.78"))
++
++    def test_convert_to_usd_is_unchanged_by_intermediate_precision(self):
++        # Converting *to* USD rounds once either way, so this figure is the
++        # same before and after the fix -- the control case that hid the bug.
++        self.assertEqual(convert(Decimal("21450"), "JPY", "USD"), Decimal("143.72"))
++
++    def test_convert_matches_single_rounded_cross_rate(self):
++        for source, rate in RATES_TO_USD.items():
++            for target, target_rate in RATES_TO_USD.items():
++                if source == target:
++                    continue
++                for amount in ("1", "17.79", "424.31", "21450", "999999.99"):
++                    amt = Decimal(amount)
++                    expected = (amt * rate / target_rate).quantize(
++                        Decimal(1).scaleb(-DECIMALS.get(target, 2)), rounding=ROUND_HALF_UP
++                    )
++                    self.assertEqual(
++                        convert(amt, source, target), expected,
++                        msg=f"{source}->{target} for {amount}",
++                    )
++
+     def test_unknown(self):
+         with self.assertRaises(UnknownCurrency):
+             convert(Decimal("1"), "USD", "XYZ")
+diff --git a/tests/test_report.py b/tests/test_report.py
+index 7ba48f8..35f1a40 100644
+--- a/tests/test_report.py
++++ b/tests/test_report.py
+@@ -1,7 +1,10 @@
+ import json
+ import unittest
+ from datetime import datetime, timezone
++from decimal import Decimal
+ 
++from orders.currency import RATES_TO_USD
++from orders.pricing import order_breakdown
+ from orders.report import (
+     build_summary,
+     cancellation_rate,
+@@ -63,6 +66,33 @@ class ReportTests(unittest.TestCase):
+         summary = build_summary(self.orders, self.customers, "INR", NOW)
+         self.assertIn("₹", render_report(summary, "text"))
+ 
++    def test_revenue_in_any_currency_ties_to_per_order_conversion(self):
++        """Revenue must equal each order's total converted once and summed.
++
++        Rounding the USD intermediate inside convert() makes converted totals
++        drift from the finance sheet for every target currency but USD.
++        """
++        from decimal import ROUND_HALF_UP
++
++        revenue_orders = [
++            o for o in self.orders if o.status in ("paid", "packed", "shipped", "delivered")
++        ]
++
++        def converted_total(order, currency, places):
++            amount = (
++                order_breakdown(order, self.customers[order.customer_id]).total
++                * RATES_TO_USD[order.currency]
++                / RATES_TO_USD[currency]
++            )
++            return amount.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
++
++        for currency, places in (("USD", 2), ("INR", 2), ("GBP", 2), ("JPY", 0)):
++            expected = sum(
++                (converted_total(o, currency, places) for o in revenue_orders), Decimal("0")
++            )
++            actual = build_summary(self.orders, self.customers, currency, NOW).revenue
++            self.assertEqual(actual, expected, msg=f"revenue mismatch for {currency}")
++
+     def test_unknown_format(self):
+         with self.assertRaises(ValueError):
+             render_report(build_summary(self.orders, self.customers, now=NOW), "pdf")

@@ -1,0 +1,218 @@
+diff --git a/orders/customers.py b/orders/customers.py
+index 54ad39b..96bbfcd 100644
+--- a/orders/customers.py
++++ b/orders/customers.py
+@@ -28,12 +28,8 @@ def order_counts(orders: list[Order]) -> Counter:
+ 
+ 
+ def repeat_customers(orders: list[Order], minimum: int = 2) -> list[str]:
+-    repeat: list[str] = []
+-    for order in orders:
+-        placed = sum(1 for other in orders if other.customer_id == order.customer_id)
+-        if placed >= minimum and order.customer_id not in repeat:
+-            repeat.append(order.customer_id)
+-    return sorted(repeat)
++    counts = Counter(o.customer_id for o in orders)
++    return sorted(cid for cid, n in counts.items() if n >= minimum)
+ 
+ 
+ def find_customer(customers: dict[str, Customer], query: str) -> list[Customer]:
+diff --git a/orders/report.py b/orders/report.py
+index ddff01c..0a8443e 100644
+--- a/orders/report.py
++++ b/orders/report.py
+@@ -13,7 +13,7 @@ from decimal import Decimal
+ from .currency import convert, format_money
+ from .customers import country_name, display_name, repeat_customers
+ from .models import CLOSED_STATUSES, OPEN_STATUSES, STATUSES, Customer, Order
+-from .pricing import order_breakdown
++from .pricing import Breakdown, order_breakdown
+ from .timeutil import UTC, days_between, month_key
+ 
+ REVENUE_STATUSES = ("paid", "packed", "shipped", "delivered")
+@@ -123,39 +123,76 @@ def _revenue_orders(orders: list[Order]) -> list[Order]:
+     return [o for o in orders if _counts_toward_revenue(o)]
+ 
+ 
++@dataclass(frozen=True)
++class _Facts:
++    """Everything the money sections need for one revenue order.
++
++    Derived once per report run so no section recomputes the breakdown or
++    the currency conversion for the same order.
++    """
++
++    order: Order
++    customer: Customer
++    month: str
++    breakdown: Breakdown
++    value: Decimal  # breakdown.total, in the reporting currency
++    tax: Decimal  # breakdown.tax, in the reporting currency
++
++
++def _order_facts(orders: list[Order], customers: dict[str, Customer], currency: str) -> list[_Facts]:
++    facts = []
++    for order in _revenue_orders(orders):
++        customer = customers[order.customer_id]
++        breakdown = order_breakdown(order, customer)
++        facts.append(
++            _Facts(
++                order=order,
++                customer=customer,
++                month=month_key(order.created_at),
++                breakdown=breakdown,
++                value=_in_currency(breakdown.total, order.currency, currency),
++                tax=_in_currency(breakdown.tax, order.currency, currency),
++            )
++        )
++    return facts
++
++
+ # ---------------------------------------------------------------------------
+ # sections
+ 
+ 
+-def monthly_totals(orders: list[Order], customers: dict[str, Customer], currency: str) -> list[MonthlyTotal]:
++def _monthly(facts: list[_Facts]) -> list[MonthlyTotal]:
+     counts: Counter = Counter()
+     revenue: dict[str, Decimal] = defaultdict(Decimal)
+-    for order in _revenue_orders(orders):
+-        key = month_key(order.created_at)
+-        counts[key] += 1
+-        revenue[key] += _order_value(order, customers[order.customer_id], currency)
++    for f in facts:
++        counts[f.month] += 1
++        revenue[f.month] += f.value
+     return [MonthlyTotal(m, counts[m], revenue[m]) for m in sorted(counts)]
+ 
+ 
+-def top_customers(
+-    orders: list[Order], customers: dict[str, Customer], currency: str, limit: int = 5
+-) -> list[CustomerTotal]:
++def monthly_totals(orders: list[Order], customers: dict[str, Customer], currency: str) -> list[MonthlyTotal]:
++    return _monthly(_order_facts(orders, customers, currency))
++
++
++def _top_customers(facts: list[_Facts], customers: dict[str, Customer], limit: int = 5) -> list[CustomerTotal]:
+     counts: Counter = Counter()
+     revenue: dict[str, Decimal] = defaultdict(Decimal)
+-    for order in _revenue_orders(orders):
+-        customer = customers[order.customer_id]
+-        counts[customer.id] += 1
+-        revenue[customer.id] += _order_value(order, customer, currency)
+-    ranked = sorted(
+-        revenue,
+-        key=lambda cid: (-total_revenue([o for o in orders if o.customer_id == cid], customers, currency), cid),
+-    )[:limit]
++    for f in facts:
++        counts[f.customer.id] += 1
++        revenue[f.customer.id] += f.value
++    ranked = sorted(revenue, key=lambda cid: (-revenue[cid], cid))[:limit]
+     return [
+         CustomerTotal(cid, display_name(customers[cid]), counts[cid], revenue[cid])
+         for cid in ranked
+     ]
+ 
+ 
++def top_customers(
++    orders: list[Order], customers: dict[str, Customer], currency: str, limit: int = 5
++) -> list[CustomerTotal]:
++    return _top_customers(_order_facts(orders, customers, currency), customers, limit)
++
++
+ def top_skus(orders: list[Order], currency: str, limit: int = 5) -> list[SkuTotal]:
+     units: Counter = Counter()
+     revenue: dict[str, Decimal] = defaultdict(Decimal)
+@@ -175,32 +212,37 @@ def status_breakdown(orders: list[Order]) -> list[StatusCount]:
+     return [StatusCount(s, counts[s], _share(counts[s], total)) for s in STATUSES if counts[s]]
+ 
+ 
+-def country_breakdown(orders: list[Order], customers: dict[str, Customer], currency: str) -> list[CountryTotal]:
++def _countries(facts: list[_Facts]) -> list[CountryTotal]:
+     counts: Counter = Counter()
+     revenue: dict[str, Decimal] = defaultdict(Decimal)
+     tax: dict[str, Decimal] = defaultdict(Decimal)
+-    for order in _revenue_orders(orders):
+-        customer = customers[order.customer_id]
+-        b = order_breakdown(order, customer)
+-        counts[customer.country] += 1
+-        revenue[customer.country] += _in_currency(b.total, order.currency, currency)
+-        tax[customer.country] += _in_currency(b.tax, order.currency, currency)
++    for f in facts:
++        counts[f.customer.country] += 1
++        revenue[f.customer.country] += f.value
++        tax[f.customer.country] += f.tax
+     ranked = sorted(counts, key=lambda c: (-revenue[c], c))
+     return [CountryTotal(c, country_name(c), counts[c], revenue[c], tax[c]) for c in ranked]
+ 
+ 
+-def discount_usage(orders: list[Order], customers: dict[str, Customer], currency: str) -> list[DiscountUsage]:
++def country_breakdown(orders: list[Order], customers: dict[str, Customer], currency: str) -> list[CountryTotal]:
++    return _countries(_order_facts(orders, customers, currency))
++
++
++def _discounts(facts: list[_Facts], currency: str) -> list[DiscountUsage]:
+     counts: Counter = Counter()
+     given: dict[str, Decimal] = defaultdict(Decimal)
+-    for order in _revenue_orders(orders):
+-        if not order.discount_code:
++    for f in facts:
++        if not f.order.discount_code:
+             continue
+-        b = order_breakdown(order, customers[order.customer_id])
+-        counts[order.discount_code] += 1
+-        given[order.discount_code] += _in_currency(b.discount, order.currency, currency)
++        counts[f.order.discount_code] += 1
++        given[f.order.discount_code] += _in_currency(f.breakdown.discount, f.order.currency, currency)
+     return [DiscountUsage(code, counts[code], given[code]) for code in sorted(counts)]
+ 
+ 
++def discount_usage(orders: list[Order], customers: dict[str, Customer], currency: str) -> list[DiscountUsage]:
++    return _discounts(_order_facts(orders, customers, currency), currency)
++
++
+ def shipping_mix(orders: list[Order]) -> dict[str, int]:
+     counts = Counter(o.shipping_method for o in orders if o.status not in ("cancelled",))
+     return dict(sorted(counts.items()))
+@@ -219,8 +261,9 @@ def cancellation_rate(orders: list[Order]) -> Decimal:
+ 
+ 
+ def repeat_customer_rate(orders: list[Order]) -> Decimal:
+-    buyers = {o.customer_id for o in _revenue_orders(orders)}
+-    repeat = set(repeat_customers(_revenue_orders(orders)))
++    revenue_orders = _revenue_orders(orders)
++    buyers = {o.customer_id for o in revenue_orders}
++    repeat = set(repeat_customers(revenue_orders))
+     return _share(len(repeat), len(buyers))
+ 
+ 
+@@ -250,20 +293,23 @@ def build_summary(
+     now: datetime | None = None,
+ ) -> Summary:
+     now = now or datetime.now(UTC)
++    facts = _order_facts(orders, customers, currency)
++    revenue = sum((f.value for f in facts), Decimal("0"))
++    average = (revenue / len(facts)).quantize(Decimal("0.01")) if facts else Decimal("0")
+     return Summary(
+         currency=currency,
+         generated_at=now,
+         order_count=len(orders),
+-        revenue=total_revenue(orders, customers, currency),
+-        average_order_value=average_order_value(orders, customers, currency),
++        revenue=revenue,
++        average_order_value=average,
+         cancellation_rate=cancellation_rate(orders),
+         repeat_customer_rate=repeat_customer_rate(orders),
+-        monthly=monthly_totals(orders, customers, currency),
+-        top_customers=top_customers(orders, customers, currency),
++        monthly=_monthly(facts),
++        top_customers=_top_customers(facts, customers),
+         top_skus=top_skus(orders, currency),
+         statuses=status_breakdown(orders),
+-        countries=country_breakdown(orders, customers, currency),
+-        discounts=discount_usage(orders, customers, currency),
++        countries=_countries(facts),
++        discounts=_discounts(facts, currency),
+         shipping_mix=shipping_mix(orders),
+         oldest_open=oldest_open_orders(orders, now),
+     )

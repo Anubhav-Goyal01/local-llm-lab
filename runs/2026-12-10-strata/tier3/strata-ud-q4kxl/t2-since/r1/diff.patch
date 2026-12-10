@@ -1,0 +1,163 @@
+diff --git a/README.md b/README.md
+index 7b27e60..bae45a1 100644
+--- a/README.md
++++ b/README.md
+@@ -6,6 +6,7 @@ Order lookup and reporting for the shop. Reads `data/orders.json` and `data/cust
+ 
+ ```
+ python3 -m orders list [--status S] [--customer ID] [--country CC] [--min-total N]
++                       [--since YYYY-MM-DD]
+                        [--sort created|total|items|id] [--desc]
+                        [--page N] [--per-page N] [--format table|json|csv]
+ python3 -m orders show ORDER_ID
+@@ -14,6 +15,8 @@ python3 -m orders export PATH.csv|PATH.json [--status S]
+ ```
+ 
+ Dates are shown in the customer's own timezone. Order timestamps are stored in UTC.
++`list --since` keeps orders placed on or after the given date, compared against the
++date shown in the list (the customer's local date).
+ 
+ ## Settings
+ 
+diff --git a/orders/cli.py b/orders/cli.py
+index c7dd2e5..29b94c9 100644
+--- a/orders/cli.py
++++ b/orders/cli.py
+@@ -2,7 +2,7 @@ from __future__ import annotations
+ 
+ import argparse
+ import sys
+-from datetime import datetime
++from datetime import date, datetime
+ from decimal import Decimal, InvalidOperation
+ 
+ from . import formatting, query
+@@ -10,7 +10,7 @@ from .config import load_settings
+ from .export import export_orders
+ from .report import report
+ from .storage import NotFound, OrderStore
+-from .timeutil import parse_timestamp
++from .timeutil import parse_date, parse_timestamp
+ 
+ 
+ def _decimal(value: str) -> Decimal:
+@@ -20,6 +20,13 @@ def _decimal(value: str) -> Decimal:
+         raise argparse.ArgumentTypeError(f"not a number: {value}") from None
+ 
+ 
++def _date(value: str) -> date:
++    try:
++        return parse_date(value)
++    except ValueError:
++        raise argparse.ArgumentTypeError(f"not a date (want YYYY-MM-DD): {value}") from None
++
++
+ def build_parser(default_format: str, per_page: int) -> argparse.ArgumentParser:
+     parser = argparse.ArgumentParser(prog="orders", description="Look up orders and build reports.")
+     sub = parser.add_subparsers(dest="command", required=True)
+@@ -29,6 +36,8 @@ def build_parser(default_format: str, per_page: int) -> argparse.ArgumentParser:
+     p_list.add_argument("--customer", dest="customer_id")
+     p_list.add_argument("--country")
+     p_list.add_argument("--min-total", type=_decimal)
++    p_list.add_argument("--since", type=_date, metavar="YYYY-MM-DD",
++                        help="only orders placed on or after this date")
+     p_list.add_argument("--sort", choices=query.SORT_KEYS, default="created")
+     p_list.add_argument("--desc", action="store_true")
+     p_list.add_argument("--page", type=int, default=1)
+@@ -59,6 +68,7 @@ def cmd_list(store: OrderStore, args) -> int:
+         customer_id=args.customer_id,
+         country=args.country,
+         min_total=args.min_total,
++        since=args.since,
+     )
+     orders = query.sort_orders(orders, customers, args.sort, args.desc)
+     page = query.paginate(orders, args.page, args.per_page)
+diff --git a/orders/query.py b/orders/query.py
+index c431197..190eb20 100644
+--- a/orders/query.py
++++ b/orders/query.py
+@@ -1,10 +1,12 @@
+ from __future__ import annotations
+ 
+ from collections.abc import Iterable
++from datetime import date
+ from decimal import Decimal
+ 
+ from .models import Customer, Order
+ from .pricing import order_total
++from .timeutil import local_date
+ 
+ SORT_KEYS = ("created", "total", "items", "id")
+ 
+@@ -17,6 +19,7 @@ def filter_orders(
+     customer_id: str | None = None,
+     country: str | None = None,
+     min_total: Decimal | None = None,
++    since: date | None = None,
+ ) -> list[Order]:
+     result = []
+     for order in orders:
+@@ -29,6 +32,8 @@ def filter_orders(
+             continue
+         if min_total is not None and order_total(order, customer) < min_total:
+             continue
++        if since is not None and local_date(order.created_at, customer.timezone) < since:
++            continue
+         result.append(order)
+     return result
+ 
+diff --git a/tests/test_cli.py b/tests/test_cli.py
+index 063d503..ec9d836 100644
+--- a/tests/test_cli.py
++++ b/tests/test_cli.py
+@@ -25,6 +25,18 @@ class CliTests(unittest.TestCase):
+         self.assertTrue(rows)
+         self.assertTrue(all(r["status"] == "cancelled" for r in rows))
+ 
++    def test_list_since(self):
++        code, out = run("list", "--since", "2026-03-01", "--format", "json", "--per-page", "100")
++        rows = json.loads(out)
++        self.assertTrue(rows)
++        self.assertLess(len(rows), 74)
++        self.assertTrue(all(r["date"] >= "2026-03-01" for r in rows))
++
++    def test_list_since_invalid(self):
++        with contextlib.redirect_stderr(io.StringIO()):
++            with self.assertRaises(SystemExit):
++                run("list", "--since", "not-a-date")
++
+     def test_list_pages(self):
+         _, first = run("list", "--format", "json", "--per-page", "10")
+         _, second = run("list", "--format", "json", "--per-page", "10", "--page", "2")
+diff --git a/tests/test_query.py b/tests/test_query.py
+index 3b7c579..7da8a42 100644
+--- a/tests/test_query.py
++++ b/tests/test_query.py
+@@ -1,9 +1,10 @@
+ import unittest
++from datetime import date, datetime, timezone
+ from decimal import Decimal
+ 
+ from orders.query import filter_orders, page_count, paginate, sort_orders
+ 
+-from .helpers import store
++from .helpers import customer, order, store
+ 
+ 
+ class QueryTests(unittest.TestCase):
+@@ -29,6 +30,15 @@ class QueryTests(unittest.TestCase):
+         result = filter_orders(self.orders, self.customers, min_total=Decimal("10000"))
+         self.assertTrue(all(o.currency in ("INR", "JPY") for o in result))
+ 
++    def test_filter_since(self):
++        # Customer is in America/New_York; DST starts 2026-03-08, so these dates are EST (UTC-5).
++        cust = customer(tz="America/New_York")
++        before = order(cid=cust.id, oid="T-before", when=datetime(2026, 3, 1, 4, 59, tzinfo=timezone.utc))  # Feb 28, 23:59 local
++        on_date = order(cid=cust.id, oid="T-on", when=datetime(2026, 3, 1, 5, 0, tzinfo=timezone.utc))  # Mar 1, 00:00 local
++        later = order(cid=cust.id, oid="T-later", when=datetime(2026, 4, 1, 12, 0, tzinfo=timezone.utc))
++        result = filter_orders([before, on_date, later], {cust.id: cust}, since=date(2026, 3, 1))
++        self.assertEqual([o.id for o in result], ["T-on", "T-later"])
++
+     def test_sort_desc_by_items(self):
+         result = sort_orders(self.orders, self.customers, "items", reverse=True)
+         self.assertGreaterEqual(result[0].item_count, result[-1].item_count)

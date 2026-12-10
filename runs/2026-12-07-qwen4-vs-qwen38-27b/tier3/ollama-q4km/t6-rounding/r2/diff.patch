@@ -1,0 +1,36 @@
+diff --git a/orders/currency.py b/orders/currency.py
+index 13d7aaf..24cda86 100644
+--- a/orders/currency.py
++++ b/orders/currency.py
+@@ -35,7 +35,11 @@ def convert(amount: Decimal, source: str, target: str) -> Decimal:
+     _check(target)
+     if source == target:
+         return amount
+-    usd = quantize(amount * RATES_TO_USD[source], "USD")
++    # Convert in a single step: multiply by the source rate, divide by the
++    # target rate, and round only once at the end. Rounding the intermediate
++    # USD value would shift paisa/penny-level results for any target currency
++    # whose rate is not 1 (e.g. INR), breaking reconciliation with finance.
++    usd = amount * RATES_TO_USD[source]
+     return quantize(usd / RATES_TO_USD[target], target)
+ 
+ 
+diff --git a/tests/test_currency.py b/tests/test_currency.py
+index 1fc9cf2..35adc98 100644
+--- a/tests/test_currency.py
++++ b/tests/test_currency.py
+@@ -21,6 +21,14 @@ class CurrencyTests(unittest.TestCase):
+         self.assertEqual(convert(Decimal("100"), "GBP", "USD"), Decimal("127.00"))
+         self.assertEqual(convert(Decimal("10"), "USD", "USD"), Decimal("10"))
+ 
++    def test_convert_rounds_once_at_the_end(self):
++        # 1.11 GBP -> USD is 1.4097; converting on to INR must not round the
++        # intermediate USD value first: 1.4097 / 0.012 = 117.475 -> 117.48.
++        # Rounding the intermediate to 1.41 would give 117.50 and drift away
++        # from the finance sheet's single-step conversion.
++        self.assertEqual(convert(Decimal("1.11"), "GBP", "INR"), Decimal("117.48"))
++        self.assertEqual(convert(Decimal("100"), "GBP", "INR"), Decimal("10583.33"))
++
+     def test_unknown(self):
+         with self.assertRaises(UnknownCurrency):
+             convert(Decimal("1"), "USD", "XYZ")

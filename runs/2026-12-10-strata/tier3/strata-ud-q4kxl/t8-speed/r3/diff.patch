@@ -1,0 +1,248 @@
+diff --git a/orders/customers.py b/orders/customers.py
+index 54ad39b..96bbfcd 100644
+--- a/orders/customers.py
++++ b/orders/customers.py
+@@ -28,12 +28,8 @@ def order_counts(orders: list[Order]) -> Counter:
+ 
+ 
+ def repeat_customers(orders: list[Order], minimum: int = 2) -> list[str]:
+-    repeat: list[str] = []
+-    for order in orders:
+-        placed = sum(1 for other in orders if other.customer_id == order.customer_id)
+-        if placed >= minimum and order.customer_id not in repeat:
+-            repeat.append(order.customer_id)
+-    return sorted(repeat)
++    counts = Counter(o.customer_id for o in orders)
++    return sorted(cid for cid, n in counts.items() if n >= minimum)
+ 
+ 
+ def find_customer(customers: dict[str, Customer], query: str) -> list[Customer]:
+diff --git a/orders/report.py b/orders/report.py
+index ddff01c..c84fbbc 100644
+--- a/orders/report.py
++++ b/orders/report.py
+@@ -146,10 +146,10 @@ def top_customers(
+         customer = customers[order.customer_id]
+         counts[customer.id] += 1
+         revenue[customer.id] += _order_value(order, customer, currency)
+-    ranked = sorted(
+-        revenue,
+-        key=lambda cid: (-total_revenue([o for o in orders if o.customer_id == cid], customers, currency), cid),
+-    )[:limit]
++    # revenue[cid] already holds the customer's total over their revenue
++    # orders (same terms, same order as total_revenue would sum), so rank
++    # from it directly instead of rescanning every order per customer.
++    ranked = sorted(revenue, key=lambda cid: (-revenue[cid], cid))[:limit]
+     return [
+         CustomerTotal(cid, display_name(customers[cid]), counts[cid], revenue[cid])
+         for cid in ranked
+@@ -219,8 +219,9 @@ def cancellation_rate(orders: list[Order]) -> Decimal:
+ 
+ 
+ def repeat_customer_rate(orders: list[Order]) -> Decimal:
+-    buyers = {o.customer_id for o in _revenue_orders(orders)}
+-    repeat = set(repeat_customers(_revenue_orders(orders)))
++    counted = _revenue_orders(orders)
++    buyers = {o.customer_id for o in counted}
++    repeat = set(repeat_customers(counted))
+     return _share(len(repeat), len(buyers))
+ 
+ 
+@@ -249,23 +250,118 @@ def build_summary(
+     currency: str = "USD",
+     now: datetime | None = None,
+ ) -> Summary:
++    """Build the summary in a single pass over the orders.
++
++    Each order is broken down (pricing + currency conversion) once and every
++    section is aggregated from that one pass. This mirrors the section
++    functions above term for term, so the rendered report is unchanged; the
++    sections remain the public per-section API.
++    """
+     now = now or datetime.now(UTC)
++
++    month_counts: Counter = Counter()
++    month_revenue: dict[str, Decimal] = defaultdict(Decimal)
++    customer_counts: Counter = Counter()
++    customer_revenue: dict[str, Decimal] = defaultdict(Decimal)
++    sku_units: Counter = Counter()
++    sku_revenue: dict[str, Decimal] = defaultdict(Decimal)
++    sku_names: dict[str, str] = {}
++    status_counts: Counter = Counter()
++    country_counts: Counter = Counter()
++    country_revenue: dict[str, Decimal] = defaultdict(Decimal)
++    country_tax: dict[str, Decimal] = defaultdict(Decimal)
++    discount_counts: Counter = Counter()
++    discount_given: dict[str, Decimal] = defaultdict(Decimal)
++    shipping_counts: Counter = Counter()
++    buyer_counts: Counter = Counter()
++    closed = 0
++    cancelled = 0
++    open_orders: list[Order] = []
++    revenue = Decimal("0")
++    revenue_count = 0
++
++    for order in orders:
++        status_counts[order.status] += 1
++        if order.status != "cancelled":
++            shipping_counts[order.shipping_method] += 1
++        if order.status in CLOSED_STATUSES:
++            closed += 1
++            if order.status in ("cancelled", "refunded"):
++                cancelled += 1
++        elif order.status in OPEN_STATUSES:
++            open_orders.append(order)
++        if not _counts_toward_revenue(order):
++            continue
++
++        revenue_count += 1
++        customer = customers[order.customer_id]
++        b = order_breakdown(order, customer)
++        value = _in_currency(b.total, order.currency, currency)
++        revenue += value
++
++        buyer_counts[order.customer_id] += 1
++
++        month = month_key(order.created_at)
++        month_counts[month] += 1
++        month_revenue[month] += value
++
++        customer_counts[customer.id] += 1
++        customer_revenue[customer.id] += value
++
++        country = customer.country
++        country_counts[country] += 1
++        country_revenue[country] += value
++        country_tax[country] += _in_currency(b.tax, order.currency, currency)
++
++        if order.discount_code:
++            discount_counts[order.discount_code] += 1
++            discount_given[order.discount_code] += _in_currency(b.discount, order.currency, currency)
++
++        for item in order.items:
++            sku_units[item.sku] += item.quantity
++            sku_revenue[item.sku] += _in_currency(item.subtotal, order.currency, currency)
++            sku_names[item.sku] = item.name
++
++    ranked_customers = sorted(customer_revenue, key=lambda cid: (-customer_revenue[cid], cid))[:5]
++    ranked_skus = sorted(sku_units, key=lambda sku: (-sku_units[sku], sku))[:5]
++    ranked_countries = sorted(country_counts, key=lambda c: (-country_revenue[c], c))
++    aged_open = sorted(open_orders, key=lambda o: o.created_at)[:5]
++
+     return Summary(
+         currency=currency,
+         generated_at=now,
+         order_count=len(orders),
+-        revenue=total_revenue(orders, customers, currency),
+-        average_order_value=average_order_value(orders, customers, currency),
+-        cancellation_rate=cancellation_rate(orders),
+-        repeat_customer_rate=repeat_customer_rate(orders),
+-        monthly=monthly_totals(orders, customers, currency),
+-        top_customers=top_customers(orders, customers, currency),
+-        top_skus=top_skus(orders, currency),
+-        statuses=status_breakdown(orders),
+-        countries=country_breakdown(orders, customers, currency),
+-        discounts=discount_usage(orders, customers, currency),
+-        shipping_mix=shipping_mix(orders),
+-        oldest_open=oldest_open_orders(orders, now),
++        revenue=revenue,
++        average_order_value=(
++            (revenue / revenue_count).quantize(Decimal("0.01")) if revenue_count else Decimal("0")
++        ),
++        cancellation_rate=_share(cancelled, closed),
++        repeat_customer_rate=_share(sum(1 for n in buyer_counts.values() if n >= 2), len(buyer_counts)),
++        monthly=[MonthlyTotal(m, month_counts[m], month_revenue[m]) for m in sorted(month_counts)],
++        top_customers=[
++            CustomerTotal(cid, display_name(customers[cid]), customer_counts[cid], customer_revenue[cid])
++            for cid in ranked_customers
++        ],
++        top_skus=[
++            SkuTotal(sku, sku_names[sku], sku_units[sku], sku_revenue[sku]) for sku in ranked_skus
++        ],
++        statuses=[
++            StatusCount(s, status_counts[s], _share(status_counts[s], len(orders)))
++            for s in STATUSES
++            if status_counts[s]
++        ],
++        countries=[
++            CountryTotal(c, country_name(c), country_counts[c], country_revenue[c], country_tax[c])
++            for c in ranked_countries
++        ],
++        discounts=[
++            DiscountUsage(code, discount_counts[code], discount_given[code])
++            for code in sorted(discount_counts)
++        ],
++        shipping_mix=dict(sorted(shipping_counts.items())),
++        oldest_open=[
++            OpenOrderAge(o.id, o.status, days_between(o.created_at, now)) for o in aged_open
++        ],
+     )
+ 
+ 
+diff --git a/tests/test_report.py b/tests/test_report.py
+index 7ba48f8..52a440e 100644
+--- a/tests/test_report.py
++++ b/tests/test_report.py
+@@ -1,16 +1,24 @@
+ import json
+ import unittest
+ from datetime import datetime, timezone
++from decimal import Decimal
+ 
+ from orders.report import (
++    average_order_value,
+     build_summary,
+     cancellation_rate,
++    country_breakdown,
++    discount_usage,
+     monthly_totals,
++    oldest_open_orders,
+     render_report,
+     report,
++    repeat_customer_rate,
++    shipping_mix,
+     status_breakdown,
+     top_customers,
+     top_skus,
++    total_revenue,
+ )
+ 
+ from .helpers import store
+@@ -66,3 +74,37 @@ class ReportTests(unittest.TestCase):
+     def test_unknown_format(self):
+         with self.assertRaises(ValueError):
+             render_report(build_summary(self.orders, self.customers, now=NOW), "pdf")
++
++    def test_summary_matches_section_functions(self):
++        # build_summary aggregates in a single pass; it must agree with the
++        # per-section functions on every field.
++        for currency in ("USD", "INR", "JPY"):
++            s = build_summary(self.orders, self.customers, currency, NOW)
++            self.assertEqual(s.revenue, total_revenue(self.orders, self.customers, currency))
++            self.assertEqual(s.average_order_value, average_order_value(self.orders, self.customers, currency))
++            self.assertEqual(s.cancellation_rate, cancellation_rate(self.orders))
++            self.assertEqual(s.repeat_customer_rate, repeat_customer_rate(self.orders))
++            self.assertEqual(s.monthly, monthly_totals(self.orders, self.customers, currency))
++            self.assertEqual(s.top_customers, top_customers(self.orders, self.customers, currency))
++            self.assertEqual(s.top_skus, top_skus(self.orders, currency))
++            self.assertEqual(s.statuses, status_breakdown(self.orders))
++            self.assertEqual(s.countries, country_breakdown(self.orders, self.customers, currency))
++            self.assertEqual(s.discounts, discount_usage(self.orders, self.customers, currency))
++            self.assertEqual(s.shipping_mix, shipping_mix(self.orders))
++            self.assertEqual(s.oldest_open, oldest_open_orders(self.orders, NOW))
++
++    def test_empty_dataset(self):
++        s = build_summary([], {}, "USD", NOW)
++        self.assertEqual(s.order_count, 0)
++        self.assertEqual(s.revenue, Decimal("0"))
++        self.assertEqual(s.average_order_value, Decimal("0"))
++        self.assertEqual(s.cancellation_rate, Decimal("0"))
++        self.assertEqual(s.repeat_customer_rate, Decimal("0"))
++        self.assertEqual(s.monthly, [])
++        self.assertEqual(s.top_customers, [])
++        self.assertEqual(s.top_skus, [])
++        self.assertEqual(s.statuses, [])
++        self.assertEqual(s.countries, [])
++        self.assertEqual(s.discounts, [])
++        self.assertEqual(s.shipping_mix, {})
++        self.assertEqual(s.oldest_open, [])

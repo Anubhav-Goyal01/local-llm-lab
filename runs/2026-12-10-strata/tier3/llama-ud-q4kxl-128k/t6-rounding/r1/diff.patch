@@ -1,0 +1,45 @@
+diff --git a/orders/currency.py b/orders/currency.py
+index 13d7aaf..7b560a6 100644
+--- a/orders/currency.py
++++ b/orders/currency.py
+@@ -35,7 +35,12 @@ def convert(amount: Decimal, source: str, target: str) -> Decimal:
+     _check(target)
+     if source == target:
+         return amount
+-    usd = quantize(amount * RATES_TO_USD[source], "USD")
++    # Round only once, into the target currency. Rounding the intermediate USD
++    # figure to cents first would inject up to half a USD cent of error per
++    # conversion, which is huge in a currency with a small unit (one USD is
++    # ~83 rupees, so a cent is ~83 paisa -- far coarser than the paisa the
++    # report reports in) and would not match the finance sheet.
++    usd = amount * RATES_TO_USD[source]
+     return quantize(usd / RATES_TO_USD[target], target)
+ 
+ 
+diff --git a/tests/test_currency.py b/tests/test_currency.py
+index 1fc9cf2..d8b40e4 100644
+--- a/tests/test_currency.py
++++ b/tests/test_currency.py
+@@ -21,6 +21,22 @@ class CurrencyTests(unittest.TestCase):
+         self.assertEqual(convert(Decimal("100"), "GBP", "USD"), Decimal("127.00"))
+         self.assertEqual(convert(Decimal("10"), "USD", "USD"), Decimal("10"))
+ 
++    def test_convert_does_not_round_intermediate_to_usd_cents(self):
++        # The USD leg must not be rounded to cents before the second conversion:
++        # for a currency with a small unit that rounding is coarser than the paisa
++        # the report reports in, and stops matching the finance sheet.
++        # 3960 JPY * 0.0067 = 26.532 USD (not a whole number of cents);
++        # 26.532 / 0.012 = 2211.00, whereas rounding first gives 2210.83.
++        self.assertEqual(convert(Decimal("3960"), "JPY", "INR"), Decimal("2211.00"))
++        # 14.67 GBP * 1.27 = 18.6309 USD; / 0.012 = 1552.575 -> 1552.58,
++        # whereas rounding first gives 1552.50.
++        self.assertEqual(convert(Decimal("14.67"), "GBP", "INR"), Decimal("1552.58"))
++
++    def test_convert_to_usd_unchanged(self):
++        # Converting *to* USD is unaffected: the USD leg is the final rounding.
++        self.assertEqual(convert(Decimal("3960"), "JPY", "USD"), Decimal("26.53"))
++        self.assertEqual(convert(Decimal("14.67"), "GBP", "USD"), Decimal("18.63"))
++
+     def test_unknown(self):
+         with self.assertRaises(UnknownCurrency):
+             convert(Decimal("1"), "USD", "XYZ")

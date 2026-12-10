@@ -1,0 +1,3834 @@
+diff --git a/data/orders.json b/data/orders.json
+index e0d407e..10d4283 100644
+--- a/data/orders.json
++++ b/data/orders.json
+@@ -1,1748 +1,1751 @@
+-[
+-  {
+-    "id": "ORD-1001",
+-    "customer_id": "C002",
+-    "created_at": "2026-01-03T01:01:00Z",
+-    "status": "pending",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-JEAN-03",
+-        "name": "Straight jeans",
+-        "quantity": 2,
+-        "unit_price": "5146.00"
+-      },
+-      {
+-        "sku": "SKU-SOCK-05",
+-        "name": "Wool socks (3 pack)",
+-        "quantity": 3,
+-        "unit_price": "996.00"
+-      },
+-      {
+-        "sku": "SKU-TEE-01",
+-        "name": "Cotton tee",
+-        "quantity": 1,
+-        "unit_price": "1494.00"
+-      }
+-    ],
+-    "discount_code": "WELCOME10",
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1002",
+-    "customer_id": "C005",
+-    "created_at": "2026-01-03T14:28:00Z",
+-    "status": "delivered",
+-    "currency": "USD",
+-    "items": [
+-      {
+-        "sku": "SKU-HOOD-02",
+-        "name": "Fleece hoodie",
+-        "quantity": 3,
+-        "unit_price": "54.00"
+-      },
+-      {
+-        "sku": "SKU-JKT-06",
+-        "name": "Rain jacket",
+-        "quantity": 3,
+-        "unit_price": "120.00"
+-      }
+-    ],
+-    "discount_code": "WELCOME10",
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1003",
+-    "customer_id": "C009",
+-    "created_at": "2026-01-03T21:37:00Z",
+-    "status": "delivered",
+-    "currency": "GBP",
+-    "items": [
+-      {
+-        "sku": "SKU-SOCK-05",
+-        "name": "Wool socks (3 pack)",
+-        "quantity": 1,
+-        "unit_price": "9.48"
+-      }
+-    ],
+-    "discount_code": "SPRING15",
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1004",
+-    "customer_id": "C004",
+-    "created_at": "2026-01-05T04:42:00Z",
+-    "status": "shipped",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-JEAN-03",
+-        "name": "Straight jeans",
+-        "quantity": 2,
+-        "unit_price": "5146.00"
+-      },
+-      {
+-        "sku": "SKU-SHRT-08",
+-        "name": "Linen shirt",
+-        "quantity": 1,
+-        "unit_price": "3984.00"
+-      }
+-    ],
+-    "discount_code": "SPRING15",
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1005",
+-    "customer_id": "C006",
+-    "created_at": "2026-01-06T07:21:00Z",
+-    "status": "paid",
+-    "currency": "USD",
+-    "items": [
+-      {
+-        "sku": "SKU-TEE-01",
+-        "name": "Cotton tee",
+-        "quantity": 1,
+-        "unit_price": "18.00"
+-      },
+-      {
+-        "sku": "SKU-SHRT-08",
+-        "name": "Linen shirt",
+-        "quantity": 3,
+-        "unit_price": "48.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1006",
+-    "customer_id": "C007",
+-    "created_at": "2026-01-07T02:16:00Z",
+-    "status": "delivered",
+-    "currency": "USD",
+-    "items": [
+-      {
+-        "sku": "SKU-SOCK-05",
+-        "name": "Wool socks (3 pack)",
+-        "quantity": 1,
+-        "unit_price": "12.00"
+-      },
+-      {
+-        "sku": "SKU-JKT-06",
+-        "name": "Rain jacket",
+-        "quantity": 1,
+-        "unit_price": "120.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1007",
+-    "customer_id": "C012",
+-    "created_at": "2026-01-08T06:36:00Z",
+-    "status": "shipped",
+-    "currency": "JPY",
+-    "items": [
+-      {
+-        "sku": "SKU-SOCK-05",
+-        "name": "Wool socks (3 pack)",
+-        "quantity": 2,
+-        "unit_price": "1800"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1008",
+-    "customer_id": "C004",
+-    "created_at": "2026-01-09T19:49:00Z",
+-    "status": "packed",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-BAG-07",
+-        "name": "Tote bag",
+-        "quantity": 2,
+-        "unit_price": "1826.00"
+-      }
+-    ],
+-    "discount_code": "WELCOME10",
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1009",
+-    "customer_id": "C003",
+-    "created_at": "2026-01-10T20:46:00Z",
+-    "status": "pending",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-CAP-04",
+-        "name": "Canvas cap",
+-        "quantity": 2,
+-        "unit_price": "1245.00"
+-      },
+-      {
+-        "sku": "SKU-TEE-01",
+-        "name": "Cotton tee",
+-        "quantity": 1,
+-        "unit_price": "1494.00"
+-      },
+-      {
+-        "sku": "SKU-HOOD-02",
+-        "name": "Fleece hoodie",
+-        "quantity": 1,
+-        "unit_price": "4482.00"
+-      }
+-    ],
+-    "discount_code": "SPRING15",
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1010",
+-    "customer_id": "C003",
+-    "created_at": "2026-01-10T23:18:00Z",
+-    "status": "delivered",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-BAG-07",
+-        "name": "Tote bag",
+-        "quantity": 3,
+-        "unit_price": "1826.00"
+-      },
+-      {
+-        "sku": "SKU-JKT-06",
+-        "name": "Rain jacket",
+-        "quantity": 1,
+-        "unit_price": "9960.00"
+-      },
+-      {
+-        "sku": "SKU-SHRT-08",
+-        "name": "Linen shirt",
+-        "quantity": 3,
+-        "unit_price": "3984.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "pickup",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1011",
+-    "customer_id": "C004",
+-    "created_at": "2026-01-11T11:31:00Z",
+-    "status": "cancelled",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-JEAN-03",
+-        "name": "Straight jeans",
+-        "quantity": 1,
+-        "unit_price": "5146.00"
+-      },
+-      {
+-        "sku": "SKU-SHRT-08",
+-        "name": "Linen shirt",
+-        "quantity": 3,
+-        "unit_price": "3984.00"
+-      },
+-      {
+-        "sku": "SKU-CAP-04",
+-        "name": "Canvas cap",
+-        "quantity": 1,
+-        "unit_price": "1245.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1012",
+-    "customer_id": "C003",
+-    "created_at": "2026-01-13T02:03:00Z",
+-    "status": "pending",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-BAG-07",
+-        "name": "Tote bag",
+-        "quantity": 3,
+-        "unit_price": "1826.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1013",
+-    "customer_id": "C007",
+-    "created_at": "2026-01-13T18:15:00Z",
+-    "status": "delivered",
+-    "currency": "USD",
+-    "items": [
+-      {
+-        "sku": "SKU-HOOD-02",
+-        "name": "Fleece hoodie",
+-        "quantity": 3,
+-        "unit_price": "54.00"
+-      },
+-      {
+-        "sku": "SKU-SHRT-08",
+-        "name": "Linen shirt",
+-        "quantity": 3,
+-        "unit_price": "48.00"
+-      },
+-      {
+-        "sku": "SKU-JKT-06",
+-        "name": "Rain jacket",
+-        "quantity": 1,
+-        "unit_price": "120.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1014",
+-    "customer_id": "C009",
+-    "created_at": "2026-01-14T16:53:00Z",
+-    "status": "delivered",
+-    "currency": "GBP",
+-    "items": [
+-      {
+-        "sku": "SKU-CAP-04",
+-        "name": "Canvas cap",
+-        "quantity": 1,
+-        "unit_price": "11.85"
+-      }
+-    ],
+-    "discount_code": "WELCOME10",
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1015",
+-    "customer_id": "C004",
+-    "created_at": "2026-01-15T06:14:00Z",
+-    "status": "delivered",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-SHRT-08",
+-        "name": "Linen shirt",
+-        "quantity": 1,
+-        "unit_price": "3984.00"
+-      }
+-    ],
+-    "discount_code": "WELCOME10",
+-    "shipping_method": "pickup",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1016",
+-    "customer_id": "C001",
+-    "created_at": "2026-01-17T03:07:00Z",
+-    "status": "delivered",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-JKT-06",
+-        "name": "Rain jacket",
+-        "quantity": 2,
+-        "unit_price": "9960.00"
+-      },
+-      {
+-        "sku": "SKU-JEAN-03",
+-        "name": "Straight jeans",
+-        "quantity": 3,
+-        "unit_price": "5146.00"
+-      },
+-      {
+-        "sku": "SKU-SHRT-08",
+-        "name": "Linen shirt",
+-        "quantity": 2,
+-        "unit_price": "3984.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1017",
+-    "customer_id": "C007",
+-    "created_at": "2026-01-18T11:01:00Z",
+-    "status": "pending",
+-    "currency": "USD",
+-    "items": [
+-      {
+-        "sku": "SKU-JEAN-03",
+-        "name": "Straight jeans",
+-        "quantity": 1,
+-        "unit_price": "62.00"
+-      },
+-      {
+-        "sku": "SKU-HOOD-02",
+-        "name": "Fleece hoodie",
+-        "quantity": 1,
+-        "unit_price": "54.00"
+-      },
+-      {
+-        "sku": "SKU-BAG-07",
+-        "name": "Tote bag",
+-        "quantity": 3,
+-        "unit_price": "22.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1018",
+-    "customer_id": "C005",
+-    "created_at": "2026-01-18T15:06:00Z",
+-    "status": "delivered",
+-    "currency": "USD",
+-    "items": [
+-      {
+-        "sku": "SKU-TEE-01",
+-        "name": "Cotton tee",
+-        "quantity": 2,
+-        "unit_price": "18.00"
+-      },
+-      {
+-        "sku": "SKU-JEAN-03",
+-        "name": "Straight jeans",
+-        "quantity": 1,
+-        "unit_price": "62.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1019",
+-    "customer_id": "C005",
+-    "created_at": "2026-01-19T13:37:00Z",
+-    "status": "shipped",
+-    "currency": "USD",
+-    "items": [
+-      {
+-        "sku": "SKU-SOCK-05",
+-        "name": "Wool socks (3 pack)",
+-        "quantity": 1,
+-        "unit_price": "12.00"
+-      },
+-      {
+-        "sku": "SKU-SHRT-08",
+-        "name": "Linen shirt",
+-        "quantity": 2,
+-        "unit_price": "48.00"
+-      },
+-      {
+-        "sku": "SKU-JEAN-03",
+-        "name": "Straight jeans",
+-        "quantity": 1,
+-        "unit_price": "62.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1020",
+-    "customer_id": "C003",
+-    "created_at": "2026-01-21T18:15:00Z",
+-    "status": "delivered",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-CAP-04",
+-        "name": "Canvas cap",
+-        "quantity": 3,
+-        "unit_price": "1245.00"
+-      },
+-      {
+-        "sku": "SKU-JEAN-03",
+-        "name": "Straight jeans",
+-        "quantity": 3,
+-        "unit_price": "5146.00"
+-      },
+-      {
+-        "sku": "SKU-TEE-01",
+-        "name": "Cotton tee",
+-        "quantity": 1,
+-        "unit_price": "1494.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "pickup",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1021",
+-    "customer_id": "C005",
+-    "created_at": "2026-01-25T03:37:00Z",
+-    "status": "pending",
+-    "currency": "USD",
+-    "items": [
+-      {
+-        "sku": "SKU-TEE-01",
+-        "name": "Cotton tee",
+-        "quantity": 3,
+-        "unit_price": "18.00"
+-      },
+-      {
+-        "sku": "SKU-JEAN-03",
+-        "name": "Straight jeans",
+-        "quantity": 2,
+-        "unit_price": "62.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1022",
+-    "customer_id": "C001",
+-    "created_at": "2026-01-26T15:11:00Z",
+-    "status": "shipped",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-HOOD-02",
+-        "name": "Fleece hoodie",
+-        "quantity": 3,
+-        "unit_price": "4482.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1023",
+-    "customer_id": "C010",
+-    "created_at": "2026-01-27T07:00:00Z",
+-    "status": "cancelled",
+-    "currency": "EUR",
+-    "items": [
+-      {
+-        "sku": "SKU-SHRT-08",
+-        "name": "Linen shirt",
+-        "quantity": 1,
+-        "unit_price": "44.64"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1024",
+-    "customer_id": "C012",
+-    "created_at": "2026-01-28T08:23:00Z",
+-    "status": "paid",
+-    "currency": "JPY",
+-    "items": [
+-      {
+-        "sku": "SKU-CAP-04",
+-        "name": "Canvas cap",
+-        "quantity": 1,
+-        "unit_price": "2250"
+-      },
+-      {
+-        "sku": "SKU-BAG-07",
+-        "name": "Tote bag",
+-        "quantity": 1,
+-        "unit_price": "3300"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1025",
+-    "customer_id": "C007",
+-    "created_at": "2026-01-30T01:01:00Z",
+-    "status": "paid",
+-    "currency": "USD",
+-    "items": [
+-      {
+-        "sku": "SKU-SOCK-05",
+-        "name": "Wool socks (3 pack)",
+-        "quantity": 2,
+-        "unit_price": "12.00"
+-      },
+-      {
+-        "sku": "SKU-JEAN-03",
+-        "name": "Straight jeans",
+-        "quantity": 2,
+-        "unit_price": "62.00"
+-      },
+-      {
+-        "sku": "SKU-SHRT-08",
+-        "name": "Linen shirt",
+-        "quantity": 1,
+-        "unit_price": "48.00"
+-      }
+-    ],
+-    "discount_code": "WELCOME10",
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1026",
+-    "customer_id": "C006",
+-    "created_at": "2026-01-30T11:04:00Z",
+-    "status": "paid",
+-    "currency": "USD",
+-    "items": [
+-      {
+-        "sku": "SKU-TEE-01",
+-        "name": "Cotton tee",
+-        "quantity": 3,
+-        "unit_price": "18.00"
+-      },
+-      {
+-        "sku": "SKU-SHRT-08",
+-        "name": "Linen shirt",
+-        "quantity": 1,
+-        "unit_price": "48.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1027",
+-    "customer_id": "C012",
+-    "created_at": "2026-02-01T09:20:00Z",
+-    "status": "paid",
+-    "currency": "JPY",
+-    "items": [
+-      {
+-        "sku": "SKU-TEE-01",
+-        "name": "Cotton tee",
+-        "quantity": 2,
+-        "unit_price": "2700"
+-      },
+-      {
+-        "sku": "SKU-HOOD-02",
+-        "name": "Fleece hoodie",
+-        "quantity": 1,
+-        "unit_price": "8100"
+-      },
+-      {
+-        "sku": "SKU-SOCK-05",
+-        "name": "Wool socks (3 pack)",
+-        "quantity": 3,
+-        "unit_price": "1800"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1028",
+-    "customer_id": "C011",
+-    "created_at": "2026-02-08T02:20:00Z",
+-    "status": "pending",
+-    "currency": "EUR",
+-    "items": [
+-      {
+-        "sku": "SKU-JEAN-03",
+-        "name": "Straight jeans",
+-        "quantity": 2,
+-        "unit_price": "57.66"
+-      }
+-    ],
+-    "discount_code": "VIP20",
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1029",
+-    "customer_id": "C012",
+-    "created_at": "2026-02-08T06:50:00Z",
+-    "status": "paid",
+-    "currency": "JPY",
+-    "items": [
+-      {
+-        "sku": "SKU-JEAN-03",
+-        "name": "Straight jeans",
+-        "quantity": 3,
+-        "unit_price": "9300"
+-      },
+-      {
+-        "sku": "SKU-CAP-04",
+-        "name": "Canvas cap",
+-        "quantity": 2,
+-        "unit_price": "2250"
+-      }
+-    ],
+-    "discount_code": "WELCOME10",
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1030",
+-    "customer_id": "C009",
+-    "created_at": "2026-02-08T07:12:00Z",
+-    "status": "delivered",
+-    "currency": "GBP",
+-    "items": [
+-      {
+-        "sku": "SKU-SOCK-05",
+-        "name": "Wool socks (3 pack)",
+-        "quantity": 3,
+-        "unit_price": "9.48"
+-      },
+-      {
+-        "sku": "SKU-CAP-04",
+-        "name": "Canvas cap",
+-        "quantity": 2,
+-        "unit_price": "11.85"
+-      },
+-      {
+-        "sku": "SKU-SHRT-08",
+-        "name": "Linen shirt",
+-        "quantity": 3,
+-        "unit_price": "37.92"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1031",
+-    "customer_id": "C009",
+-    "created_at": "2026-02-08T21:07:00Z",
+-    "status": "cancelled",
+-    "currency": "GBP",
+-    "items": [
+-      {
+-        "sku": "SKU-JEAN-03",
+-        "name": "Straight jeans",
+-        "quantity": 1,
+-        "unit_price": "48.98"
+-      },
+-      {
+-        "sku": "SKU-CAP-04",
+-        "name": "Canvas cap",
+-        "quantity": 2,
+-        "unit_price": "11.85"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1032",
+-    "customer_id": "C001",
+-    "created_at": "2026-02-11T17:21:00Z",
+-    "status": "delivered",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-JEAN-03",
+-        "name": "Straight jeans",
+-        "quantity": 1,
+-        "unit_price": "5146.00"
+-      },
+-      {
+-        "sku": "SKU-JKT-06",
+-        "name": "Rain jacket",
+-        "quantity": 2,
+-        "unit_price": "9960.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1033",
+-    "customer_id": "C011",
+-    "created_at": "2026-02-12T14:29:00Z",
+-    "status": "shipped",
+-    "currency": "EUR",
+-    "items": [
+-      {
+-        "sku": "SKU-CAP-04",
+-        "name": "Canvas cap",
+-        "quantity": 2,
+-        "unit_price": "13.95"
+-      },
+-      {
+-        "sku": "SKU-BAG-07",
+-        "name": "Tote bag",
+-        "quantity": 3,
+-        "unit_price": "20.46"
+-      },
+-      {
+-        "sku": "SKU-HOOD-02",
+-        "name": "Fleece hoodie",
+-        "quantity": 1,
+-        "unit_price": "50.22"
+-      }
+-    ],
+-    "discount_code": "SPRING15",
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1034",
+-    "customer_id": "C012",
+-    "created_at": "2026-02-16T10:28:00Z",
+-    "status": "refunded",
+-    "currency": "JPY",
+-    "items": [
+-      {
+-        "sku": "SKU-SOCK-05",
+-        "name": "Wool socks (3 pack)",
+-        "quantity": 3,
+-        "unit_price": "1800"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1035",
+-    "customer_id": "C008",
+-    "created_at": "2026-02-16T17:23:00Z",
+-    "status": "shipped",
+-    "currency": "GBP",
+-    "items": [
+-      {
+-        "sku": "SKU-HOOD-02",
+-        "name": "Fleece hoodie",
+-        "quantity": 3,
+-        "unit_price": "42.66"
+-      },
+-      {
+-        "sku": "SKU-JKT-06",
+-        "name": "Rain jacket",
+-        "quantity": 2,
+-        "unit_price": "94.80"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1036",
+-    "customer_id": "C002",
+-    "created_at": "2026-02-20T22:56:00Z",
+-    "status": "delivered",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-HOOD-02",
+-        "name": "Fleece hoodie",
+-        "quantity": 2,
+-        "unit_price": "4482.00"
+-      }
+-    ],
+-    "discount_code": "WELCOME10",
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1037",
+-    "customer_id": "C002",
+-    "created_at": "2026-02-21T03:22:00Z",
+-    "status": "cancelled",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-HOOD-02",
+-        "name": "Fleece hoodie",
+-        "quantity": 3,
+-        "unit_price": "4482.00"
+-      },
+-      {
+-        "sku": "SKU-TEE-01",
+-        "name": "Cotton tee",
+-        "quantity": 3,
+-        "unit_price": "1494.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "pickup",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1038",
+-    "customer_id": "C003",
+-    "created_at": "2026-02-21T05:35:00Z",
+-    "status": "shipped",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-BAG-07",
+-        "name": "Tote bag",
+-        "quantity": 3,
+-        "unit_price": "1826.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1039",
+-    "customer_id": "C008",
+-    "created_at": "2026-02-23T19:25:00Z",
+-    "status": "paid",
+-    "currency": "GBP",
+-    "items": [
+-      {
+-        "sku": "SKU-BAG-07",
+-        "name": "Tote bag",
+-        "quantity": 1,
+-        "unit_price": "17.38"
+-      },
+-      {
+-        "sku": "SKU-JKT-06",
+-        "name": "Rain jacket",
+-        "quantity": 2,
+-        "unit_price": "94.80"
+-      },
+-      {
+-        "sku": "SKU-JEAN-03",
+-        "name": "Straight jeans",
+-        "quantity": 2,
+-        "unit_price": "48.98"
+-      }
+-    ],
+-    "discount_code": "SPRING15",
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1040",
+-    "customer_id": "C008",
+-    "created_at": "2026-02-24T10:01:00Z",
+-    "status": "shipped",
+-    "currency": "GBP",
+-    "items": [
+-      {
+-        "sku": "SKU-HOOD-02",
+-        "name": "Fleece hoodie",
+-        "quantity": 2,
+-        "unit_price": "42.66"
+-      },
+-      {
+-        "sku": "SKU-TEE-01",
+-        "name": "Cotton tee",
+-        "quantity": 1,
+-        "unit_price": "14.22"
+-      },
+-      {
+-        "sku": "SKU-SOCK-05",
+-        "name": "Wool socks (3 pack)",
+-        "quantity": 2,
+-        "unit_price": "9.48"
+-      }
+-    ],
+-    "discount_code": "SPRING15",
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1041",
+-    "customer_id": "C004",
+-    "created_at": "2026-02-25T08:23:00Z",
+-    "status": "delivered",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-SHRT-08",
+-        "name": "Linen shirt",
+-        "quantity": 1,
+-        "unit_price": "3984.00"
+-      }
+-    ],
+-    "discount_code": "SPRING15",
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1042",
+-    "customer_id": "C009",
+-    "created_at": "2026-02-28T00:43:00Z",
+-    "status": "shipped",
+-    "currency": "GBP",
+-    "items": [
+-      {
+-        "sku": "SKU-CAP-04",
+-        "name": "Canvas cap",
+-        "quantity": 1,
+-        "unit_price": "11.85"
+-      },
+-      {
+-        "sku": "SKU-HOOD-02",
+-        "name": "Fleece hoodie",
+-        "quantity": 3,
+-        "unit_price": "42.66"
+-      },
+-      {
+-        "sku": "SKU-JEAN-03",
+-        "name": "Straight jeans",
+-        "quantity": 3,
+-        "unit_price": "48.98"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1043",
+-    "customer_id": "C008",
+-    "created_at": "2026-03-07T15:04:00Z",
+-    "status": "delivered",
+-    "currency": "GBP",
+-    "items": [
+-      {
+-        "sku": "SKU-HOOD-02",
+-        "name": "Fleece hoodie",
+-        "quantity": 1,
+-        "unit_price": "42.66"
+-      },
+-      {
+-        "sku": "SKU-SHRT-08",
+-        "name": "Linen shirt",
+-        "quantity": 1,
+-        "unit_price": "37.92"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1044",
+-    "customer_id": "C005",
+-    "created_at": "2026-03-10T06:57:00Z",
+-    "status": "delivered",
+-    "currency": "USD",
+-    "items": [
+-      {
+-        "sku": "SKU-JKT-06",
+-        "name": "Rain jacket",
+-        "quantity": 1,
+-        "unit_price": "120.00"
+-      },
+-      {
+-        "sku": "SKU-HOOD-02",
+-        "name": "Fleece hoodie",
+-        "quantity": 2,
+-        "unit_price": "54.00"
+-      }
+-    ],
+-    "discount_code": "SPRING15",
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1045",
+-    "customer_id": "C012",
+-    "created_at": "2026-03-10T15:52:00Z",
+-    "status": "refunded",
+-    "currency": "JPY",
+-    "items": [
+-      {
+-        "sku": "SKU-SOCK-05",
+-        "name": "Wool socks (3 pack)",
+-        "quantity": 1,
+-        "unit_price": "1800"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1046",
+-    "customer_id": "C002",
+-    "created_at": "2026-03-10T20:15:00Z",
+-    "status": "delivered",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-JKT-06",
+-        "name": "Rain jacket",
+-        "quantity": 1,
+-        "unit_price": "9960.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "express",
+-    "notes": "gift wrap"
+-  },
+-  {
+-    "id": "ORD-1047",
+-    "customer_id": "C005",
+-    "created_at": "2026-03-12T02:30:00Z",
+-    "status": "shipped",
+-    "currency": "USD",
+-    "items": [
+-      {
+-        "sku": "SKU-HOOD-02",
+-        "name": "Fleece hoodie",
+-        "quantity": 2,
+-        "unit_price": "54.00"
+-      }
+-    ],
+-    "discount_code": "WELCOME10",
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1048",
+-    "customer_id": "C011",
+-    "created_at": "2026-03-13T06:10:00Z",
+-    "status": "cancelled",
+-    "currency": "EUR",
+-    "items": [
+-      {
+-        "sku": "SKU-JEAN-03",
+-        "name": "Straight jeans",
+-        "quantity": 1,
+-        "unit_price": "57.66"
+-      }
+-    ],
+-    "discount_code": "SPRING15",
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1049",
+-    "customer_id": "C006",
+-    "created_at": "2026-03-13T11:21:00Z",
+-    "status": "delivered",
+-    "currency": "USD",
+-    "items": [
+-      {
+-        "sku": "SKU-SHRT-08",
+-        "name": "Linen shirt",
+-        "quantity": 2,
+-        "unit_price": "48.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1050",
+-    "customer_id": "C002",
+-    "created_at": "2026-03-16T12:00:00Z",
+-    "status": "shipped",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-JEAN-03",
+-        "name": "Straight jeans",
+-        "quantity": 1,
+-        "unit_price": "5146.00"
+-      },
+-      {
+-        "sku": "SKU-JKT-06",
+-        "name": "Rain jacket",
+-        "quantity": 1,
+-        "unit_price": "9960.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1051",
+-    "customer_id": "C006",
+-    "created_at": "2026-03-20T16:35:00Z",
+-    "status": "delivered",
+-    "currency": "USD",
+-    "items": [
+-      {
+-        "sku": "SKU-JKT-06",
+-        "name": "Rain jacket",
+-        "quantity": 2,
+-        "unit_price": "120.00"
+-      }
+-    ],
+-    "discount_code": "WELCOME10",
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1052",
+-    "customer_id": "C004",
+-    "created_at": "2026-03-21T23:26:00Z",
+-    "status": "delivered",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-CAP-04",
+-        "name": "Canvas cap",
+-        "quantity": 3,
+-        "unit_price": "1245.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1053",
+-    "customer_id": "C003",
+-    "created_at": "2026-03-25T18:31:00Z",
+-    "status": "shipped",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-SOCK-05",
+-        "name": "Wool socks (3 pack)",
+-        "quantity": 2,
+-        "unit_price": "996.00"
+-      },
+-      {
+-        "sku": "SKU-HOOD-02",
+-        "name": "Fleece hoodie",
+-        "quantity": 3,
+-        "unit_price": "4482.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1054",
+-    "customer_id": "C012",
+-    "created_at": "2026-03-27T19:15:00Z",
+-    "status": "pending",
+-    "currency": "JPY",
+-    "items": [
+-      {
+-        "sku": "SKU-BAG-07",
+-        "name": "Tote bag",
+-        "quantity": 2,
+-        "unit_price": "3300"
+-      },
+-      {
+-        "sku": "SKU-TEE-01",
+-        "name": "Cotton tee",
+-        "quantity": 3,
+-        "unit_price": "2700"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1055",
+-    "customer_id": "C012",
+-    "created_at": "2026-03-30T06:19:00Z",
+-    "status": "delivered",
+-    "currency": "JPY",
+-    "items": [
+-      {
+-        "sku": "SKU-HOOD-02",
+-        "name": "Fleece hoodie",
+-        "quantity": 2,
+-        "unit_price": "8100"
+-      },
+-      {
+-        "sku": "SKU-BAG-07",
+-        "name": "Tote bag",
+-        "quantity": 1,
+-        "unit_price": "3300"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1056",
+-    "customer_id": "C010",
+-    "created_at": "2026-03-30T08:29:00Z",
+-    "status": "paid",
+-    "currency": "EUR",
+-    "items": [
+-      {
+-        "sku": "SKU-JKT-06",
+-        "name": "Rain jacket",
+-        "quantity": 3,
+-        "unit_price": "111.60"
+-      },
+-      {
+-        "sku": "SKU-HOOD-02",
+-        "name": "Fleece hoodie",
+-        "quantity": 1,
+-        "unit_price": "50.22"
+-      },
+-      {
+-        "sku": "SKU-SOCK-05",
+-        "name": "Wool socks (3 pack)",
+-        "quantity": 1,
+-        "unit_price": "11.16"
+-      }
+-    ],
+-    "discount_code": "WELCOME10",
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1057",
+-    "customer_id": "C008",
+-    "created_at": "2026-04-01T01:54:00Z",
+-    "status": "paid",
+-    "currency": "GBP",
+-    "items": [
+-      {
+-        "sku": "SKU-HOOD-02",
+-        "name": "Fleece hoodie",
+-        "quantity": 1,
+-        "unit_price": "42.66"
+-      },
+-      {
+-        "sku": "SKU-SHRT-08",
+-        "name": "Linen shirt",
+-        "quantity": 3,
+-        "unit_price": "37.92"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1058",
+-    "customer_id": "C004",
+-    "created_at": "2026-04-02T03:09:00Z",
+-    "status": "delivered",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-SOCK-05",
+-        "name": "Wool socks (3 pack)",
+-        "quantity": 2,
+-        "unit_price": "996.00"
+-      },
+-      {
+-        "sku": "SKU-CAP-04",
+-        "name": "Canvas cap",
+-        "quantity": 2,
+-        "unit_price": "1245.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1059",
+-    "customer_id": "C005",
+-    "created_at": "2026-04-09T16:20:00Z",
+-    "status": "delivered",
+-    "currency": "USD",
+-    "items": [
+-      {
+-        "sku": "SKU-SOCK-05",
+-        "name": "Wool socks (3 pack)",
+-        "quantity": 2,
+-        "unit_price": "12.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1060",
+-    "customer_id": "C008",
+-    "created_at": "2026-04-09T19:07:00Z",
+-    "status": "delivered",
+-    "currency": "GBP",
+-    "items": [
+-      {
+-        "sku": "SKU-JKT-06",
+-        "name": "Rain jacket",
+-        "quantity": 3,
+-        "unit_price": "94.80"
+-      },
+-      {
+-        "sku": "SKU-CAP-04",
+-        "name": "Canvas cap",
+-        "quantity": 2,
+-        "unit_price": "11.85"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1061",
+-    "customer_id": "C003",
+-    "created_at": "2026-04-10T16:26:00Z",
+-    "status": "shipped",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-SHRT-08",
+-        "name": "Linen shirt",
+-        "quantity": 1,
+-        "unit_price": "3984.00"
+-      },
+-      {
+-        "sku": "SKU-JKT-06",
+-        "name": "Rain jacket",
+-        "quantity": 2,
+-        "unit_price": "9960.00"
+-      },
+-      {
+-        "sku": "SKU-JEAN-03",
+-        "name": "Straight jeans",
+-        "quantity": 1,
+-        "unit_price": "5146.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1062",
+-    "customer_id": "C006",
+-    "created_at": "2026-04-13T20:40:00Z",
+-    "status": "delivered",
+-    "currency": "USD",
+-    "items": [
+-      {
+-        "sku": "SKU-SHRT-08",
+-        "name": "Linen shirt",
+-        "quantity": 1,
+-        "unit_price": "48.00"
+-      },
+-      {
+-        "sku": "SKU-JKT-06",
+-        "name": "Rain jacket",
+-        "quantity": 2,
+-        "unit_price": "120.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1063",
+-    "customer_id": "C002",
+-    "created_at": "2026-04-14T07:16:00Z",
+-    "status": "paid",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-JKT-06",
+-        "name": "Rain jacket",
+-        "quantity": 3,
+-        "unit_price": "9960.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1064",
+-    "customer_id": "C008",
+-    "created_at": "2026-04-14T16:14:00Z",
+-    "status": "paid",
+-    "currency": "GBP",
+-    "items": [
+-      {
+-        "sku": "SKU-TEE-01",
+-        "name": "Cotton tee",
+-        "quantity": 3,
+-        "unit_price": "14.22"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1065",
+-    "customer_id": "C011",
+-    "created_at": "2026-04-14T19:29:00Z",
+-    "status": "delivered",
+-    "currency": "EUR",
+-    "items": [
+-      {
+-        "sku": "SKU-BAG-07",
+-        "name": "Tote bag",
+-        "quantity": 2,
+-        "unit_price": "20.46"
+-      },
+-      {
+-        "sku": "SKU-CAP-04",
+-        "name": "Canvas cap",
+-        "quantity": 1,
+-        "unit_price": "13.95"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1066",
+-    "customer_id": "C002",
+-    "created_at": "2026-04-14T23:58:00Z",
+-    "status": "paid",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-CAP-04",
+-        "name": "Canvas cap",
+-        "quantity": 1,
+-        "unit_price": "1245.00"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1067",
+-    "customer_id": "C008",
+-    "created_at": "2026-04-15T06:13:00Z",
+-    "status": "pending",
+-    "currency": "GBP",
+-    "items": [
+-      {
+-        "sku": "SKU-HOOD-02",
+-        "name": "Fleece hoodie",
+-        "quantity": 2,
+-        "unit_price": "42.66"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "express",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1068",
+-    "customer_id": "C010",
+-    "created_at": "2026-04-16T02:22:00Z",
+-    "status": "paid",
+-    "currency": "EUR",
+-    "items": [
+-      {
+-        "sku": "SKU-JEAN-03",
+-        "name": "Straight jeans",
+-        "quantity": 3,
+-        "unit_price": "57.66"
+-      },
+-      {
+-        "sku": "SKU-JKT-06",
+-        "name": "Rain jacket",
+-        "quantity": 3,
+-        "unit_price": "111.60"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1069",
+-    "customer_id": "C011",
+-    "created_at": "2026-04-19T04:41:00Z",
+-    "status": "paid",
+-    "currency": "EUR",
+-    "items": [
+-      {
+-        "sku": "SKU-BAG-07",
+-        "name": "Tote bag",
+-        "quantity": 1,
+-        "unit_price": "20.46"
+-      },
+-      {
+-        "sku": "SKU-SHRT-08",
+-        "name": "Linen shirt",
+-        "quantity": 3,
+-        "unit_price": "44.64"
+-      },
+-      {
+-        "sku": "SKU-SOCK-05",
+-        "name": "Wool socks (3 pack)",
+-        "quantity": 1,
+-        "unit_price": "11.16"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1070",
+-    "customer_id": "C011",
+-    "created_at": "2026-04-19T07:48:00Z",
+-    "status": "shipped",
+-    "currency": "EUR",
+-    "items": [
+-      {
+-        "sku": "SKU-CAP-04",
+-        "name": "Canvas cap",
+-        "quantity": 1,
+-        "unit_price": "13.95"
+-      },
+-      {
+-        "sku": "SKU-TEE-01",
+-        "name": "Cotton tee",
+-        "quantity": 1,
+-        "unit_price": "16.74"
+-      },
+-      {
+-        "sku": "SKU-BAG-07",
+-        "name": "Tote bag",
+-        "quantity": 3,
+-        "unit_price": "20.46"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1071",
+-    "customer_id": "C004",
+-    "created_at": "2026-04-19T18:10:00Z",
+-    "status": "paid",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-SOCK-05",
+-        "name": "Wool socks (3 pack)",
+-        "quantity": 2,
+-        "unit_price": "996.00"
+-      },
+-      {
+-        "sku": "SKU-SHRT-08",
+-        "name": "Linen shirt",
+-        "quantity": 1,
+-        "unit_price": "3984.00"
+-      }
+-    ],
+-    "discount_code": "WELCOME10",
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1072",
+-    "customer_id": "C011",
+-    "created_at": "2026-04-21T14:24:00Z",
+-    "status": "pending",
+-    "currency": "EUR",
+-    "items": [
+-      {
+-        "sku": "SKU-JKT-06",
+-        "name": "Rain jacket",
+-        "quantity": 2,
+-        "unit_price": "111.60"
+-      },
+-      {
+-        "sku": "SKU-SHRT-08",
+-        "name": "Linen shirt",
+-        "quantity": 1,
+-        "unit_price": "44.64"
+-      }
+-    ],
+-    "discount_code": "VIP20",
+-    "shipping_method": "standard",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1073",
+-    "customer_id": "C003",
+-    "created_at": "2026-04-23T18:48:00Z",
+-    "status": "refunded",
+-    "currency": "INR",
+-    "items": [
+-      {
+-        "sku": "SKU-JEAN-03",
+-        "name": "Straight jeans",
+-        "quantity": 1,
+-        "unit_price": "5146.00"
+-      }
+-    ],
+-    "discount_code": "SPRING15",
+-    "shipping_method": "pickup",
+-    "notes": ""
+-  },
+-  {
+-    "id": "ORD-1074",
+-    "customer_id": "C008",
+-    "created_at": "2026-04-26T14:35:00Z",
+-    "status": "shipped",
+-    "currency": "GBP",
+-    "items": [
+-      {
+-        "sku": "SKU-TEE-01",
+-        "name": "Cotton tee",
+-        "quantity": 2,
+-        "unit_price": "14.22"
+-      },
+-      {
+-        "sku": "SKU-CAP-04",
+-        "name": "Canvas cap",
+-        "quantity": 3,
+-        "unit_price": "11.85"
+-      },
+-      {
+-        "sku": "SKU-JKT-06",
+-        "name": "Rain jacket",
+-        "quantity": 1,
+-        "unit_price": "94.80"
+-      }
+-    ],
+-    "discount_code": null,
+-    "shipping_method": "standard",
+-    "notes": ""
+-  }
+-]
++{
++  "version": 2,
++  "orders": [
++    {
++      "id": "ORD-1001",
++      "customer_id": "C002",
++      "created_at": "2026-01-03T01:01:00Z",
++      "status": "pending",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-JEAN-03",
++          "name": "Straight jeans",
++          "quantity": 2,
++          "unit_price_minor": 514600
++        },
++        {
++          "sku": "SKU-SOCK-05",
++          "name": "Wool socks (3 pack)",
++          "quantity": 3,
++          "unit_price_minor": 99600
++        },
++        {
++          "sku": "SKU-TEE-01",
++          "name": "Cotton tee",
++          "quantity": 1,
++          "unit_price_minor": 149400
++        }
++      ],
++      "discount_code": "WELCOME10",
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1002",
++      "customer_id": "C005",
++      "created_at": "2026-01-03T14:28:00Z",
++      "status": "delivered",
++      "currency": "USD",
++      "items": [
++        {
++          "sku": "SKU-HOOD-02",
++          "name": "Fleece hoodie",
++          "quantity": 3,
++          "unit_price_minor": 5400
++        },
++        {
++          "sku": "SKU-JKT-06",
++          "name": "Rain jacket",
++          "quantity": 3,
++          "unit_price_minor": 12000
++        }
++      ],
++      "discount_code": "WELCOME10",
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1003",
++      "customer_id": "C009",
++      "created_at": "2026-01-03T21:37:00Z",
++      "status": "delivered",
++      "currency": "GBP",
++      "items": [
++        {
++          "sku": "SKU-SOCK-05",
++          "name": "Wool socks (3 pack)",
++          "quantity": 1,
++          "unit_price_minor": 948
++        }
++      ],
++      "discount_code": "SPRING15",
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1004",
++      "customer_id": "C004",
++      "created_at": "2026-01-05T04:42:00Z",
++      "status": "shipped",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-JEAN-03",
++          "name": "Straight jeans",
++          "quantity": 2,
++          "unit_price_minor": 514600
++        },
++        {
++          "sku": "SKU-SHRT-08",
++          "name": "Linen shirt",
++          "quantity": 1,
++          "unit_price_minor": 398400
++        }
++      ],
++      "discount_code": "SPRING15",
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1005",
++      "customer_id": "C006",
++      "created_at": "2026-01-06T07:21:00Z",
++      "status": "paid",
++      "currency": "USD",
++      "items": [
++        {
++          "sku": "SKU-TEE-01",
++          "name": "Cotton tee",
++          "quantity": 1,
++          "unit_price_minor": 1800
++        },
++        {
++          "sku": "SKU-SHRT-08",
++          "name": "Linen shirt",
++          "quantity": 3,
++          "unit_price_minor": 4800
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1006",
++      "customer_id": "C007",
++      "created_at": "2026-01-07T02:16:00Z",
++      "status": "delivered",
++      "currency": "USD",
++      "items": [
++        {
++          "sku": "SKU-SOCK-05",
++          "name": "Wool socks (3 pack)",
++          "quantity": 1,
++          "unit_price_minor": 1200
++        },
++        {
++          "sku": "SKU-JKT-06",
++          "name": "Rain jacket",
++          "quantity": 1,
++          "unit_price_minor": 12000
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1007",
++      "customer_id": "C012",
++      "created_at": "2026-01-08T06:36:00Z",
++      "status": "shipped",
++      "currency": "JPY",
++      "items": [
++        {
++          "sku": "SKU-SOCK-05",
++          "name": "Wool socks (3 pack)",
++          "quantity": 2,
++          "unit_price_minor": 1800
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1008",
++      "customer_id": "C004",
++      "created_at": "2026-01-09T19:49:00Z",
++      "status": "packed",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-BAG-07",
++          "name": "Tote bag",
++          "quantity": 2,
++          "unit_price_minor": 182600
++        }
++      ],
++      "discount_code": "WELCOME10",
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1009",
++      "customer_id": "C003",
++      "created_at": "2026-01-10T20:46:00Z",
++      "status": "pending",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-CAP-04",
++          "name": "Canvas cap",
++          "quantity": 2,
++          "unit_price_minor": 124500
++        },
++        {
++          "sku": "SKU-TEE-01",
++          "name": "Cotton tee",
++          "quantity": 1,
++          "unit_price_minor": 149400
++        },
++        {
++          "sku": "SKU-HOOD-02",
++          "name": "Fleece hoodie",
++          "quantity": 1,
++          "unit_price_minor": 448200
++        }
++      ],
++      "discount_code": "SPRING15",
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1010",
++      "customer_id": "C003",
++      "created_at": "2026-01-10T23:18:00Z",
++      "status": "delivered",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-BAG-07",
++          "name": "Tote bag",
++          "quantity": 3,
++          "unit_price_minor": 182600
++        },
++        {
++          "sku": "SKU-JKT-06",
++          "name": "Rain jacket",
++          "quantity": 1,
++          "unit_price_minor": 996000
++        },
++        {
++          "sku": "SKU-SHRT-08",
++          "name": "Linen shirt",
++          "quantity": 3,
++          "unit_price_minor": 398400
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "pickup",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1011",
++      "customer_id": "C004",
++      "created_at": "2026-01-11T11:31:00Z",
++      "status": "cancelled",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-JEAN-03",
++          "name": "Straight jeans",
++          "quantity": 1,
++          "unit_price_minor": 514600
++        },
++        {
++          "sku": "SKU-SHRT-08",
++          "name": "Linen shirt",
++          "quantity": 3,
++          "unit_price_minor": 398400
++        },
++        {
++          "sku": "SKU-CAP-04",
++          "name": "Canvas cap",
++          "quantity": 1,
++          "unit_price_minor": 124500
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1012",
++      "customer_id": "C003",
++      "created_at": "2026-01-13T02:03:00Z",
++      "status": "pending",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-BAG-07",
++          "name": "Tote bag",
++          "quantity": 3,
++          "unit_price_minor": 182600
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1013",
++      "customer_id": "C007",
++      "created_at": "2026-01-13T18:15:00Z",
++      "status": "delivered",
++      "currency": "USD",
++      "items": [
++        {
++          "sku": "SKU-HOOD-02",
++          "name": "Fleece hoodie",
++          "quantity": 3,
++          "unit_price_minor": 5400
++        },
++        {
++          "sku": "SKU-SHRT-08",
++          "name": "Linen shirt",
++          "quantity": 3,
++          "unit_price_minor": 4800
++        },
++        {
++          "sku": "SKU-JKT-06",
++          "name": "Rain jacket",
++          "quantity": 1,
++          "unit_price_minor": 12000
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1014",
++      "customer_id": "C009",
++      "created_at": "2026-01-14T16:53:00Z",
++      "status": "delivered",
++      "currency": "GBP",
++      "items": [
++        {
++          "sku": "SKU-CAP-04",
++          "name": "Canvas cap",
++          "quantity": 1,
++          "unit_price_minor": 1185
++        }
++      ],
++      "discount_code": "WELCOME10",
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1015",
++      "customer_id": "C004",
++      "created_at": "2026-01-15T06:14:00Z",
++      "status": "delivered",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-SHRT-08",
++          "name": "Linen shirt",
++          "quantity": 1,
++          "unit_price_minor": 398400
++        }
++      ],
++      "discount_code": "WELCOME10",
++      "shipping_method": "pickup",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1016",
++      "customer_id": "C001",
++      "created_at": "2026-01-17T03:07:00Z",
++      "status": "delivered",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-JKT-06",
++          "name": "Rain jacket",
++          "quantity": 2,
++          "unit_price_minor": 996000
++        },
++        {
++          "sku": "SKU-JEAN-03",
++          "name": "Straight jeans",
++          "quantity": 3,
++          "unit_price_minor": 514600
++        },
++        {
++          "sku": "SKU-SHRT-08",
++          "name": "Linen shirt",
++          "quantity": 2,
++          "unit_price_minor": 398400
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1017",
++      "customer_id": "C007",
++      "created_at": "2026-01-18T11:01:00Z",
++      "status": "pending",
++      "currency": "USD",
++      "items": [
++        {
++          "sku": "SKU-JEAN-03",
++          "name": "Straight jeans",
++          "quantity": 1,
++          "unit_price_minor": 6200
++        },
++        {
++          "sku": "SKU-HOOD-02",
++          "name": "Fleece hoodie",
++          "quantity": 1,
++          "unit_price_minor": 5400
++        },
++        {
++          "sku": "SKU-BAG-07",
++          "name": "Tote bag",
++          "quantity": 3,
++          "unit_price_minor": 2200
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1018",
++      "customer_id": "C005",
++      "created_at": "2026-01-18T15:06:00Z",
++      "status": "delivered",
++      "currency": "USD",
++      "items": [
++        {
++          "sku": "SKU-TEE-01",
++          "name": "Cotton tee",
++          "quantity": 2,
++          "unit_price_minor": 1800
++        },
++        {
++          "sku": "SKU-JEAN-03",
++          "name": "Straight jeans",
++          "quantity": 1,
++          "unit_price_minor": 6200
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1019",
++      "customer_id": "C005",
++      "created_at": "2026-01-19T13:37:00Z",
++      "status": "shipped",
++      "currency": "USD",
++      "items": [
++        {
++          "sku": "SKU-SOCK-05",
++          "name": "Wool socks (3 pack)",
++          "quantity": 1,
++          "unit_price_minor": 1200
++        },
++        {
++          "sku": "SKU-SHRT-08",
++          "name": "Linen shirt",
++          "quantity": 2,
++          "unit_price_minor": 4800
++        },
++        {
++          "sku": "SKU-JEAN-03",
++          "name": "Straight jeans",
++          "quantity": 1,
++          "unit_price_minor": 6200
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1020",
++      "customer_id": "C003",
++      "created_at": "2026-01-21T18:15:00Z",
++      "status": "delivered",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-CAP-04",
++          "name": "Canvas cap",
++          "quantity": 3,
++          "unit_price_minor": 124500
++        },
++        {
++          "sku": "SKU-JEAN-03",
++          "name": "Straight jeans",
++          "quantity": 3,
++          "unit_price_minor": 514600
++        },
++        {
++          "sku": "SKU-TEE-01",
++          "name": "Cotton tee",
++          "quantity": 1,
++          "unit_price_minor": 149400
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "pickup",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1021",
++      "customer_id": "C005",
++      "created_at": "2026-01-25T03:37:00Z",
++      "status": "pending",
++      "currency": "USD",
++      "items": [
++        {
++          "sku": "SKU-TEE-01",
++          "name": "Cotton tee",
++          "quantity": 3,
++          "unit_price_minor": 1800
++        },
++        {
++          "sku": "SKU-JEAN-03",
++          "name": "Straight jeans",
++          "quantity": 2,
++          "unit_price_minor": 6200
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1022",
++      "customer_id": "C001",
++      "created_at": "2026-01-26T15:11:00Z",
++      "status": "shipped",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-HOOD-02",
++          "name": "Fleece hoodie",
++          "quantity": 3,
++          "unit_price_minor": 448200
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1023",
++      "customer_id": "C010",
++      "created_at": "2026-01-27T07:00:00Z",
++      "status": "cancelled",
++      "currency": "EUR",
++      "items": [
++        {
++          "sku": "SKU-SHRT-08",
++          "name": "Linen shirt",
++          "quantity": 1,
++          "unit_price_minor": 4464
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1024",
++      "customer_id": "C012",
++      "created_at": "2026-01-28T08:23:00Z",
++      "status": "paid",
++      "currency": "JPY",
++      "items": [
++        {
++          "sku": "SKU-CAP-04",
++          "name": "Canvas cap",
++          "quantity": 1,
++          "unit_price_minor": 2250
++        },
++        {
++          "sku": "SKU-BAG-07",
++          "name": "Tote bag",
++          "quantity": 1,
++          "unit_price_minor": 3300
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1025",
++      "customer_id": "C007",
++      "created_at": "2026-01-30T01:01:00Z",
++      "status": "paid",
++      "currency": "USD",
++      "items": [
++        {
++          "sku": "SKU-SOCK-05",
++          "name": "Wool socks (3 pack)",
++          "quantity": 2,
++          "unit_price_minor": 1200
++        },
++        {
++          "sku": "SKU-JEAN-03",
++          "name": "Straight jeans",
++          "quantity": 2,
++          "unit_price_minor": 6200
++        },
++        {
++          "sku": "SKU-SHRT-08",
++          "name": "Linen shirt",
++          "quantity": 1,
++          "unit_price_minor": 4800
++        }
++      ],
++      "discount_code": "WELCOME10",
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1026",
++      "customer_id": "C006",
++      "created_at": "2026-01-30T11:04:00Z",
++      "status": "paid",
++      "currency": "USD",
++      "items": [
++        {
++          "sku": "SKU-TEE-01",
++          "name": "Cotton tee",
++          "quantity": 3,
++          "unit_price_minor": 1800
++        },
++        {
++          "sku": "SKU-SHRT-08",
++          "name": "Linen shirt",
++          "quantity": 1,
++          "unit_price_minor": 4800
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1027",
++      "customer_id": "C012",
++      "created_at": "2026-02-01T09:20:00Z",
++      "status": "paid",
++      "currency": "JPY",
++      "items": [
++        {
++          "sku": "SKU-TEE-01",
++          "name": "Cotton tee",
++          "quantity": 2,
++          "unit_price_minor": 2700
++        },
++        {
++          "sku": "SKU-HOOD-02",
++          "name": "Fleece hoodie",
++          "quantity": 1,
++          "unit_price_minor": 8100
++        },
++        {
++          "sku": "SKU-SOCK-05",
++          "name": "Wool socks (3 pack)",
++          "quantity": 3,
++          "unit_price_minor": 1800
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1028",
++      "customer_id": "C011",
++      "created_at": "2026-02-08T02:20:00Z",
++      "status": "pending",
++      "currency": "EUR",
++      "items": [
++        {
++          "sku": "SKU-JEAN-03",
++          "name": "Straight jeans",
++          "quantity": 2,
++          "unit_price_minor": 5766
++        }
++      ],
++      "discount_code": "VIP20",
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1029",
++      "customer_id": "C012",
++      "created_at": "2026-02-08T06:50:00Z",
++      "status": "paid",
++      "currency": "JPY",
++      "items": [
++        {
++          "sku": "SKU-JEAN-03",
++          "name": "Straight jeans",
++          "quantity": 3,
++          "unit_price_minor": 9300
++        },
++        {
++          "sku": "SKU-CAP-04",
++          "name": "Canvas cap",
++          "quantity": 2,
++          "unit_price_minor": 2250
++        }
++      ],
++      "discount_code": "WELCOME10",
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1030",
++      "customer_id": "C009",
++      "created_at": "2026-02-08T07:12:00Z",
++      "status": "delivered",
++      "currency": "GBP",
++      "items": [
++        {
++          "sku": "SKU-SOCK-05",
++          "name": "Wool socks (3 pack)",
++          "quantity": 3,
++          "unit_price_minor": 948
++        },
++        {
++          "sku": "SKU-CAP-04",
++          "name": "Canvas cap",
++          "quantity": 2,
++          "unit_price_minor": 1185
++        },
++        {
++          "sku": "SKU-SHRT-08",
++          "name": "Linen shirt",
++          "quantity": 3,
++          "unit_price_minor": 3792
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1031",
++      "customer_id": "C009",
++      "created_at": "2026-02-08T21:07:00Z",
++      "status": "cancelled",
++      "currency": "GBP",
++      "items": [
++        {
++          "sku": "SKU-JEAN-03",
++          "name": "Straight jeans",
++          "quantity": 1,
++          "unit_price_minor": 4898
++        },
++        {
++          "sku": "SKU-CAP-04",
++          "name": "Canvas cap",
++          "quantity": 2,
++          "unit_price_minor": 1185
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1032",
++      "customer_id": "C001",
++      "created_at": "2026-02-11T17:21:00Z",
++      "status": "delivered",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-JEAN-03",
++          "name": "Straight jeans",
++          "quantity": 1,
++          "unit_price_minor": 514600
++        },
++        {
++          "sku": "SKU-JKT-06",
++          "name": "Rain jacket",
++          "quantity": 2,
++          "unit_price_minor": 996000
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1033",
++      "customer_id": "C011",
++      "created_at": "2026-02-12T14:29:00Z",
++      "status": "shipped",
++      "currency": "EUR",
++      "items": [
++        {
++          "sku": "SKU-CAP-04",
++          "name": "Canvas cap",
++          "quantity": 2,
++          "unit_price_minor": 1395
++        },
++        {
++          "sku": "SKU-BAG-07",
++          "name": "Tote bag",
++          "quantity": 3,
++          "unit_price_minor": 2046
++        },
++        {
++          "sku": "SKU-HOOD-02",
++          "name": "Fleece hoodie",
++          "quantity": 1,
++          "unit_price_minor": 5022
++        }
++      ],
++      "discount_code": "SPRING15",
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1034",
++      "customer_id": "C012",
++      "created_at": "2026-02-16T10:28:00Z",
++      "status": "refunded",
++      "currency": "JPY",
++      "items": [
++        {
++          "sku": "SKU-SOCK-05",
++          "name": "Wool socks (3 pack)",
++          "quantity": 3,
++          "unit_price_minor": 1800
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1035",
++      "customer_id": "C008",
++      "created_at": "2026-02-16T17:23:00Z",
++      "status": "shipped",
++      "currency": "GBP",
++      "items": [
++        {
++          "sku": "SKU-HOOD-02",
++          "name": "Fleece hoodie",
++          "quantity": 3,
++          "unit_price_minor": 4266
++        },
++        {
++          "sku": "SKU-JKT-06",
++          "name": "Rain jacket",
++          "quantity": 2,
++          "unit_price_minor": 9480
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1036",
++      "customer_id": "C002",
++      "created_at": "2026-02-20T22:56:00Z",
++      "status": "delivered",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-HOOD-02",
++          "name": "Fleece hoodie",
++          "quantity": 2,
++          "unit_price_minor": 448200
++        }
++      ],
++      "discount_code": "WELCOME10",
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1037",
++      "customer_id": "C002",
++      "created_at": "2026-02-21T03:22:00Z",
++      "status": "cancelled",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-HOOD-02",
++          "name": "Fleece hoodie",
++          "quantity": 3,
++          "unit_price_minor": 448200
++        },
++        {
++          "sku": "SKU-TEE-01",
++          "name": "Cotton tee",
++          "quantity": 3,
++          "unit_price_minor": 149400
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "pickup",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1038",
++      "customer_id": "C003",
++      "created_at": "2026-02-21T05:35:00Z",
++      "status": "shipped",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-BAG-07",
++          "name": "Tote bag",
++          "quantity": 3,
++          "unit_price_minor": 182600
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1039",
++      "customer_id": "C008",
++      "created_at": "2026-02-23T19:25:00Z",
++      "status": "paid",
++      "currency": "GBP",
++      "items": [
++        {
++          "sku": "SKU-BAG-07",
++          "name": "Tote bag",
++          "quantity": 1,
++          "unit_price_minor": 1738
++        },
++        {
++          "sku": "SKU-JKT-06",
++          "name": "Rain jacket",
++          "quantity": 2,
++          "unit_price_minor": 9480
++        },
++        {
++          "sku": "SKU-JEAN-03",
++          "name": "Straight jeans",
++          "quantity": 2,
++          "unit_price_minor": 4898
++        }
++      ],
++      "discount_code": "SPRING15",
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1040",
++      "customer_id": "C008",
++      "created_at": "2026-02-24T10:01:00Z",
++      "status": "shipped",
++      "currency": "GBP",
++      "items": [
++        {
++          "sku": "SKU-HOOD-02",
++          "name": "Fleece hoodie",
++          "quantity": 2,
++          "unit_price_minor": 4266
++        },
++        {
++          "sku": "SKU-TEE-01",
++          "name": "Cotton tee",
++          "quantity": 1,
++          "unit_price_minor": 1422
++        },
++        {
++          "sku": "SKU-SOCK-05",
++          "name": "Wool socks (3 pack)",
++          "quantity": 2,
++          "unit_price_minor": 948
++        }
++      ],
++      "discount_code": "SPRING15",
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1041",
++      "customer_id": "C004",
++      "created_at": "2026-02-25T08:23:00Z",
++      "status": "delivered",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-SHRT-08",
++          "name": "Linen shirt",
++          "quantity": 1,
++          "unit_price_minor": 398400
++        }
++      ],
++      "discount_code": "SPRING15",
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1042",
++      "customer_id": "C009",
++      "created_at": "2026-02-28T00:43:00Z",
++      "status": "shipped",
++      "currency": "GBP",
++      "items": [
++        {
++          "sku": "SKU-CAP-04",
++          "name": "Canvas cap",
++          "quantity": 1,
++          "unit_price_minor": 1185
++        },
++        {
++          "sku": "SKU-HOOD-02",
++          "name": "Fleece hoodie",
++          "quantity": 3,
++          "unit_price_minor": 4266
++        },
++        {
++          "sku": "SKU-JEAN-03",
++          "name": "Straight jeans",
++          "quantity": 3,
++          "unit_price_minor": 4898
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1043",
++      "customer_id": "C008",
++      "created_at": "2026-03-07T15:04:00Z",
++      "status": "delivered",
++      "currency": "GBP",
++      "items": [
++        {
++          "sku": "SKU-HOOD-02",
++          "name": "Fleece hoodie",
++          "quantity": 1,
++          "unit_price_minor": 4266
++        },
++        {
++          "sku": "SKU-SHRT-08",
++          "name": "Linen shirt",
++          "quantity": 1,
++          "unit_price_minor": 3792
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1044",
++      "customer_id": "C005",
++      "created_at": "2026-03-10T06:57:00Z",
++      "status": "delivered",
++      "currency": "USD",
++      "items": [
++        {
++          "sku": "SKU-JKT-06",
++          "name": "Rain jacket",
++          "quantity": 1,
++          "unit_price_minor": 12000
++        },
++        {
++          "sku": "SKU-HOOD-02",
++          "name": "Fleece hoodie",
++          "quantity": 2,
++          "unit_price_minor": 5400
++        }
++      ],
++      "discount_code": "SPRING15",
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1045",
++      "customer_id": "C012",
++      "created_at": "2026-03-10T15:52:00Z",
++      "status": "refunded",
++      "currency": "JPY",
++      "items": [
++        {
++          "sku": "SKU-SOCK-05",
++          "name": "Wool socks (3 pack)",
++          "quantity": 1,
++          "unit_price_minor": 1800
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1046",
++      "customer_id": "C002",
++      "created_at": "2026-03-10T20:15:00Z",
++      "status": "delivered",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-JKT-06",
++          "name": "Rain jacket",
++          "quantity": 1,
++          "unit_price_minor": 996000
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "express",
++      "notes": "gift wrap"
++    },
++    {
++      "id": "ORD-1047",
++      "customer_id": "C005",
++      "created_at": "2026-03-12T02:30:00Z",
++      "status": "shipped",
++      "currency": "USD",
++      "items": [
++        {
++          "sku": "SKU-HOOD-02",
++          "name": "Fleece hoodie",
++          "quantity": 2,
++          "unit_price_minor": 5400
++        }
++      ],
++      "discount_code": "WELCOME10",
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1048",
++      "customer_id": "C011",
++      "created_at": "2026-03-13T06:10:00Z",
++      "status": "cancelled",
++      "currency": "EUR",
++      "items": [
++        {
++          "sku": "SKU-JEAN-03",
++          "name": "Straight jeans",
++          "quantity": 1,
++          "unit_price_minor": 5766
++        }
++      ],
++      "discount_code": "SPRING15",
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1049",
++      "customer_id": "C006",
++      "created_at": "2026-03-13T11:21:00Z",
++      "status": "delivered",
++      "currency": "USD",
++      "items": [
++        {
++          "sku": "SKU-SHRT-08",
++          "name": "Linen shirt",
++          "quantity": 2,
++          "unit_price_minor": 4800
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1050",
++      "customer_id": "C002",
++      "created_at": "2026-03-16T12:00:00Z",
++      "status": "shipped",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-JEAN-03",
++          "name": "Straight jeans",
++          "quantity": 1,
++          "unit_price_minor": 514600
++        },
++        {
++          "sku": "SKU-JKT-06",
++          "name": "Rain jacket",
++          "quantity": 1,
++          "unit_price_minor": 996000
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1051",
++      "customer_id": "C006",
++      "created_at": "2026-03-20T16:35:00Z",
++      "status": "delivered",
++      "currency": "USD",
++      "items": [
++        {
++          "sku": "SKU-JKT-06",
++          "name": "Rain jacket",
++          "quantity": 2,
++          "unit_price_minor": 12000
++        }
++      ],
++      "discount_code": "WELCOME10",
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1052",
++      "customer_id": "C004",
++      "created_at": "2026-03-21T23:26:00Z",
++      "status": "delivered",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-CAP-04",
++          "name": "Canvas cap",
++          "quantity": 3,
++          "unit_price_minor": 124500
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1053",
++      "customer_id": "C003",
++      "created_at": "2026-03-25T18:31:00Z",
++      "status": "shipped",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-SOCK-05",
++          "name": "Wool socks (3 pack)",
++          "quantity": 2,
++          "unit_price_minor": 99600
++        },
++        {
++          "sku": "SKU-HOOD-02",
++          "name": "Fleece hoodie",
++          "quantity": 3,
++          "unit_price_minor": 448200
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1054",
++      "customer_id": "C012",
++      "created_at": "2026-03-27T19:15:00Z",
++      "status": "pending",
++      "currency": "JPY",
++      "items": [
++        {
++          "sku": "SKU-BAG-07",
++          "name": "Tote bag",
++          "quantity": 2,
++          "unit_price_minor": 3300
++        },
++        {
++          "sku": "SKU-TEE-01",
++          "name": "Cotton tee",
++          "quantity": 3,
++          "unit_price_minor": 2700
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1055",
++      "customer_id": "C012",
++      "created_at": "2026-03-30T06:19:00Z",
++      "status": "delivered",
++      "currency": "JPY",
++      "items": [
++        {
++          "sku": "SKU-HOOD-02",
++          "name": "Fleece hoodie",
++          "quantity": 2,
++          "unit_price_minor": 8100
++        },
++        {
++          "sku": "SKU-BAG-07",
++          "name": "Tote bag",
++          "quantity": 1,
++          "unit_price_minor": 3300
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1056",
++      "customer_id": "C010",
++      "created_at": "2026-03-30T08:29:00Z",
++      "status": "paid",
++      "currency": "EUR",
++      "items": [
++        {
++          "sku": "SKU-JKT-06",
++          "name": "Rain jacket",
++          "quantity": 3,
++          "unit_price_minor": 11160
++        },
++        {
++          "sku": "SKU-HOOD-02",
++          "name": "Fleece hoodie",
++          "quantity": 1,
++          "unit_price_minor": 5022
++        },
++        {
++          "sku": "SKU-SOCK-05",
++          "name": "Wool socks (3 pack)",
++          "quantity": 1,
++          "unit_price_minor": 1116
++        }
++      ],
++      "discount_code": "WELCOME10",
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1057",
++      "customer_id": "C008",
++      "created_at": "2026-04-01T01:54:00Z",
++      "status": "paid",
++      "currency": "GBP",
++      "items": [
++        {
++          "sku": "SKU-HOOD-02",
++          "name": "Fleece hoodie",
++          "quantity": 1,
++          "unit_price_minor": 4266
++        },
++        {
++          "sku": "SKU-SHRT-08",
++          "name": "Linen shirt",
++          "quantity": 3,
++          "unit_price_minor": 3792
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1058",
++      "customer_id": "C004",
++      "created_at": "2026-04-02T03:09:00Z",
++      "status": "delivered",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-SOCK-05",
++          "name": "Wool socks (3 pack)",
++          "quantity": 2,
++          "unit_price_minor": 99600
++        },
++        {
++          "sku": "SKU-CAP-04",
++          "name": "Canvas cap",
++          "quantity": 2,
++          "unit_price_minor": 124500
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1059",
++      "customer_id": "C005",
++      "created_at": "2026-04-09T16:20:00Z",
++      "status": "delivered",
++      "currency": "USD",
++      "items": [
++        {
++          "sku": "SKU-SOCK-05",
++          "name": "Wool socks (3 pack)",
++          "quantity": 2,
++          "unit_price_minor": 1200
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1060",
++      "customer_id": "C008",
++      "created_at": "2026-04-09T19:07:00Z",
++      "status": "delivered",
++      "currency": "GBP",
++      "items": [
++        {
++          "sku": "SKU-JKT-06",
++          "name": "Rain jacket",
++          "quantity": 3,
++          "unit_price_minor": 9480
++        },
++        {
++          "sku": "SKU-CAP-04",
++          "name": "Canvas cap",
++          "quantity": 2,
++          "unit_price_minor": 1185
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1061",
++      "customer_id": "C003",
++      "created_at": "2026-04-10T16:26:00Z",
++      "status": "shipped",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-SHRT-08",
++          "name": "Linen shirt",
++          "quantity": 1,
++          "unit_price_minor": 398400
++        },
++        {
++          "sku": "SKU-JKT-06",
++          "name": "Rain jacket",
++          "quantity": 2,
++          "unit_price_minor": 996000
++        },
++        {
++          "sku": "SKU-JEAN-03",
++          "name": "Straight jeans",
++          "quantity": 1,
++          "unit_price_minor": 514600
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1062",
++      "customer_id": "C006",
++      "created_at": "2026-04-13T20:40:00Z",
++      "status": "delivered",
++      "currency": "USD",
++      "items": [
++        {
++          "sku": "SKU-SHRT-08",
++          "name": "Linen shirt",
++          "quantity": 1,
++          "unit_price_minor": 4800
++        },
++        {
++          "sku": "SKU-JKT-06",
++          "name": "Rain jacket",
++          "quantity": 2,
++          "unit_price_minor": 12000
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1063",
++      "customer_id": "C002",
++      "created_at": "2026-04-14T07:16:00Z",
++      "status": "paid",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-JKT-06",
++          "name": "Rain jacket",
++          "quantity": 3,
++          "unit_price_minor": 996000
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1064",
++      "customer_id": "C008",
++      "created_at": "2026-04-14T16:14:00Z",
++      "status": "paid",
++      "currency": "GBP",
++      "items": [
++        {
++          "sku": "SKU-TEE-01",
++          "name": "Cotton tee",
++          "quantity": 3,
++          "unit_price_minor": 1422
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1065",
++      "customer_id": "C011",
++      "created_at": "2026-04-14T19:29:00Z",
++      "status": "delivered",
++      "currency": "EUR",
++      "items": [
++        {
++          "sku": "SKU-BAG-07",
++          "name": "Tote bag",
++          "quantity": 2,
++          "unit_price_minor": 2046
++        },
++        {
++          "sku": "SKU-CAP-04",
++          "name": "Canvas cap",
++          "quantity": 1,
++          "unit_price_minor": 1395
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1066",
++      "customer_id": "C002",
++      "created_at": "2026-04-14T23:58:00Z",
++      "status": "paid",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-CAP-04",
++          "name": "Canvas cap",
++          "quantity": 1,
++          "unit_price_minor": 124500
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1067",
++      "customer_id": "C008",
++      "created_at": "2026-04-15T06:13:00Z",
++      "status": "pending",
++      "currency": "GBP",
++      "items": [
++        {
++          "sku": "SKU-HOOD-02",
++          "name": "Fleece hoodie",
++          "quantity": 2,
++          "unit_price_minor": 4266
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "express",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1068",
++      "customer_id": "C010",
++      "created_at": "2026-04-16T02:22:00Z",
++      "status": "paid",
++      "currency": "EUR",
++      "items": [
++        {
++          "sku": "SKU-JEAN-03",
++          "name": "Straight jeans",
++          "quantity": 3,
++          "unit_price_minor": 5766
++        },
++        {
++          "sku": "SKU-JKT-06",
++          "name": "Rain jacket",
++          "quantity": 3,
++          "unit_price_minor": 11160
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1069",
++      "customer_id": "C011",
++      "created_at": "2026-04-19T04:41:00Z",
++      "status": "paid",
++      "currency": "EUR",
++      "items": [
++        {
++          "sku": "SKU-BAG-07",
++          "name": "Tote bag",
++          "quantity": 1,
++          "unit_price_minor": 2046
++        },
++        {
++          "sku": "SKU-SHRT-08",
++          "name": "Linen shirt",
++          "quantity": 3,
++          "unit_price_minor": 4464
++        },
++        {
++          "sku": "SKU-SOCK-05",
++          "name": "Wool socks (3 pack)",
++          "quantity": 1,
++          "unit_price_minor": 1116
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1070",
++      "customer_id": "C011",
++      "created_at": "2026-04-19T07:48:00Z",
++      "status": "shipped",
++      "currency": "EUR",
++      "items": [
++        {
++          "sku": "SKU-CAP-04",
++          "name": "Canvas cap",
++          "quantity": 1,
++          "unit_price_minor": 1395
++        },
++        {
++          "sku": "SKU-TEE-01",
++          "name": "Cotton tee",
++          "quantity": 1,
++          "unit_price_minor": 1674
++        },
++        {
++          "sku": "SKU-BAG-07",
++          "name": "Tote bag",
++          "quantity": 3,
++          "unit_price_minor": 2046
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1071",
++      "customer_id": "C004",
++      "created_at": "2026-04-19T18:10:00Z",
++      "status": "paid",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-SOCK-05",
++          "name": "Wool socks (3 pack)",
++          "quantity": 2,
++          "unit_price_minor": 99600
++        },
++        {
++          "sku": "SKU-SHRT-08",
++          "name": "Linen shirt",
++          "quantity": 1,
++          "unit_price_minor": 398400
++        }
++      ],
++      "discount_code": "WELCOME10",
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1072",
++      "customer_id": "C011",
++      "created_at": "2026-04-21T14:24:00Z",
++      "status": "pending",
++      "currency": "EUR",
++      "items": [
++        {
++          "sku": "SKU-JKT-06",
++          "name": "Rain jacket",
++          "quantity": 2,
++          "unit_price_minor": 11160
++        },
++        {
++          "sku": "SKU-SHRT-08",
++          "name": "Linen shirt",
++          "quantity": 1,
++          "unit_price_minor": 4464
++        }
++      ],
++      "discount_code": "VIP20",
++      "shipping_method": "standard",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1073",
++      "customer_id": "C003",
++      "created_at": "2026-04-23T18:48:00Z",
++      "status": "refunded",
++      "currency": "INR",
++      "items": [
++        {
++          "sku": "SKU-JEAN-03",
++          "name": "Straight jeans",
++          "quantity": 1,
++          "unit_price_minor": 514600
++        }
++      ],
++      "discount_code": "SPRING15",
++      "shipping_method": "pickup",
++      "notes": ""
++    },
++    {
++      "id": "ORD-1074",
++      "customer_id": "C008",
++      "created_at": "2026-04-26T14:35:00Z",
++      "status": "shipped",
++      "currency": "GBP",
++      "items": [
++        {
++          "sku": "SKU-TEE-01",
++          "name": "Cotton tee",
++          "quantity": 2,
++          "unit_price_minor": 1422
++        },
++        {
++          "sku": "SKU-CAP-04",
++          "name": "Canvas cap",
++          "quantity": 3,
++          "unit_price_minor": 1185
++        },
++        {
++          "sku": "SKU-JKT-06",
++          "name": "Rain jacket",
++          "quantity": 1,
++          "unit_price_minor": 9480
++        }
++      ],
++      "discount_code": null,
++      "shipping_method": "standard",
++      "notes": ""
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/orders/currency.py b/orders/currency.py
+index d640325..7bfe056 100644
+--- a/orders/currency.py
++++ b/orders/currency.py
+@@ -24,12 +24,27 @@ def _check(code: str) -> None:
+         raise UnknownCurrency(code)
+ 
+ 
++def _places(currency: str) -> int:
++    """Decimal places a currency is counted in; JPY has none."""
++    return DECIMALS.get(currency, 2)
++
++
+ def quantize(amount: Decimal, currency: str) -> Decimal:
+-    places = DECIMALS.get(currency, 2)
+-    exp = Decimal(1).scaleb(-places)
++    exp = Decimal(1).scaleb(-_places(currency))
+     return amount.quantize(exp, rounding=ROUND_HALF_UP)
+ 
+ 
++def to_minor_units(amount: Decimal, currency: str) -> int:
++    """An amount as a whole number of minor units: cents, paise — and yen,
++    which have no minor unit, come through as yen."""
++    return int(quantize(amount, currency).scaleb(_places(currency)))
++
++
++def from_minor_units(minor: int, currency: str) -> Decimal:
++    """The amount for a whole number of minor units."""
++    return Decimal(minor).scaleb(-_places(currency))
++
++
+ def convert(amount: Decimal, source: str, target: str) -> Decimal:
+     _check(source)
+     _check(target)
+diff --git a/orders/storage.py b/orders/storage.py
+index b88929d..e61b68a 100644
+--- a/orders/storage.py
++++ b/orders/storage.py
+@@ -4,33 +4,49 @@ import json
+ from decimal import Decimal
+ from pathlib import Path
+ 
++from .currency import from_minor_units, to_minor_units
+ from .models import Customer, LineItem, Order
+ from .timeutil import format_timestamp, parse_timestamp
+ 
+ DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+ 
++STORAGE_VERSION = 2
++
+ 
+ class NotFound(KeyError):
+     pass
+ 
+ 
+-def _item_from_dict(raw: dict) -> LineItem:
++def _minor_units(value) -> int:
++    """Read a version 2 price. Minor units are whole by definition, so
++    refuse anything that would silently lose part of the amount."""
++    if not isinstance(value, int):
++        raise ValueError(f"unit_price_minor must be a whole number, got {value!r}")
++    return value
++
++
++def _item_from_dict(raw: dict, currency: str) -> LineItem:
++    if "unit_price_minor" in raw:
++        unit_price = from_minor_units(_minor_units(raw["unit_price_minor"]), currency)
++    else:
++        unit_price = Decimal(str(raw["unit_price"]))
+     return LineItem(
+         sku=raw["sku"],
+         name=raw["name"],
+         quantity=int(raw["quantity"]),
+-        unit_price=Decimal(str(raw["unit_price"])),
++        unit_price=unit_price,
+     )
+ 
+ 
+ def _order_from_dict(raw: dict) -> Order:
++    currency = raw["currency"]
+     return Order(
+         id=raw["id"],
+         customer_id=raw["customer_id"],
+         created_at=parse_timestamp(raw["created_at"]),
+         status=raw["status"],
+-        currency=raw["currency"],
+-        items=[_item_from_dict(i) for i in raw["items"]],
++        currency=currency,
++        items=[_item_from_dict(i, currency) for i in raw["items"]],
+         discount_code=raw.get("discount_code"),
+         shipping_method=raw.get("shipping_method", "standard"),
+         notes=raw.get("notes", ""),
+@@ -48,7 +64,24 @@ def _customer_from_dict(raw: dict) -> Customer:
+     )
+ 
+ 
++def _orders_from_raw(raw) -> list[Order]:
++    """Read orders.json in either format: a bare list of orders (version 1)
++    or an object carrying a version and the orders (version 2)."""
++    if isinstance(raw, list):
++        return [_order_from_dict(o) for o in raw]
++    if isinstance(raw, dict):
++        version = raw.get("version")
++        if version != STORAGE_VERSION:
++            raise ValueError(f"unsupported orders.json version: {version!r}")
++        return [_order_from_dict(o) for o in raw["orders"]]
++    raise ValueError(f"unsupported orders.json: expected an object or a list, got {type(raw).__name__}")
++
++
+ def order_to_dict(order: Order) -> dict:
++    """Version 1 order shape, prices as decimal strings.
++
++    This is what `export` writes; the on-disk store uses order_to_v2_dict.
++    """
+     return {
+         "id": order.id,
+         "customer_id": order.customer_id,
+@@ -65,6 +98,29 @@ def order_to_dict(order: Order) -> dict:
+     }
+ 
+ 
++def order_to_v2_dict(order: Order) -> dict:
++    """Version 2 order shape, prices as a whole number of minor units."""
++    return {
++        "id": order.id,
++        "customer_id": order.customer_id,
++        "created_at": format_timestamp(order.created_at),
++        "status": order.status,
++        "currency": order.currency,
++        "items": [
++            {
++                "sku": i.sku,
++                "name": i.name,
++                "quantity": i.quantity,
++                "unit_price_minor": to_minor_units(i.unit_price, order.currency),
++            }
++            for i in order.items
++        ],
++        "discount_code": order.discount_code,
++        "shipping_method": order.shipping_method,
++        "notes": order.notes,
++    }
++
++
+ class OrderStore:
+     def __init__(self, orders: list[Order], customers: list[Customer]):
+         self._orders = {o.id: o for o in orders}
+@@ -76,7 +132,7 @@ class OrderStore:
+         orders_raw = json.loads((data_dir / "orders.json").read_text())
+         customers_raw = json.loads((data_dir / "customers.json").read_text())
+         return cls(
+-            [_order_from_dict(o) for o in orders_raw],
++            _orders_from_raw(orders_raw),
+             [_customer_from_dict(c) for c in customers_raw],
+         )
+ 
+@@ -104,6 +160,10 @@ class OrderStore:
+     def save(self, data_dir: Path | str) -> None:
+         data_dir = Path(data_dir)
+         data_dir.mkdir(parents=True, exist_ok=True)
++        payload = {
++            "version": STORAGE_VERSION,
++            "orders": [order_to_v2_dict(o) for o in self.all_orders()],
++        }
+         (data_dir / "orders.json").write_text(
+-            json.dumps([order_to_dict(o) for o in self.all_orders()], indent=2, ensure_ascii=False)
++            json.dumps(payload, indent=2, ensure_ascii=False)
+         )
+diff --git a/tests/test_currency.py b/tests/test_currency.py
+index 1fc9cf2..15c8d35 100644
+--- a/tests/test_currency.py
++++ b/tests/test_currency.py
+@@ -1,7 +1,13 @@
+ import unittest
+ from decimal import Decimal
+ 
+-from orders.currency import UnknownCurrency, convert, format_money
++from orders.currency import (
++    UnknownCurrency,
++    convert,
++    format_money,
++    from_minor_units,
++    to_minor_units,
++)
+ 
+ 
+ class CurrencyTests(unittest.TestCase):
+@@ -24,3 +30,20 @@ class CurrencyTests(unittest.TestCase):
+     def test_unknown(self):
+         with self.assertRaises(UnknownCurrency):
+             convert(Decimal("1"), "USD", "XYZ")
++
++    def test_minor_units(self):
++        self.assertEqual(to_minor_units(Decimal("5146.00"), "USD"), 514600)
++        self.assertEqual(from_minor_units(514600, "USD"), Decimal("5146.00"))
++
++    def test_jpy_minor_units_are_yen(self):
++        self.assertEqual(to_minor_units(Decimal("1800"), "JPY"), 1800)
++        self.assertEqual(from_minor_units(1800, "JPY"), Decimal("1800"))
++
++    def test_minor_units_round_trip_keeps_scale(self):
++        # export writes str(unit_price), so the scale has to survive untouched
++        for currency, text in (("USD", "5146.00"), ("INR", "996.00"), ("GBP", "9.48"), ("JPY", "1800")):
++            self.assertEqual(str(from_minor_units(to_minor_units(Decimal(text), currency), currency)), text)
++
++    def test_minor_units_rounds_to_the_currency(self):
++        self.assertEqual(to_minor_units(Decimal("12.345"), "USD"), 1235)
++        self.assertEqual(to_minor_units(Decimal("12.5"), "JPY"), 13)
+diff --git a/tests/test_storage.py b/tests/test_storage.py
+index a52bc40..18cbdf2 100644
+--- a/tests/test_storage.py
++++ b/tests/test_storage.py
+@@ -1,12 +1,26 @@
++import json
+ import shutil
+ import tempfile
+ import unittest
++from decimal import Decimal
+ from pathlib import Path
+ 
+-from orders.storage import DEFAULT_DATA_DIR, NotFound, OrderStore
++from orders.storage import DEFAULT_DATA_DIR, NotFound, OrderStore, order_to_dict
+ 
+ from .helpers import store
+ 
++V1_ORDER = {
++    "id": "O-1",
++    "customer_id": "C001",
++    "created_at": "2026-01-01T00:00:00Z",
++    "status": "paid",
++    "currency": "USD",
++    "items": [{"sku": "S-1", "name": "Thing", "quantity": 2, "unit_price": "12.34"}],
++    "discount_code": None,
++    "shipping_method": "standard",
++    "notes": "",
++}
++
+ 
+ class StorageTests(unittest.TestCase):
+     def test_loads_sample_data(self):
+@@ -34,3 +48,88 @@ class StorageTests(unittest.TestCase):
+             shutil.copy(DEFAULT_DATA_DIR / "customers.json", Path(d) / "customers.json")
+             again = OrderStore.load(d)
+         self.assertEqual([o.id for o in again.all_orders()], [o.id for o in s.all_orders()])
++
++
++class StorageFormatTests(unittest.TestCase):
++    """orders.json is version 2 on disk; version 1 files still load."""
++
++    def write_raw(self, d, raw) -> None:
++        (Path(d) / "orders.json").write_text(json.dumps(raw, indent=2))
++        shutil.copy(DEFAULT_DATA_DIR / "customers.json", Path(d) / "customers.json")
++
++    def saved(self, d) -> dict:
++        return json.loads((Path(d) / "orders.json").read_text())
++
++    def test_loads_version_1_list(self):
++        with tempfile.TemporaryDirectory() as d:
++            self.write_raw(d, [V1_ORDER])
++            s = OrderStore.load(d)
++        self.assertEqual(s.get_order("O-1").items[0].unit_price, Decimal("12.34"))
++
++    def test_loads_version_2_object(self):
++        raw = {
++            "version": 2,
++            "orders": [
++                dict(V1_ORDER, items=[{"sku": "S-1", "name": "Thing", "quantity": 2, "unit_price_minor": 1234}])
++            ],
++        }
++        with tempfile.TemporaryDirectory() as d:
++            self.write_raw(d, raw)
++            s = OrderStore.load(d)
++        self.assertEqual(s.get_order("O-1").items[0].unit_price, Decimal("12.34"))
++
++    def test_migrates_version_1_on_save(self):
++        with tempfile.TemporaryDirectory() as d:
++            self.write_raw(d, [V1_ORDER])
++            OrderStore.load(d).save(d)
++            saved = self.saved(d)
++        self.assertEqual(saved["version"], 2)
++        self.assertEqual(saved["orders"][0]["items"][0]["unit_price_minor"], 1234)
++
++    def test_save_always_writes_version_2(self):
++        with tempfile.TemporaryDirectory() as d:
++            store().save(d)
++            saved = self.saved(d)
++        self.assertEqual(saved["version"], 2)
++        self.assertEqual(len(saved["orders"]), 74)
++        items = [i for o in saved["orders"] for i in o["items"]]
++        self.assertTrue(all(isinstance(i["unit_price_minor"], int) for i in items))
++        self.assertFalse(any("unit_price" in i for i in items))
++
++    def test_jpy_minor_units_are_yen(self):
++        with tempfile.TemporaryDirectory() as d:
++            store().save(d)
++            saved = self.saved(d)
++        jpy = {o["id"]: o for o in saved["orders"] if o["currency"] == "JPY"}
++        self.assertEqual([i["unit_price_minor"] for i in jpy["ORD-1007"]["items"]], [1800])
++
++    def test_save_is_stable(self):
++        with tempfile.TemporaryDirectory() as d:
++            store().save(d)
++            shutil.copy(DEFAULT_DATA_DIR / "customers.json", Path(d) / "customers.json")
++            first = (Path(d) / "orders.json").read_text()
++            OrderStore.load(d).save(d)
++            self.assertEqual(first, (Path(d) / "orders.json").read_text())
++
++    def test_rejects_unknown_version(self):
++        with tempfile.TemporaryDirectory() as d:
++            self.write_raw(d, {"version": 99, "orders": []})
++            with self.assertRaises(ValueError):
++                OrderStore.load(d)
++
++    def test_rejects_fractional_minor_units(self):
++        raw = {
++            "version": 2,
++            "orders": [
++                dict(V1_ORDER, items=[{"sku": "S-1", "name": "Thing", "quantity": 1, "unit_price_minor": 12.5}])
++            ],
++        }
++        with tempfile.TemporaryDirectory() as d:
++            self.write_raw(d, raw)
++            with self.assertRaises(ValueError):
++                OrderStore.load(d)
++
++    def test_export_shape_is_unchanged(self):
++        item = order_to_dict(store().get_order("ORD-1001"))["items"][0]
++        self.assertEqual(item["unit_price"], "5146.00")
++        self.assertNotIn("unit_price_minor", item)

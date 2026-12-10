@@ -1,0 +1,93 @@
+diff --git a/orders/currency.py b/orders/currency.py
+index d640325..bae55ca 100644
+--- a/orders/currency.py
++++ b/orders/currency.py
+@@ -30,6 +30,22 @@ def quantize(amount: Decimal, currency: str) -> Decimal:
+     return amount.quantize(exp, rounding=ROUND_HALF_UP)
+ 
+ 
++def to_minor(amount: Decimal, currency: str) -> int:
++    """Convert a major-unit amount to a whole number of minor units.
++
++    Minor units are cents/paise for 2-decimal currencies; currencies with no
++    minor unit (JPY) keep the amount as-is.
++    """
++    places = DECIMALS.get(currency, 2)
++    return int(amount.scaleb(places).to_integral_value(rounding=ROUND_HALF_UP))
++
++
++def from_minor(minor: int, currency: str) -> Decimal:
++    """Convert a whole number of minor units to a major-unit amount."""
++    places = DECIMALS.get(currency, 2)
++    return Decimal(minor).scaleb(-places)
++
++
+ def convert(amount: Decimal, source: str, target: str) -> Decimal:
+     _check(source)
+     _check(target)
+diff --git a/orders/storage.py b/orders/storage.py
+index b88929d..fda7fa5 100644
+--- a/orders/storage.py
++++ b/orders/storage.py
+@@ -4,6 +4,7 @@ import json
+ from decimal import Decimal
+ from pathlib import Path
+ 
++from .currency import from_minor, to_minor
+ from .models import Customer, LineItem, Order
+ from .timeutil import format_timestamp, parse_timestamp
+ 
+@@ -14,23 +15,28 @@ class NotFound(KeyError):
+     pass
+ 
+ 
+-def _item_from_dict(raw: dict) -> LineItem:
++def _item_from_dict(raw: dict, currency: str) -> LineItem:
++    if "unit_price_minor" in raw:
++        unit_price = from_minor(int(raw["unit_price_minor"]), currency)
++    else:
++        unit_price = Decimal(str(raw["unit_price"]))
+     return LineItem(
+         sku=raw["sku"],
+         name=raw["name"],
+         quantity=int(raw["quantity"]),
+-        unit_price=Decimal(str(raw["unit_price"])),
++        unit_price=unit_price,
+     )
+ 
+ 
+ def _order_from_dict(raw: dict) -> Order:
++    currency = raw["currency"]
+     return Order(
+         id=raw["id"],
+         customer_id=raw["customer_id"],
+         created_at=parse_timestamp(raw["created_at"]),
+         status=raw["status"],
+-        currency=raw["currency"],
+-        items=[_item_from_dict(i) for i in raw["items"]],
++        currency=currency,
++        items=[_item_from_dict(i, currency) for i in raw["items"]],
+         discount_code=raw.get("discount_code"),
+         shipping_method=raw.get("shipping_method", "standard"),
+         notes=raw.get("notes", ""),
+@@ -65,6 +71,20 @@ def order_to_dict(order: Order) -> dict:
+     }
+ 
+ 
++def _order_to_dict_v2(order: Order) -> dict:
++    doc = order_to_dict(order)
++    doc["items"] = [
++        {
++            "sku": i.sku,
++            "name": i.name,
++            "quantity": i.quantity,
++            "unit_price_minor": to_minor(i.unit_price, order.currency),
++        }
++        for i in order.items
++    ]
++    return doc
++
++
+ class OrderStore:
+     def __init__(self, orders: list[Order], customers: list[Customer]):
+         self._orders = {o.id: o for o in orders}

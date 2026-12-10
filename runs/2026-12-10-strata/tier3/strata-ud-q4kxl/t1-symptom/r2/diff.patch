@@ -1,0 +1,141 @@
+diff --git a/orders/timeutil.py b/orders/timeutil.py
+index 4383f16..afa762c 100644
+--- a/orders/timeutil.py
++++ b/orders/timeutil.py
+@@ -38,7 +38,7 @@ def to_local(dt: datetime, tz_name: str) -> datetime:
+ 
+ def local_date(dt: datetime, tz_name: str) -> date:
+     """The calendar date of `dt` as seen in `tz_name`."""
+-    return dt.astimezone(UTC).replace(tzinfo=ZoneInfo(tz_name)).date()
++    return dt.astimezone(ZoneInfo(tz_name)).date()
+ 
+ 
+ def month_key(dt: datetime) -> str:
+diff --git a/repro_date_bug.py b/repro_date_bug.py
+new file mode 100644
+index 0000000..91ed10c
+--- /dev/null
++++ b/repro_date_bug.py
+@@ -0,0 +1,24 @@
++"""Reproduce the wrong-date bug: compare current local_date() with the true local date."""
++import json
++import sys
++from datetime import timezone
++
++sys.path.insert(0, "/private/tmp/orders-Hl6Q/work")
++
++from orders.timeutil import parse_timestamp, local_date
++
++orders = json.load(open("/private/tmp/orders-Hl6Q/work/data/orders.json"))
++customers = {c["id"]: c for c in json.load(open("/private/tmp/orders-Hl6Q/work/data/customers.json"))}
++
++bad = 0
++for o in orders:
++    c = customers[o["customer_id"]]
++    dt = parse_timestamp(o["created_at"])
++    buggy = local_date(dt, c["timezone"])  # current implementation
++    true_local = dt.astimezone(__import__("zoneinfo").ZoneInfo(c["timezone"])).date()
++    if buggy != true_local:
++        bad += 1
++        marker = " <-- INDIA" if c["country"] == "IN" else ""
++        print(f"{o['id']} {c['name']:15s} {o['created_at']} | shown: {buggy} | true local: {true_local}{marker}")
++
++print(f"\n{bad} of {len(orders)} orders display the wrong date")
+\ No newline at end of file
+diff --git a/tests/test_formatting.py b/tests/test_formatting.py
+index 6d075ed..d0e93db 100644
+--- a/tests/test_formatting.py
++++ b/tests/test_formatting.py
+@@ -43,3 +43,15 @@ class FormattingTests(unittest.TestCase):
+         out = order_detail(self.order, self.customer)
+         self.assertIn("2 x Thing (SKU-A)", out)
+         self.assertIn("Total: $45.00", out)
++
++    def test_row_date_uses_customer_timezone(self):
++        # 2026-02-09T19:49Z is 2026-02-10 01:19 IST: an Indian customer
++        # ordering in the evening must see the next day's date.
++        cust = customer(country="IN", tz="Asia/Kolkata", cid="T-IN")
++        o = order(cid="T-IN", when=datetime(2026, 2, 9, 19, 49, tzinfo=timezone.utc))
++        self.assertEqual(order_row(o, cust)["date"], "2026-02-10")
++
++    def test_detail_date_uses_customer_timezone(self):
++        cust = customer(country="IN", tz="Asia/Kolkata", cid="T-IN")
++        o = order(cid="T-IN", when=datetime(2026, 2, 9, 19, 49, tzinfo=timezone.utc))
++        self.assertIn("Placed: 2026-02-10", order_detail(o, cust))
+diff --git a/tests/test_rules.py b/tests/test_rules.py
+index 36bfa3b..ce660be 100644
+--- a/tests/test_rules.py
++++ b/tests/test_rules.py
+@@ -55,6 +55,17 @@ class ShippingTests(unittest.TestCase):
+         o = order(when=datetime(2026, 3, 2, 15, tzinfo=timezone.utc), method="express")
+         self.assertEqual(estimated_delivery(o, customer()), date(2026, 3, 6))
+ 
++    def test_estimate_uses_customer_local_date(self):
++        # 2026-01-07T19:00Z is 2026-01-08 00:30 IST (Thu), not Wed Jan 7 UTC.
++        # Express domestic = 2 business days from Thu Jan 8 -> Mon Jan 12.
++        o = order(
++            cid="T-IN",
++            when=datetime(2026, 1, 7, 19, 0, tzinfo=timezone.utc),
++            method="express",
++        )
++        cust = customer(country="IN", tz="Asia/Kolkata", cid="T-IN")
++        self.assertEqual(estimated_delivery(o, cust), date(2026, 1, 12))
++
+ 
+ class ValidationTests(unittest.TestCase):
+     def test_valid(self):
+diff --git a/tests/test_timeutil.py b/tests/test_timeutil.py
+index 9849fc6..e058e4c 100644
+--- a/tests/test_timeutil.py
++++ b/tests/test_timeutil.py
+@@ -1,7 +1,16 @@
+ import unittest
+-from datetime import date, datetime, timezone
++from datetime import date, datetime, timedelta, timezone
+ 
+-from orders.timeutil import add_business_days, days_between, format_timestamp, month_key, parse_date, parse_timestamp
++from orders.timeutil import (
++    add_business_days,
++    days_between,
++    format_timestamp,
++    local_date,
++    month_key,
++    parse_date,
++    parse_timestamp,
++    to_local,
++)
+ 
+ 
+ class TimeutilTests(unittest.TestCase):
+@@ -35,3 +44,31 @@ class TimeutilTests(unittest.TestCase):
+         b = datetime(2026, 1, 11, 5, tzinfo=timezone.utc)
+         self.assertEqual(days_between(a, b), 10)
+         self.assertEqual(days_between(b, a), 10)
++
++
++class LocalTimeTests(unittest.TestCase):
++    def test_local_date_india_evening_order_falls_on_next_day(self):
++        # 2026-01-09T19:49Z is 2026-01-10 01:19 in Asia/Kolkata (UTC+5:30);
++        # the displayed date must be the IST date, not the UTC date.
++        dt = parse_timestamp("2026-01-09T19:49:00Z")
++        self.assertEqual(local_date(dt, "Asia/Kolkata"), date(2026, 1, 10))
++
++    def test_local_date_us_early_order_falls_on_previous_day(self):
++        # 2026-01-06T07:21Z is 2026-01-05 23:21 in America/Los_Angeles (UTC-8).
++        dt = parse_timestamp("2026-01-06T07:21:00Z")
++        self.assertEqual(local_date(dt, "America/Los_Angeles"), date(2026, 1, 5))
++
++    def test_local_date_same_day_when_no_offset_crossing(self):
++        dt = parse_timestamp("2026-01-03T10:00:00Z")
++        self.assertEqual(local_date(dt, "Asia/Kolkata"), date(2026, 1, 3))
++        self.assertEqual(local_date(dt, "America/New_York"), date(2026, 1, 3))
++
++    def test_local_date_matches_utc_for_utc_zone(self):
++        dt = parse_timestamp("2026-01-09T23:59:00Z")
++        self.assertEqual(local_date(dt, "UTC"), date(2026, 1, 9))
++
++    def test_to_local_converts_clock_time_not_just_label(self):
++        dt = parse_timestamp("2026-01-09T19:49:00Z")
++        local = to_local(dt, "Asia/Kolkata")
++        self.assertEqual((local.year, local.month, local.day, local.hour), (2026, 1, 10, 1))
++        self.assertEqual(local.utcoffset(), timedelta(hours=5, minutes=30))

@@ -1,0 +1,137 @@
+00:12:48 night run start
+scripts/snapshot.sh:5: no such file or directory: /Users/anubhavgoyal/Desktop/projects/local-llm-lab/runs/2026-12-10-strata/system/20261210-001248-night-start.txt
+00:14:10 bench strata-ud-q4kxl
+00:14:39 tier3 strata-ud-q4kxl t1-symptom r1
+00:16:34   PASS []
+00:16:34 tier3 strata-ud-q4kxl t2-since r1
+00:19:51   PASS []
+00:19:51 tier3 strata-ud-q4kxl t3-ci r1
+00:21:03   PASS []
+00:21:03 tier3 strata-ud-q4kxl t4-refactor r1
+00:24:37   PASS []
+00:24:37 tier3 strata-ud-q4kxl t5-tests r1
+00:27:20   PASS []
+00:27:20 tier3 strata-ud-q4kxl t6-rounding r1
+00:29:29   FAIL ['reports_match_finance', 'convert_fixed_at_source']
+00:29:29 tier3 strata-ud-q4kxl t7-format r1
+00:36:14   PASS []
+00:36:14 tier3 strata-ud-q4kxl t8-speed r1
+01:06:17   FAIL ['suite', 'output_identical_on_20k_orders']
+01:06:17 tier3 strata-ud-q4kxl t1-symptom r2
+01:08:45   PASS []
+01:08:45 tier3 strata-ud-q4kxl t2-since r2
+01:10:32   PASS []
+01:10:32 tier3 strata-ud-q4kxl t3-ci r2
+01:11:54   PASS []
+01:11:54 tier3 strata-ud-q4kxl t4-refactor r2
+01:19:17   FAIL ['is_package']
+01:19:17 tier3 strata-ud-q4kxl t5-tests r2
+01:20:19   PASS []
+01:20:19 tier3 strata-ud-q4kxl t6-rounding r2
+01:26:30   PASS []
+01:26:30 tier3 strata-ud-q4kxl t7-format r2
+01:35:05   PASS []
+01:35:05 tier3 strata-ud-q4kxl t8-speed r2
+01:48:36   PASS []
+01:48:36 tier3 strata-ud-q4kxl t1-symptom r3
+01:49:37   PASS []
+01:49:37 tier3 strata-ud-q4kxl t2-since r3
+01:50:55   PASS []
+01:50:55 tier3 strata-ud-q4kxl t3-ci r3
+01:52:09   PASS []
+01:52:09 tier3 strata-ud-q4kxl t4-refactor r3
+02:00:23   PASS []
+02:00:23 tier3 strata-ud-q4kxl t5-tests r3
+02:02:59   PASS []
+02:02:59 tier3 strata-ud-q4kxl t6-rounding r3
+02:06:06   PASS []
+02:06:06 tier3 strata-ud-q4kxl t7-format r3
+02:11:08   PASS []
+02:11:08 tier3 strata-ud-q4kxl t8-speed r3
+02:20:54   PASS []
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys; print(" ".join(x["name"] for x in json.load(sys.stdin).get("models", [])))
+                                                       ~~~~~~~~~^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/__init__.py", line 306, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook,
+        array_hook=array_hook, **kw)
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/__init__.py", line 371, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py", line 358, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py", line 376, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+02:21:12 bench llama-ud-q4kxl-128k
+02:21:58 tier3 llama-ud-q4kxl-128k t1-symptom r1
+02:26:12   PASS []
+02:26:12 tier3 llama-ud-q4kxl-128k t2-since r1
+02:30:28   PASS []
+02:30:28 tier3 llama-ud-q4kxl-128k t3-ci r1
+02:31:57   PASS []
+02:31:57 tier3 llama-ud-q4kxl-128k t4-refactor r1
+02:38:13   PASS []
+02:38:13 tier3 llama-ud-q4kxl-128k t5-tests r1
+02:39:44   PASS []
+02:39:44 tier3 llama-ud-q4kxl-128k t6-rounding r1
+02:43:38   PASS []
+02:43:38 tier3 llama-ud-q4kxl-128k t7-format r1
+02:53:18   PASS []
+02:53:18 tier3 llama-ud-q4kxl-128k t8-speed r1
+03:06:01   PASS []
+03:06:01 tier3 llama-ud-q4kxl-128k t1-symptom r2
+03:07:49   PASS []
+03:07:49 tier3 llama-ud-q4kxl-128k t2-since r2
+03:10:09   PASS []
+03:10:09 tier3 llama-ud-q4kxl-128k t3-ci r2
+03:13:12   PASS []
+03:13:12 tier3 llama-ud-q4kxl-128k t4-refactor r2
+03:24:34   PASS []
+03:24:34 tier3 llama-ud-q4kxl-128k t5-tests r2
+03:27:45   PASS []
+03:27:45 tier3 llama-ud-q4kxl-128k t6-rounding r2
+03:44:33   PASS []
+03:44:33 tier3 llama-ud-q4kxl-128k t7-format r2
+03:57:12   PASS []
+03:57:12 tier3 llama-ud-q4kxl-128k t8-speed r2
+04:16:33   PASS []
+04:16:33 tier3 llama-ud-q4kxl-128k t1-symptom r3
+04:17:58   PASS []
+04:17:58 tier3 llama-ud-q4kxl-128k t2-since r3
+04:21:56   PASS []
+04:21:56 tier3 llama-ud-q4kxl-128k t3-ci r3
+04:23:28   PASS []
+04:23:28 tier3 llama-ud-q4kxl-128k t4-refactor r3
+04:35:31   FAIL ['is_package']
+04:35:31 tier3 llama-ud-q4kxl-128k t5-tests r3
+04:37:46   PASS []
+04:37:46 tier3 llama-ud-q4kxl-128k t6-rounding r3
+04:41:09   PASS []
+04:41:09 tier3 llama-ud-q4kxl-128k t7-format r3
+04:50:58   PASS []
+04:50:58 tier3 llama-ud-q4kxl-128k t8-speed r3
+05:08:06   PASS []
+05:09:39 bench strata-ud-q4kxl-nomtp
+05:10:15 tier3 strata-ud-q4kxl-nomtp t1-symptom r1
+05:12:52   PASS []
+05:12:52 tier3 strata-ud-q4kxl-nomtp t2-since r1
+05:18:30   PASS []
+05:18:30 tier3 strata-ud-q4kxl-nomtp t3-ci r1
+05:19:56   PASS []
+05:19:56 tier3 strata-ud-q4kxl-nomtp t4-refactor r1
+05:27:32   PASS []
+05:27:32 tier3 strata-ud-q4kxl-nomtp t5-tests r1
+05:28:58   PASS []
+05:28:58 tier3 strata-ud-q4kxl-nomtp t6-rounding r1
+05:31:15   PASS []
+05:31:15 tier3 strata-ud-q4kxl-nomtp t7-format r1
+05:34:32   PASS []
+05:34:32 tier3 strata-ud-q4kxl-nomtp t8-speed r1
+05:48:03   PASS []
+05:48:09 night run done

@@ -1,0 +1,42 @@
+diff --git a/orders/currency.py b/orders/currency.py
+index 13d7aaf..168624f 100644
+--- a/orders/currency.py
++++ b/orders/currency.py
+@@ -35,8 +35,11 @@ def convert(amount: Decimal, source: str, target: str) -> Decimal:
+     _check(target)
+     if source == target:
+         return amount
+-    usd = quantize(amount * RATES_TO_USD[source], "USD")
+-    return quantize(usd / RATES_TO_USD[target], target)
++    # USD is only a pivot for the cross rate, never a rounding step: rounding
++    # the intermediate USD value first loses up to half a cent per conversion,
++    # which shows up as drift against finance's spreadsheet on every report
++    # that is not denominated in USD. Round once, at the end, in the target.
++    return quantize(amount * RATES_TO_USD[source] / RATES_TO_USD[target], target)
+ 
+ 
+ def _group_digits(integer_part: str, currency: str) -> str:
+diff --git a/tests/test_currency.py b/tests/test_currency.py
+index 1fc9cf2..b5d953d 100644
+--- a/tests/test_currency.py
++++ b/tests/test_currency.py
+@@ -21,6 +21,19 @@ class CurrencyTests(unittest.TestCase):
+         self.assertEqual(convert(Decimal("100"), "GBP", "USD"), Decimal("127.00"))
+         self.assertEqual(convert(Decimal("10"), "USD", "USD"), Decimal("10"))
+ 
++    def test_convert_does_not_round_through_usd(self):
++        # 14.67 GBP -> USD is 18.6309, which rounds to 18.63; converting that
++        # rounded pivot gives 1552.50 instead of the true 1552.58.
++        self.assertEqual(convert(Decimal("14.67"), "GBP", "INR"), Decimal("1552.58"))
++        self.assertEqual(
++            convert(Decimal("214.08"), "GBP", "INR"),
++            (Decimal("214.08") * Decimal("1.27") / Decimal("0.012")).quantize(Decimal("0.01")),
++        )
++
++    def test_convert_is_unaffected_for_usd_target(self):
++        self.assertEqual(convert(Decimal("14.67"), "GBP", "USD"), Decimal("18.63"))
++        self.assertEqual(convert(Decimal("1500"), "JPY", "USD"), Decimal("10.05"))
++
+     def test_unknown(self):
+         with self.assertRaises(UnknownCurrency):
+             convert(Decimal("1"), "USD", "XYZ")

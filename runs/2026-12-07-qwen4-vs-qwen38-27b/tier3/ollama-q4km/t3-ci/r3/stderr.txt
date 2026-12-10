@@ -1,0 +1,1 @@
+[claude-code:unrecognized_model] {"model":"qwen4:35b-a3b-q4_K_M","query_source":"sdk"}

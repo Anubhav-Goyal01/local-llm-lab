@@ -1,0 +1,202 @@
+diff --git a/tests/test_pricing.py b/tests/test_pricing.py
+new file mode 100644
+index 0000000..2ac668c
+--- /dev/null
++++ b/tests/test_pricing.py
+@@ -0,0 +1,195 @@
++import unittest
++from decimal import Decimal
++
++from orders.models import LineItem
++from orders.pricing import (
++    InvalidDiscount,
++    compute_tax,
++    discount_amount,
++    order_breakdown,
++    order_total,
++    round_money,
++    shipping_cost,
++    tax_rate,
++)
++
++from .helpers import customer, order
++
++
++class RoundMoneyTests(unittest.TestCase):
++    def test_half_up(self):
++        self.assertEqual(round_money(Decimal("1.005")), Decimal("1.01"))
++        self.assertEqual(round_money(Decimal("1.004")), Decimal("1.00"))
++        self.assertEqual(round_money(Decimal("2")), Decimal("2.00"))
++
++
++class DiscountAmountTests(unittest.TestCase):
++    def test_no_code(self):
++        self.assertEqual(discount_amount(Decimal("100"), None), Decimal("0"))
++        self.assertEqual(discount_amount(Decimal("100"), ""), Decimal("0"))
++
++    def test_unknown_code_raises(self):
++        with self.assertRaises(InvalidDiscount):
++            discount_amount(Decimal("100"), "NOPE")
++
++    def test_percent_codes(self):
++        self.assertEqual(discount_amount(Decimal("100"), "WELCOME10"), Decimal("10.00"))
++        self.assertEqual(discount_amount(Decimal("100"), "SPRING15"), Decimal("15.00"))
++
++    def test_percent_rounds_half_up(self):
++        self.assertEqual(discount_amount(Decimal("20.05"), "WELCOME10"), Decimal("2.01"))
++
++    def test_fixed_code(self):
++        self.assertEqual(discount_amount(Decimal("600"), "FLAT500"), Decimal("500"))
++
++    def test_fixed_capped_at_subtotal(self):
++        self.assertEqual(discount_amount(Decimal("300"), "FLAT500"), Decimal("300"))
++
++    def test_vip_only_code_requires_vip(self):
++        with self.assertRaises(InvalidDiscount):
++            discount_amount(Decimal("100"), "VIP20", customer(tier="standard"))
++        with self.assertRaises(InvalidDiscount):
++            discount_amount(Decimal("100"), "VIP20", None)
++
++    def test_vip_code_allowed_for_vip(self):
++        self.assertEqual(discount_amount(Decimal("100"), "VIP20", customer(tier="vip")), Decimal("20.00"))
++
++    def test_zero_subtotal(self):
++        self.assertEqual(discount_amount(Decimal("0"), "WELCOME10"), Decimal("0"))
++        self.assertEqual(discount_amount(Decimal("0"), "FLAT500"), Decimal("0"))
++
++
++class TaxTests(unittest.TestCase):
++    def test_tax_rate_known(self):
++        self.assertEqual(tax_rate("IN"), Decimal("0.18"))
++        self.assertEqual(tax_rate("GB"), Decimal("0.20"))
++        self.assertEqual(tax_rate("US"), Decimal("0.00"))
++
++    def test_tax_rate_unknown_is_zero(self):
++        self.assertEqual(tax_rate("ZZ"), Decimal("0"))
++
++    def test_compute_tax(self):
++        self.assertEqual(compute_tax(Decimal("100"), "IN"), Decimal("18.00"))
++        self.assertEqual(compute_tax(Decimal("36"), "GB"), Decimal("7.20"))
++        self.assertEqual(compute_tax(Decimal("80"), "DE"), Decimal("15.20"))
++        self.assertEqual(compute_tax(Decimal("250"), "JP"), Decimal("25.00"))
++        self.assertEqual(compute_tax(Decimal("100"), "US"), Decimal("0.00"))
++
++    def test_compute_tax_unknown_country(self):
++        self.assertEqual(compute_tax(Decimal("100"), "ZZ"), Decimal("0.00"))
++
++
++class ShippingCostTests(unittest.TestCase):
++    def test_rates(self):
++        self.assertEqual(shipping_cost("express", Decimal("10")), Decimal("15.00"))
++        self.assertEqual(shipping_cost("pickup", Decimal("10")), Decimal("0.00"))
++
++    def test_standard_free_at_threshold(self):
++        self.assertEqual(shipping_cost("standard", Decimal("100.00")), Decimal("0.00"))
++        self.assertEqual(shipping_cost("standard", Decimal("100.01")), Decimal("0.00"))
++
++    def test_standard_paid_below_threshold(self):
++        self.assertEqual(shipping_cost("standard", Decimal("99.99")), Decimal("5.00"))
++
++    def test_free_shipping_only_for_standard(self):
++        self.assertEqual(shipping_cost("express", Decimal("500")), Decimal("15.00"))
++
++    def test_unknown_method_raises(self):
++        with self.assertRaises(ValueError):
++            shipping_cost("rocket", Decimal("10"))
++
++
++class OrderBreakdownTests(unittest.TestCase):
++    def test_full_pipeline_discount_then_tax_then_shipping(self):
++        # subtotal 40.00, WELCOME10 -> 4.00 off, taxable 36.00,
++        # IN tax 18% -> 6.48, standard shipping 5.00 (below 100).
++        cust = customer(country="IN")
++        o = order(cid=cust.id, code="WELCOME10",
++                  items=[LineItem("SKU-A", "Thing", 2, Decimal("20.00"))])
++        b = order_breakdown(o, cust)
++        self.assertEqual(b.subtotal, Decimal("40.00"))
++        self.assertEqual(b.discount, Decimal("4.00"))
++        self.assertEqual(b.taxable, Decimal("36.00"))
++        self.assertEqual(b.tax, Decimal("6.48"))
++        self.assertEqual(b.shipping, Decimal("5.00"))
++        self.assertEqual(b.total, Decimal("47.48"))
++
++    def test_tax_is_on_discounted_amount(self):
++        # Tax must apply to the discounted subtotal, not the original.
++        cust = customer(country="GB", tier="vip")
++        o = order(cid=cust.id, code="VIP20",
++                  items=[LineItem("SKU-A", "Thing", 5, Decimal("20.00"))])
++        b = order_breakdown(o, cust)
++        self.assertEqual(b.discount, Decimal("20.00"))
++        self.assertEqual(b.tax, Decimal("16.00"))  # 20% of 80, not of 100
++
++    def test_discount_can_remove_free_shipping(self):
++        # Taxable drops to 90 after discount, so standard shipping is charged.
++        cust = customer()
++        o = order(cid=cust.id, code="SPRING15",
++                  items=[LineItem("SKU-A", "Thing", 5, Decimal("20.00"))])
++        b = order_breakdown(o, cust)
++        self.assertEqual(b.taxable, Decimal("85.00"))
++        self.assertEqual(b.shipping, Decimal("5.00"))
++
++    def test_free_shipping_above_threshold(self):
++        cust = customer()
++        o = order(cid=cust.id, items=[LineItem("SKU-A", "Thing", 5, Decimal("20.00"))])
++        b = order_breakdown(o, cust)
++        self.assertEqual(b.shipping, Decimal("0.00"))
++        self.assertEqual(b.total, Decimal("100.00"))
++
++    def test_express_always_paid(self):
++        cust = customer(country="JP")
++        o = order(cid=cust.id, method="express",
++                  items=[LineItem("SKU-A", "Thing", 10, Decimal("20.00"))])
++        b = order_breakdown(o, cust)
++        self.assertEqual(b.shipping, Decimal("15.00"))
++        self.assertEqual(b.tax, Decimal("20.00"))  # 10% of 200
++        self.assertEqual(b.total, Decimal("235.00"))
++
++    def test_us_no_tax(self):
++        cust = customer(country="US")
++        o = order(cid=cust.id, items=[LineItem("SKU-A", "Thing", 2, Decimal("20.00"))])
++        b = order_breakdown(o, cust)
++        self.assertEqual(b.tax, Decimal("0.00"))
++        self.assertEqual(b.total, Decimal("45.00"))
++
++    def test_subtotal_is_rounded_before_discount(self):
++        # 20.005 * 2 = 40.01 -> rounded subtotal, then 10% discount.
++        cust = customer()
++        o = order(cid=cust.id, code="WELCOME10",
++                  items=[LineItem("SKU-A", "Thing", 2, Decimal("20.005"))])
++        b = order_breakdown(o, cust)
++        self.assertEqual(b.subtotal, Decimal("40.01"))
++        self.assertEqual(b.discount, Decimal("4.00"))  # 10% of 40.01 = 4.001 -> 4.00
++        self.assertEqual(b.taxable, Decimal("36.01"))
++
++    def test_fixed_discount_covers_whole_order(self):
++        cust = customer(country="IN")
++        o = order(cid=cust.id, code="FLAT500",
++                  items=[LineItem("SKU-A", "Thing", 15, Decimal("20.00"))])
++        b = order_breakdown(o, cust)
++        self.assertEqual(b.discount, Decimal("300.00"))
++        self.assertEqual(b.taxable, Decimal("0.00"))
++        self.assertEqual(b.tax, Decimal("0.00"))
++        self.assertEqual(b.shipping, Decimal("5.00"))
++        self.assertEqual(b.total, Decimal("5.00"))
++
++    def test_vip_code_propagates_error(self):
++        cust = customer(tier="standard")
++        o = order(cid=cust.id, code="VIP20")
++        with self.assertRaises(InvalidDiscount):
++            order_breakdown(o, cust)
++
++    def test_order_total_matches_breakdown(self):
++        cust = customer(country="DE")
++        o = order(cid=cust.id, code="SPRING15",
++                  items=[LineItem("SKU-A", "Thing", 6, Decimal("25.00"))])
++        self.assertEqual(order_total(o, cust), order_breakdown(o, cust).total)
++        # taxable 150 - 22.50 = 127.50, DE tax 19% = 24.23 (24.225 half-up), free shipping.
++        self.assertEqual(order_total(o, cust), Decimal("151.73"))
++
++
++if __name__ == "__main__":
++    unittest.main()
+\ No newline at end of file

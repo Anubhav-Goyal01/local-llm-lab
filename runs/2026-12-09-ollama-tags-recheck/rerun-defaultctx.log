@@ -1,0 +1,7 @@
+18:22:22 default-ctx t7-format
+t7-format FAIL 1.9 min no cap
+18:24:20 default-ctx t8-speed
+t8-speed FAIL 16.4 min cap-error
+NAME                    ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL               
+qwen4:35b-a3b-q4_K_M    2590105c1e3f    21 GB    100% GPU     32768      llamacpp    29 minutes from now    
+done

@@ -1,0 +1,1 @@
+{"task": "t1-symptom", "pass": true, "checks": {"suite": true, "india_evening_order": true, "us_late_order": true, "show_uses_local_date": true}}

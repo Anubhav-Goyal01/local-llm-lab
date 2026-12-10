@@ -1,0 +1,213 @@
+diff --git a/README.md b/README.md
+index 7b27e60..da7ba33 100644
+--- a/README.md
++++ b/README.md
+@@ -6,6 +6,7 @@ Order lookup and reporting for the shop. Reads `data/orders.json` and `data/cust
+ 
+ ```
+ python3 -m orders list [--status S] [--customer ID] [--country CC] [--min-total N]
++                       [--since YYYY-MM-DD]
+                        [--sort created|total|items|id] [--desc]
+                        [--page N] [--per-page N] [--format table|json|csv]
+ python3 -m orders show ORDER_ID
+@@ -15,6 +16,16 @@ python3 -m orders export PATH.csv|PATH.json [--status S]
+ 
+ Dates are shown in the customer's own timezone. Order timestamps are stored in UTC.
+ 
++`list --since` keeps orders placed on or after the given date, inclusive, compared in UTC —
++so the filter gives the same answer regardless of which customers' timezones are in the
++result set. The displayed date is still customer-local, so a row can show a date earlier than
++`--since`: `ORD-1047` was placed 2026-03-12 in UTC, which displays as 2026-03-11 for a
++New York customer, and is returned by `--since 2026-03-12`.
++
++```
++python3 -m orders list --since 2026-03-01 --country IN
++```
++
+ ## Settings
+ 
+ | Variable | Default |
+diff --git a/orders/cli.py b/orders/cli.py
+index c7dd2e5..2e9dd5d 100644
+--- a/orders/cli.py
++++ b/orders/cli.py
+@@ -2,7 +2,7 @@ from __future__ import annotations
+ 
+ import argparse
+ import sys
+-from datetime import datetime
++from datetime import date, datetime
+ from decimal import Decimal, InvalidOperation
+ 
+ from . import formatting, query
+@@ -10,7 +10,7 @@ from .config import load_settings
+ from .export import export_orders
+ from .report import report
+ from .storage import NotFound, OrderStore
+-from .timeutil import parse_timestamp
++from .timeutil import parse_date, parse_timestamp
+ 
+ 
+ def _decimal(value: str) -> Decimal:
+@@ -20,6 +20,13 @@ def _decimal(value: str) -> Decimal:
+         raise argparse.ArgumentTypeError(f"not a number: {value}") from None
+ 
+ 
++def _date(value: str) -> date:
++    try:
++        return parse_date(value)
++    except ValueError:
++        raise argparse.ArgumentTypeError(f"not a date (want YYYY-MM-DD): {value}") from None
++
++
+ def build_parser(default_format: str, per_page: int) -> argparse.ArgumentParser:
+     parser = argparse.ArgumentParser(prog="orders", description="Look up orders and build reports.")
+     sub = parser.add_subparsers(dest="command", required=True)
+@@ -29,6 +36,7 @@ def build_parser(default_format: str, per_page: int) -> argparse.ArgumentParser:
+     p_list.add_argument("--customer", dest="customer_id")
+     p_list.add_argument("--country")
+     p_list.add_argument("--min-total", type=_decimal)
++    p_list.add_argument("--since", type=_date, metavar="YYYY-MM-DD", help="only orders placed on or after this date (UTC)")
+     p_list.add_argument("--sort", choices=query.SORT_KEYS, default="created")
+     p_list.add_argument("--desc", action="store_true")
+     p_list.add_argument("--page", type=int, default=1)
+@@ -59,6 +67,7 @@ def cmd_list(store: OrderStore, args) -> int:
+         customer_id=args.customer_id,
+         country=args.country,
+         min_total=args.min_total,
++        since=args.since,
+     )
+     orders = query.sort_orders(orders, customers, args.sort, args.desc)
+     page = query.paginate(orders, args.page, args.per_page)
+diff --git a/orders/query.py b/orders/query.py
+index c431197..a3f9a82 100644
+--- a/orders/query.py
++++ b/orders/query.py
+@@ -1,10 +1,12 @@
+ from __future__ import annotations
+ 
+ from collections.abc import Iterable
++from datetime import date
+ from decimal import Decimal
+ 
+ from .models import Customer, Order
+ from .pricing import order_total
++from .timeutil import utc_date
+ 
+ SORT_KEYS = ("created", "total", "items", "id")
+ 
+@@ -17,7 +19,10 @@ def filter_orders(
+     customer_id: str | None = None,
+     country: str | None = None,
+     min_total: Decimal | None = None,
++    since: date | None = None,
+ ) -> list[Order]:
++    """Filter orders. `since` keeps orders placed on or after that calendar date,
++    compared in UTC (the stored basis) rather than in the customer's timezone."""
+     result = []
+     for order in orders:
+         customer = customers[order.customer_id]
+@@ -29,6 +34,8 @@ def filter_orders(
+             continue
+         if min_total is not None and order_total(order, customer) < min_total:
+             continue
++        if since is not None and utc_date(order.created_at) < since:
++            continue
+         result.append(order)
+     return result
+ 
+diff --git a/orders/timeutil.py b/orders/timeutil.py
+index ebe113c..977ea73 100644
+--- a/orders/timeutil.py
++++ b/orders/timeutil.py
+@@ -41,6 +41,11 @@ def local_date(dt: datetime, tz_name: str) -> date:
+     return to_local(dt, tz_name).date()
+ 
+ 
++def utc_date(dt: datetime) -> date:
++    """The calendar date of `dt` in UTC, the basis orders are stored and filtered on."""
++    return dt.astimezone(UTC).date()
++
++
+ def month_key(dt: datetime) -> str:
+     return dt.astimezone(UTC).strftime("%Y-%m")
+ 
+diff --git a/tests/test_cli.py b/tests/test_cli.py
+index 063d503..eca0dd9 100644
+--- a/tests/test_cli.py
++++ b/tests/test_cli.py
+@@ -33,6 +33,25 @@ class CliTests(unittest.TestCase):
+         self.assertEqual(len(ids1), 10)
+         self.assertFalse(set(ids1) & set(ids2))
+ 
++    def test_list_since(self):
++        _, all_out = run("list", "--format", "json", "--per-page", "100")
++        _, since_out = run("list", "--since", "2026-03-01", "--format", "json", "--per-page", "100")
++        since_rows = json.loads(since_out)
++        self.assertTrue(since_rows)
++        self.assertLess(len(since_rows), len(json.loads(all_out)))
++
++    def test_list_since_bad_date_exits(self):
++        with contextlib.redirect_stderr(io.StringIO()):
++            with self.assertRaises(SystemExit):
++                run("list", "--since", "not-a-date")
++
++    def test_list_since_bad_date_message(self):
++        err = io.StringIO()
++        with contextlib.redirect_stderr(err):
++            with self.assertRaises(SystemExit):
++                run("list", "--since", "2026-13-45")
++        self.assertIn("not a date", err.getvalue())
++
+     def test_table_footer(self):
+         _, out = run("list")
+         self.assertIn("page 1 of 4, 74 orders", out)
+diff --git a/tests/test_query.py b/tests/test_query.py
+index 3b7c579..17e17e4 100644
+--- a/tests/test_query.py
++++ b/tests/test_query.py
+@@ -1,7 +1,9 @@
+ import unittest
++from datetime import date
+ from decimal import Decimal
+ 
+ from orders.query import filter_orders, page_count, paginate, sort_orders
++from orders.timeutil import local_date, utc_date
+ 
+ from .helpers import store
+ 
+@@ -29,6 +31,34 @@ class QueryTests(unittest.TestCase):
+         result = filter_orders(self.orders, self.customers, min_total=Decimal("10000"))
+         self.assertTrue(all(o.currency in ("INR", "JPY") for o in result))
+ 
++    def test_since_is_inclusive(self):
++        oldest = utc_date(min(self.orders, key=lambda o: o.created_at).created_at)
++        oldest_ids = {o.id for o in self.orders if utc_date(o.created_at) == oldest}
++        # Filtering at the oldest order's own date keeps it, so the comparison is ">=" not ">".
++        kept = {o.id for o in filter_orders(self.orders, self.customers, since=oldest)}
++        self.assertTrue(oldest_ids & kept)
++        self.assertEqual(len(kept), len(self.orders))
++
++    def test_since_drops_earlier_orders(self):
++        result = filter_orders(self.orders, self.customers, since=date(2026, 3, 1))
++        self.assertTrue(result)
++        self.assertTrue(all(utc_date(o.created_at) >= date(2026, 3, 1) for o in result))
++        self.assertLess(len(result), len(self.orders))
++
++    def test_since_uses_utc_not_customer_timezone(self):
++        # Pick an order whose customer-local date has already rolled past its UTC
++        # date, then filter at that local date: under UTC semantics the order is
++        # still "before" it and must be dropped.
++        straddler = next(
++            o
++            for o in self.orders
++            if local_date(o.created_at, self.customers[o.customer_id].timezone) > utc_date(o.created_at)
++        )
++        boundary = local_date(straddler.created_at, self.customers[straddler.customer_id].timezone)
++        included = {o.id for o in filter_orders(self.orders, self.customers, since=boundary)}
++        self.assertNotIn(straddler.id, included)
++        self.assertEqual(included, {o.id for o in self.orders if utc_date(o.created_at) >= boundary})
++
+     def test_sort_desc_by_items(self):
+         result = sort_orders(self.orders, self.customers, "items", reverse=True)
+         self.assertGreaterEqual(result[0].item_count, result[-1].item_count)

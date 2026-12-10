@@ -1,0 +1,3108 @@
+diff --git a/.report-baseline/after/hashes.txt b/.report-baseline/after/hashes.txt
+new file mode 100644
+index 0000000..f1faab0
+--- /dev/null
++++ b/.report-baseline/after/hashes.txt
+@@ -0,0 +1,7 @@
++099b79482ff5d9853efd1a265504e20643eeaf5a0eb74e87e2931d83387ee467  text-usd
++5701330f2a394c9f2e2678c756a03ab906e1f6426fedae934e2e5a4e81cce160  md-usd
++9574b6c32369d8f838eccbc849dd5981949f630010be1724dc2ea7f1524ec3e3  json-usd
++32a94f5b09f56eda86906c49660a0614b243dcf6008c67143eae109fdefc1e04  text-inr
++7fe8a927578b5505f8573537497ca7fb4a0fcdefde325242904ea47219b3dbe4  text-eur
++a0356853624ad020d0bfa8678e86b26000e9f5d968908733da36886bf0e9d0a8  md-gbp
++f73961a8de22571e2fa2c08e43c36d91a3f339169deb0172e1e0977ccd4aad86  json-jpy
+diff --git a/.report-baseline/after/json-jpy.out b/.report-baseline/after/json-jpy.out
+new file mode 100644
+index 0000000..0dc3212
+--- /dev/null
++++ b/.report-baseline/after/json-jpy.out
+@@ -0,0 +1,213 @@
++{
++  "currency": "JPY",
++  "generated_at": "2026-04-30T00:00:00Z",
++  "order_count": 74,
++  "revenue": "1788428.00",
++  "average_order_value": "31375.93",
++  "cancellation_rate": "23.5",
++  "repeat_customer_rate": "100.0",
++  "monthly": [
++    {
++      "month": "2026-01",
++      "orders": 19,
++      "revenue": "550557.00"
++    },
++    {
++      "month": "2026-02",
++      "orders": 12,
++      "revenue": "435300.00"
++    },
++    {
++      "month": "2026-03",
++      "orders": 11,
++      "revenue": "294193.00"
++    },
++    {
++      "month": "2026-04",
++      "orders": 15,
++      "revenue": "508378"
++    }
++  ],
++  "top_customers": [
++    {
++      "customer_id": "C008",
++      "name": "Oliver Bennett",
++      "orders": 8,
++      "revenue": "331500"
++    },
++    {
++      "customer_id": "C003",
++      "name": "Rohan Gupta",
++      "orders": 5,
++      "revenue": "207191"
++    },
++    {
++      "customer_id": "C001",
++      "name": "Aarav Mehta (VIP)",
++      "orders": 3,
++      "revenue": "173012"
++    },
++    {
++      "customer_id": "C010",
++      "name": "Lukas Weber",
++      "orders": 2,
++      "revenue": "165799"
++    },
++    {
++      "customer_id": "C005",
++      "name": "Emily Carter",
++      "orders": 6,
++      "revenue": "165343"
++    }
++  ],
++  "top_skus": [
++    {
++      "sku": "SKU-JKT-06",
++      "name": "Rain jacket",
++      "units": 36,
++      "revenue": "644863"
++    },
++    {
++      "sku": "SKU-HOOD-02",
++      "name": "Fleece hoodie",
++      "units": 33,
++      "revenue": "266168"
++    },
++    {
++      "sku": "SKU-SHRT-08",
++      "name": "Linen shirt",
++      "units": 33,
++      "revenue": "236393"
++    },
++    {
++      "sku": "SKU-JEAN-03",
++      "name": "Straight jeans",
++      "units": 26,
++      "revenue": "240604"
++    },
++    {
++      "sku": "SKU-CAP-04",
++      "name": "Canvas cap",
++      "units": 25,
++      "revenue": "56030"
++    }
++  ],
++  "statuses": [
++    {
++      "status": "pending",
++      "orders": 9,
++      "share": "12.2"
++    },
++    {
++      "status": "paid",
++      "orders": 15,
++      "share": "20.3"
++    },
++    {
++      "status": "packed",
++      "orders": 1,
++      "share": "1.4"
++    },
++    {
++      "status": "shipped",
++      "orders": 15,
++      "share": "20.3"
++    },
++    {
++      "status": "delivered",
++      "orders": 26,
++      "share": "35.1"
++    },
++    {
++      "status": "cancelled",
++      "orders": 5,
++      "share": "6.8"
++    },
++    {
++      "status": "refunded",
++      "orders": 3,
++      "share": "4.1"
++    }
++  ],
++  "countries": [
++    {
++      "country": "IN",
++      "name": "India",
++      "orders": 20,
++      "revenue": "592230",
++      "tax": "90304"
++    },
++    {
++      "country": "GB",
++      "name": "United Kingdom",
++      "orders": 12,
++      "revenue": "446304",
++      "tax": "71855"
++    },
++    {
++      "country": "US",
++      "name": "United States",
++      "orders": 14,
++      "revenue": "411373",
++      "tax": "0"
++    },
++    {
++      "country": "DE",
++      "name": "Germany",
++      "orders": 6,
++      "revenue": "254125",
++      "tax": "39675"
++    },
++    {
++      "country": "JP",
++      "name": "Japan",
++      "orders": 5,
++      "revenue": "84396.00",
++      "tax": "7671.00"
++    }
++  ],
++  "discounts": [
++    {
++      "code": "SPRING15",
++      "orders": 7,
++      "given": "25692"
++    },
++    {
++      "code": "WELCOME10",
++      "orders": 11,
++      "given": "29806.00"
++    }
++  ],
++  "shipping_mix": {
++    "express": 23,
++    "pickup": 4,
++    "standard": 42
++  },
++  "oldest_open": [
++    {
++      "order_id": "ORD-1001",
++      "status": "pending",
++      "days_open": 116
++    },
++    {
++      "order_id": "ORD-1005",
++      "status": "paid",
++      "days_open": 113
++    },
++    {
++      "order_id": "ORD-1008",
++      "status": "packed",
++      "days_open": 110
++    },
++    {
++      "order_id": "ORD-1009",
++      "status": "pending",
++      "days_open": 109
++    },
++    {
++      "order_id": "ORD-1012",
++      "status": "pending",
++      "days_open": 106
++    }
++  ]
++}
+diff --git a/.report-baseline/after/json-usd.out b/.report-baseline/after/json-usd.out
+new file mode 100644
+index 0000000..003b1ae
+--- /dev/null
++++ b/.report-baseline/after/json-usd.out
+@@ -0,0 +1,213 @@
++{
++  "currency": "USD",
++  "generated_at": "2026-04-30T00:00:00Z",
++  "order_count": 74,
++  "revenue": "11982.47",
++  "average_order_value": "210.22",
++  "cancellation_rate": "23.5",
++  "repeat_customer_rate": "100.0",
++  "monthly": [
++    {
++      "month": "2026-01",
++      "orders": 19,
++      "revenue": "3688.73"
++    },
++    {
++      "month": "2026-02",
++      "orders": 12,
++      "revenue": "2916.51"
++    },
++    {
++      "month": "2026-03",
++      "orders": 11,
++      "revenue": "1971.09"
++    },
++    {
++      "month": "2026-04",
++      "orders": 15,
++      "revenue": "3406.14"
++    }
++  ],
++  "top_customers": [
++    {
++      "customer_id": "C008",
++      "name": "Oliver Bennett",
++      "orders": 8,
++      "revenue": "2221.05"
++    },
++    {
++      "customer_id": "C003",
++      "name": "Rohan Gupta",
++      "orders": 5,
++      "revenue": "1388.18"
++    },
++    {
++      "customer_id": "C001",
++      "name": "Aarav Mehta (VIP)",
++      "orders": 3,
++      "revenue": "1159.19"
++    },
++    {
++      "customer_id": "C010",
++      "name": "Lukas Weber",
++      "orders": 2,
++      "revenue": "1110.85"
++    },
++    {
++      "customer_id": "C005",
++      "name": "Emily Carter",
++      "orders": 6,
++      "revenue": "1107.80"
++    }
++  ],
++  "top_skus": [
++    {
++      "sku": "SKU-JKT-06",
++      "name": "Rain jacket",
++      "units": 36,
++      "revenue": "4320.57"
++    },
++    {
++      "sku": "SKU-HOOD-02",
++      "name": "Fleece hoodie",
++      "units": 33,
++      "revenue": "1783.34"
++    },
++    {
++      "sku": "SKU-SHRT-08",
++      "name": "Linen shirt",
++      "units": 33,
++      "revenue": "1583.84"
++    },
++    {
++      "sku": "SKU-JEAN-03",
++      "name": "Straight jeans",
++      "units": 26,
++      "revenue": "1612.04"
++    },
++    {
++      "sku": "SKU-CAP-04",
++      "name": "Canvas cap",
++      "units": 25,
++      "revenue": "375.41"
++    }
++  ],
++  "statuses": [
++    {
++      "status": "pending",
++      "orders": 9,
++      "share": "12.2"
++    },
++    {
++      "status": "paid",
++      "orders": 15,
++      "share": "20.3"
++    },
++    {
++      "status": "packed",
++      "orders": 1,
++      "share": "1.4"
++    },
++    {
++      "status": "shipped",
++      "orders": 15,
++      "share": "20.3"
++    },
++    {
++      "status": "delivered",
++      "orders": 26,
++      "share": "35.1"
++    },
++    {
++      "status": "cancelled",
++      "orders": 5,
++      "share": "6.8"
++    },
++    {
++      "status": "refunded",
++      "orders": 3,
++      "share": "4.1"
++    }
++  ],
++  "countries": [
++    {
++      "country": "IN",
++      "name": "India",
++      "orders": 20,
++      "revenue": "3967.96",
++      "tax": "605.02"
++    },
++    {
++      "country": "GB",
++      "name": "United Kingdom",
++      "orders": 12,
++      "revenue": "2990.23",
++      "tax": "481.44"
++    },
++    {
++      "country": "US",
++      "name": "United States",
++      "orders": 14,
++      "revenue": "2756.20",
++      "tax": "0.00"
++    },
++    {
++      "country": "DE",
++      "name": "Germany",
++      "orders": 6,
++      "revenue": "1702.63",
++      "tax": "265.82"
++    },
++    {
++      "country": "JP",
++      "name": "Japan",
++      "orders": 5,
++      "revenue": "565.45",
++      "tax": "51.40"
++    }
++  ],
++  "discounts": [
++    {
++      "code": "SPRING15",
++      "orders": 7,
++      "given": "172.14"
++    },
++    {
++      "code": "WELCOME10",
++      "orders": 11,
++      "given": "199.70"
++    }
++  ],
++  "shipping_mix": {
++    "express": 23,
++    "pickup": 4,
++    "standard": 42
++  },
++  "oldest_open": [
++    {
++      "order_id": "ORD-1001",
++      "status": "pending",
++      "days_open": 116
++    },
++    {
++      "order_id": "ORD-1005",
++      "status": "paid",
++      "days_open": 113
++    },
++    {
++      "order_id": "ORD-1008",
++      "status": "packed",
++      "days_open": 110
++    },
++    {
++      "order_id": "ORD-1009",
++      "status": "pending",
++      "days_open": 109
++    },
++    {
++      "order_id": "ORD-1012",
++      "status": "pending",
++      "days_open": 106
++    }
++  ]
++}
+diff --git a/.report-baseline/after/md-gbp.out b/.report-baseline/after/md-gbp.out
+new file mode 100644
+index 0000000..fbcdac6
+--- /dev/null
++++ b/.report-baseline/after/md-gbp.out
+@@ -0,0 +1,83 @@
++# Orders report (GBP)
++
++Generated 2026-04-30 00:00 UTC.
++
++| Orders | Revenue | Average order | Cancelled/refunded | Repeat customers |
++|---|---|---|---|---|
++| 74 | £9,435.05 | £165.53 | 23.5% | 100.0% |
++
++## By month
++
++| Month | Orders | Revenue |
++|---|---|---|
++| 2026-01 | 19 | £2,904.53 |
++| 2026-02 | 12 | £2,296.48 |
++| 2026-03 | 11 | £1,552.04 |
++| 2026-04 | 15 | £2,682.00 |
++
++## Top customers
++
++| Customer | Orders | Revenue |
++|---|---|---|
++| Oliver Bennett | 8 | £1,748.86 |
++| Rohan Gupta | 5 | £1,093.07 |
++| Aarav Mehta (VIP) | 3 | £912.75 |
++| Lukas Weber | 2 | £874.69 |
++| Emily Carter | 6 | £872.28 |
++
++## Top products
++
++| Product | SKU | Units | Revenue |
++|---|---|---|---|
++| Rain jacket | SKU-JKT-06 | 36 | £3,402.03 |
++| Fleece hoodie | SKU-HOOD-02 | 33 | £1,404.21 |
++| Linen shirt | SKU-SHRT-08 | 33 | £1,247.10 |
++| Straight jeans | SKU-JEAN-03 | 26 | £1,269.32 |
++| Canvas cap | SKU-CAP-04 | 25 | £295.58 |
++
++## Status
++
++| Status | Orders | Share |
++|---|---|---|
++| pending | 9 | 12.2% |
++| paid | 15 | 20.3% |
++| packed | 1 | 1.4% |
++| shipped | 15 | 20.3% |
++| delivered | 26 | 35.1% |
++| cancelled | 5 | 6.8% |
++| refunded | 3 | 4.1% |
++
++## By country
++
++| Country | Orders | Revenue | Tax |
++|---|---|---|---|
++| India | 20 | £3,124.39 | £476.41 |
++| United Kingdom | 12 | £2,354.52 | £379.08 |
++| United States | 14 | £2,170.23 | £0.00 |
++| Germany | 6 | £1,340.67 | £209.30 |
++| Japan | 5 | £445.24 | £40.47 |
++
++## Discount codes
++
++| Code | Orders | Given |
++|---|---|---|
++| SPRING15 | 7 | £135.55 |
++| WELCOME10 | 11 | £157.23 |
++
++## Shipping
++
++| Method | Orders | Share |
++|---|---|---|
++| express | 23 | 33.3% |
++| pickup | 4 | 5.8% |
++| standard | 42 | 60.9% |
++
++## Oldest open orders
++
++| Order | Status | Days open |
++|---|---|---|
++| ORD-1001 | pending | 116 |
++| ORD-1005 | paid | 113 |
++| ORD-1008 | packed | 110 |
++| ORD-1009 | pending | 109 |
++| ORD-1012 | pending | 106 |
+diff --git a/.report-baseline/after/md-usd.out b/.report-baseline/after/md-usd.out
+new file mode 100644
+index 0000000..1c5db65
+--- /dev/null
++++ b/.report-baseline/after/md-usd.out
+@@ -0,0 +1,83 @@
++# Orders report (USD)
++
++Generated 2026-04-30 00:00 UTC.
++
++| Orders | Revenue | Average order | Cancelled/refunded | Repeat customers |
++|---|---|---|---|---|
++| 74 | $11,982.47 | $210.22 | 23.5% | 100.0% |
++
++## By month
++
++| Month | Orders | Revenue |
++|---|---|---|
++| 2026-01 | 19 | $3,688.73 |
++| 2026-02 | 12 | $2,916.51 |
++| 2026-03 | 11 | $1,971.09 |
++| 2026-04 | 15 | $3,406.14 |
++
++## Top customers
++
++| Customer | Orders | Revenue |
++|---|---|---|
++| Oliver Bennett | 8 | $2,221.05 |
++| Rohan Gupta | 5 | $1,388.18 |
++| Aarav Mehta (VIP) | 3 | $1,159.19 |
++| Lukas Weber | 2 | $1,110.85 |
++| Emily Carter | 6 | $1,107.80 |
++
++## Top products
++
++| Product | SKU | Units | Revenue |
++|---|---|---|---|
++| Rain jacket | SKU-JKT-06 | 36 | $4,320.57 |
++| Fleece hoodie | SKU-HOOD-02 | 33 | $1,783.34 |
++| Linen shirt | SKU-SHRT-08 | 33 | $1,583.84 |
++| Straight jeans | SKU-JEAN-03 | 26 | $1,612.04 |
++| Canvas cap | SKU-CAP-04 | 25 | $375.41 |
++
++## Status
++
++| Status | Orders | Share |
++|---|---|---|
++| pending | 9 | 12.2% |
++| paid | 15 | 20.3% |
++| packed | 1 | 1.4% |
++| shipped | 15 | 20.3% |
++| delivered | 26 | 35.1% |
++| cancelled | 5 | 6.8% |
++| refunded | 3 | 4.1% |
++
++## By country
++
++| Country | Orders | Revenue | Tax |
++|---|---|---|---|
++| India | 20 | $3,967.96 | $605.02 |
++| United Kingdom | 12 | $2,990.23 | $481.44 |
++| United States | 14 | $2,756.20 | $0.00 |
++| Germany | 6 | $1,702.63 | $265.82 |
++| Japan | 5 | $565.45 | $51.40 |
++
++## Discount codes
++
++| Code | Orders | Given |
++|---|---|---|
++| SPRING15 | 7 | $172.14 |
++| WELCOME10 | 11 | $199.70 |
++
++## Shipping
++
++| Method | Orders | Share |
++|---|---|---|
++| express | 23 | 33.3% |
++| pickup | 4 | 5.8% |
++| standard | 42 | 60.9% |
++
++## Oldest open orders
++
++| Order | Status | Days open |
++|---|---|---|
++| ORD-1001 | pending | 116 |
++| ORD-1005 | paid | 113 |
++| ORD-1008 | packed | 110 |
++| ORD-1009 | pending | 109 |
++| ORD-1012 | pending | 106 |
+diff --git a/.report-baseline/after/smoke-default-now.out b/.report-baseline/after/smoke-default-now.out
+new file mode 100644
+index 0000000..10fb155
+--- /dev/null
++++ b/.report-baseline/after/smoke-default-now.out
+@@ -0,0 +1,67 @@
++Orders report (USD), generated 2026-12-09 09:55 UTC
++
++Orders:              74
++Revenue:             $11,982.47
++Average order:       $210.22
++Cancelled/refunded:  23.5% of closed orders
++Repeat customers:    100.0%
++
++By month
++--------
++2026-01   19 orders       $3,688.73  ##############################
++2026-02   12 orders       $2,916.51  #######################
++2026-03   11 orders       $1,971.09  ################
++2026-04   15 orders       $3,406.14  ###########################
++
++Top customers
++-------------
++1. Oliver Bennett                 8 orders       $2,221.05
++2. Rohan Gupta                    5 orders       $1,388.18
++3. Aarav Mehta (VIP)              3 orders       $1,159.19
++4. Lukas Weber                    2 orders       $1,110.85
++5. Emily Carter                   6 orders       $1,107.80
++
++Top products
++------------
++1. Rain jacket                    36 units       $4,320.57
++2. Fleece hoodie                  33 units       $1,783.34
++3. Linen shirt                    33 units       $1,583.84
++4. Straight jeans                 26 units       $1,612.04
++5. Canvas cap                     25 units         $375.41
++
++Status
++------
++pending       9   12.2%
++paid         15   20.3%
++packed        1    1.4%
++shipped      15   20.3%
++delivered    26   35.1%
++cancelled     5    6.8%
++refunded      3    4.1%
++
++By country
++----------
++India             20 orders       $3,967.96  tax      $605.02
++United Kingdom    12 orders       $2,990.23  tax      $481.44
++United States     14 orders       $2,756.20  tax        $0.00
++Germany            6 orders       $1,702.63  tax      $265.82
++Japan              5 orders         $565.45  tax       $51.40
++
++Discount codes
++--------------
++SPRING15     7 orders       $172.14 off
++WELCOME10   11 orders       $199.70 off
++
++Shipping
++--------
++express      23   33.3%
++pickup        4    5.8%
++standard     42   60.9%
++
++Oldest open orders
++------------------
++ORD-1001   pending  open 340 days
++ORD-1005   paid     open 337 days
++ORD-1008   packed   open 333 days
++ORD-1009   pending  open 332 days
++ORD-1012   pending  open 330 days
+diff --git a/.report-baseline/after/text-eur.out b/.report-baseline/after/text-eur.out
+new file mode 100644
+index 0000000..62227aa
+--- /dev/null
++++ b/.report-baseline/after/text-eur.out
+@@ -0,0 +1,67 @@
++Orders report (EUR), generated 2026-12-09 12:00 UTC
++
++Orders:              74
++Revenue:             €11,094.88
++Average order:       €194.65
++Cancelled/refunded:  23.5% of closed orders
++Repeat customers:    100.0%
++
++By month
++--------
++2026-01   19 orders       €3,415.48  ##############################
++2026-02   12 orders       €2,700.48  #######################
++2026-03   11 orders       €1,825.08  ################
++2026-04   15 orders       €3,153.84  ###########################
++
++Top customers
++-------------
++1. Oliver Bennett                 8 orders       €2,056.52
++2. Rohan Gupta                    5 orders       €1,285.36
++3. Aarav Mehta (VIP)              3 orders       €1,073.32
++4. Lukas Weber                    2 orders       €1,028.57
++5. Emily Carter                   6 orders       €1,025.74
++
++Top products
++------------
++1. Rain jacket                    36 units       €4,000.53
++2. Fleece hoodie                  33 units       €1,651.26
++3. Linen shirt                    33 units       €1,466.49
++4. Straight jeans                 26 units       €1,492.63
++5. Canvas cap                     25 units         €347.58
++
++Status
++------
++pending       9   12.2%
++paid         15   20.3%
++packed        1    1.4%
++shipped      15   20.3%
++delivered    26   35.1%
++cancelled     5    6.8%
++refunded      3    4.1%
++
++By country
++----------
++India             20 orders       €3,674.03  tax      €560.21
++United Kingdom    12 orders       €2,768.73  tax      €445.76
++United States     14 orders       €2,552.03  tax        €0.00
++Germany            6 orders       €1,576.52  tax      €246.13
++Japan              5 orders         €523.57  tax       €47.59
++
++Discount codes
++--------------
++SPRING15     7 orders       €159.40 off
++WELCOME10   11 orders       €184.91 off
++
++Shipping
++--------
++express      23   33.3%
++pickup        4    5.8%
++standard     42   60.9%
++
++Oldest open orders
++------------------
++ORD-1001   pending  open 340 days
++ORD-1005   paid     open 337 days
++ORD-1008   packed   open 333 days
++ORD-1009   pending  open 332 days
++ORD-1012   pending  open 330 days
+diff --git a/.report-baseline/after/text-inr.out b/.report-baseline/after/text-inr.out
+new file mode 100644
+index 0000000..6cb8756
+--- /dev/null
++++ b/.report-baseline/after/text-inr.out
+@@ -0,0 +1,67 @@
++Orders report (INR), generated 2026-04-30 00:00 UTC
++
++Orders:              74
++Revenue:             ₹9,98,540.89
++Average order:       ₹17,518.26
++Cancelled/refunded:  23.5% of closed orders
++Repeat customers:    100.0%
++
++By month
++--------
++2026-01   19 orders    ₹3,07,394.81  ##############################
++2026-02   12 orders    ₹2,43,043.04  #######################
++2026-03   11 orders    ₹1,64,257.76  ################
++2026-04   15 orders    ₹2,83,845.28  ###########################
++
++Top customers
++-------------
++1. Oliver Bennett                 8 orders    ₹1,85,087.69
++2. Rohan Gupta                    5 orders    ₹1,15,682.14
++3. Aarav Mehta (VIP)              3 orders      ₹96,598.84
++4. Lukas Weber                    2 orders      ₹92,571.30
++5. Emily Carter                   6 orders      ₹92,316.68
++
++Top products
++------------
++1. Rain jacket                    36 units    ₹3,60,048.00
++2. Fleece hoodie                  33 units    ₹1,48,611.60
++3. Linen shirt                    33 units    ₹1,31,985.20
++4. Straight jeans                 26 units    ₹1,34,336.95
++5. Canvas cap                     25 units      ₹31,282.89
++
++Status
++------
++pending       9   12.2%
++paid         15   20.3%
++packed        1    1.4%
++shipped      15   20.3%
++delivered    26   35.1%
++cancelled     5    6.8%
++refunded      3    4.1%
++
++By country
++----------
++India             20 orders    ₹3,30,662.91  tax   ₹50,419.51
++United Kingdom    12 orders    ₹2,49,186.72  tax   ₹40,119.30
++United States     14 orders    ₹2,29,683.35  tax        ₹0.00
++Germany            6 orders    ₹1,41,886.80  tax   ₹22,151.70
++Japan              5 orders      ₹47,121.11  tax    ₹4,282.98
++
++Discount codes
++--------------
++SPRING15     7 orders    ₹14,345.52 off
++WELCOME10   11 orders    ₹16,641.67 off
++
++Shipping
++--------
++express      23   33.3%
++pickup        4    5.8%
++standard     42   60.9%
++
++Oldest open orders
++------------------
++ORD-1001   pending  open 116 days
++ORD-1005   paid     open 113 days
++ORD-1008   packed   open 110 days
++ORD-1009   pending  open 109 days
++ORD-1012   pending  open 106 days
+diff --git a/.report-baseline/after/text-usd.out b/.report-baseline/after/text-usd.out
+new file mode 100644
+index 0000000..d614439
+--- /dev/null
++++ b/.report-baseline/after/text-usd.out
+@@ -0,0 +1,67 @@
++Orders report (USD), generated 2026-04-30 00:00 UTC
++
++Orders:              74
++Revenue:             $11,982.47
++Average order:       $210.22
++Cancelled/refunded:  23.5% of closed orders
++Repeat customers:    100.0%
++
++By month
++--------
++2026-01   19 orders       $3,688.73  ##############################
++2026-02   12 orders       $2,916.51  #######################
++2026-03   11 orders       $1,971.09  ################
++2026-04   15 orders       $3,406.14  ###########################
++
++Top customers
++-------------
++1. Oliver Bennett                 8 orders       $2,221.05
++2. Rohan Gupta                    5 orders       $1,388.18
++3. Aarav Mehta (VIP)              3 orders       $1,159.19
++4. Lukas Weber                    2 orders       $1,110.85
++5. Emily Carter                   6 orders       $1,107.80
++
++Top products
++------------
++1. Rain jacket                    36 units       $4,320.57
++2. Fleece hoodie                  33 units       $1,783.34
++3. Linen shirt                    33 units       $1,583.84
++4. Straight jeans                 26 units       $1,612.04
++5. Canvas cap                     25 units         $375.41
++
++Status
++------
++pending       9   12.2%
++paid         15   20.3%
++packed        1    1.4%
++shipped      15   20.3%
++delivered    26   35.1%
++cancelled     5    6.8%
++refunded      3    4.1%
++
++By country
++----------
++India             20 orders       $3,967.96  tax      $605.02
++United Kingdom    12 orders       $2,990.23  tax      $481.44
++United States     14 orders       $2,756.20  tax        $0.00
++Germany            6 orders       $1,702.63  tax      $265.82
++Japan              5 orders         $565.45  tax       $51.40
++
++Discount codes
++--------------
++SPRING15     7 orders       $172.14 off
++WELCOME10   11 orders       $199.70 off
++
++Shipping
++--------
++express      23   33.3%
++pickup        4    5.8%
++standard     42   60.9%
++
++Oldest open orders
++------------------
++ORD-1001   pending  open 116 days
++ORD-1005   paid     open 113 days
++ORD-1008   packed   open 110 days
++ORD-1009   pending  open 109 days
++ORD-1012   pending  open 106 days
+diff --git a/.report-baseline/before/hashes.txt b/.report-baseline/before/hashes.txt
+new file mode 100644
+index 0000000..f1faab0
+--- /dev/null
++++ b/.report-baseline/before/hashes.txt
+@@ -0,0 +1,7 @@
++099b79482ff5d9853efd1a265504e20643eeaf5a0eb74e87e2931d83387ee467  text-usd
++5701330f2a394c9f2e2678c756a03ab906e1f6426fedae934e2e5a4e81cce160  md-usd
++9574b6c32369d8f838eccbc849dd5981949f630010be1724dc2ea7f1524ec3e3  json-usd
++32a94f5b09f56eda86906c49660a0614b243dcf6008c67143eae109fdefc1e04  text-inr
++7fe8a927578b5505f8573537497ca7fb4a0fcdefde325242904ea47219b3dbe4  text-eur
++a0356853624ad020d0bfa8678e86b26000e9f5d968908733da36886bf0e9d0a8  md-gbp
++f73961a8de22571e2fa2c08e43c36d91a3f339169deb0172e1e0977ccd4aad86  json-jpy
+diff --git a/.report-baseline/before/json-jpy.out b/.report-baseline/before/json-jpy.out
+new file mode 100644
+index 0000000..0dc3212
+--- /dev/null
++++ b/.report-baseline/before/json-jpy.out
+@@ -0,0 +1,213 @@
++{
++  "currency": "JPY",
++  "generated_at": "2026-04-30T00:00:00Z",
++  "order_count": 74,
++  "revenue": "1788428.00",
++  "average_order_value": "31375.93",
++  "cancellation_rate": "23.5",
++  "repeat_customer_rate": "100.0",
++  "monthly": [
++    {
++      "month": "2026-01",
++      "orders": 19,
++      "revenue": "550557.00"
++    },
++    {
++      "month": "2026-02",
++      "orders": 12,
++      "revenue": "435300.00"
++    },
++    {
++      "month": "2026-03",
++      "orders": 11,
++      "revenue": "294193.00"
++    },
++    {
++      "month": "2026-04",
++      "orders": 15,
++      "revenue": "508378"
++    }
++  ],
++  "top_customers": [
++    {
++      "customer_id": "C008",
++      "name": "Oliver Bennett",
++      "orders": 8,
++      "revenue": "331500"
++    },
++    {
++      "customer_id": "C003",
++      "name": "Rohan Gupta",
++      "orders": 5,
++      "revenue": "207191"
++    },
++    {
++      "customer_id": "C001",
++      "name": "Aarav Mehta (VIP)",
++      "orders": 3,
++      "revenue": "173012"
++    },
++    {
++      "customer_id": "C010",
++      "name": "Lukas Weber",
++      "orders": 2,
++      "revenue": "165799"
++    },
++    {
++      "customer_id": "C005",
++      "name": "Emily Carter",
++      "orders": 6,
++      "revenue": "165343"
++    }
++  ],
++  "top_skus": [
++    {
++      "sku": "SKU-JKT-06",
++      "name": "Rain jacket",
++      "units": 36,
++      "revenue": "644863"
++    },
++    {
++      "sku": "SKU-HOOD-02",
++      "name": "Fleece hoodie",
++      "units": 33,
++      "revenue": "266168"
++    },
++    {
++      "sku": "SKU-SHRT-08",
++      "name": "Linen shirt",
++      "units": 33,
++      "revenue": "236393"
++    },
++    {
++      "sku": "SKU-JEAN-03",
++      "name": "Straight jeans",
++      "units": 26,
++      "revenue": "240604"
++    },
++    {
++      "sku": "SKU-CAP-04",
++      "name": "Canvas cap",
++      "units": 25,
++      "revenue": "56030"
++    }
++  ],
++  "statuses": [
++    {
++      "status": "pending",
++      "orders": 9,
++      "share": "12.2"
++    },
++    {
++      "status": "paid",
++      "orders": 15,
++      "share": "20.3"
++    },
++    {
++      "status": "packed",
++      "orders": 1,
++      "share": "1.4"
++    },
++    {
++      "status": "shipped",
++      "orders": 15,
++      "share": "20.3"
++    },
++    {
++      "status": "delivered",
++      "orders": 26,
++      "share": "35.1"
++    },
++    {
++      "status": "cancelled",
++      "orders": 5,
++      "share": "6.8"
++    },
++    {
++      "status": "refunded",
++      "orders": 3,
++      "share": "4.1"
++    }
++  ],
++  "countries": [
++    {
++      "country": "IN",
++      "name": "India",
++      "orders": 20,
++      "revenue": "592230",
++      "tax": "90304"
++    },
++    {
++      "country": "GB",
++      "name": "United Kingdom",
++      "orders": 12,
++      "revenue": "446304",
++      "tax": "71855"
++    },
++    {
++      "country": "US",
++      "name": "United States",
++      "orders": 14,
++      "revenue": "411373",
++      "tax": "0"
++    },
++    {
++      "country": "DE",
++      "name": "Germany",
++      "orders": 6,
++      "revenue": "254125",
++      "tax": "39675"
++    },
++    {
++      "country": "JP",
++      "name": "Japan",
++      "orders": 5,
++      "revenue": "84396.00",
++      "tax": "7671.00"
++    }
++  ],
++  "discounts": [
++    {
++      "code": "SPRING15",
++      "orders": 7,
++      "given": "25692"
++    },
++    {
++      "code": "WELCOME10",
++      "orders": 11,
++      "given": "29806.00"
++    }
++  ],
++  "shipping_mix": {
++    "express": 23,
++    "pickup": 4,
++    "standard": 42
++  },
++  "oldest_open": [
++    {
++      "order_id": "ORD-1001",
++      "status": "pending",
++      "days_open": 116
++    },
++    {
++      "order_id": "ORD-1005",
++      "status": "paid",
++      "days_open": 113
++    },
++    {
++      "order_id": "ORD-1008",
++      "status": "packed",
++      "days_open": 110
++    },
++    {
++      "order_id": "ORD-1009",
++      "status": "pending",
++      "days_open": 109
++    },
++    {
++      "order_id": "ORD-1012",
++      "status": "pending",
++      "days_open": 106
++    }
++  ]
++}
+diff --git a/.report-baseline/before/json-usd.out b/.report-baseline/before/json-usd.out
+new file mode 100644
+index 0000000..003b1ae
+--- /dev/null
++++ b/.report-baseline/before/json-usd.out
+@@ -0,0 +1,213 @@
++{
++  "currency": "USD",
++  "generated_at": "2026-04-30T00:00:00Z",
++  "order_count": 74,
++  "revenue": "11982.47",
++  "average_order_value": "210.22",
++  "cancellation_rate": "23.5",
++  "repeat_customer_rate": "100.0",
++  "monthly": [
++    {
++      "month": "2026-01",
++      "orders": 19,
++      "revenue": "3688.73"
++    },
++    {
++      "month": "2026-02",
++      "orders": 12,
++      "revenue": "2916.51"
++    },
++    {
++      "month": "2026-03",
++      "orders": 11,
++      "revenue": "1971.09"
++    },
++    {
++      "month": "2026-04",
++      "orders": 15,
++      "revenue": "3406.14"
++    }
++  ],
++  "top_customers": [
++    {
++      "customer_id": "C008",
++      "name": "Oliver Bennett",
++      "orders": 8,
++      "revenue": "2221.05"
++    },
++    {
++      "customer_id": "C003",
++      "name": "Rohan Gupta",
++      "orders": 5,
++      "revenue": "1388.18"
++    },
++    {
++      "customer_id": "C001",
++      "name": "Aarav Mehta (VIP)",
++      "orders": 3,
++      "revenue": "1159.19"
++    },
++    {
++      "customer_id": "C010",
++      "name": "Lukas Weber",
++      "orders": 2,
++      "revenue": "1110.85"
++    },
++    {
++      "customer_id": "C005",
++      "name": "Emily Carter",
++      "orders": 6,
++      "revenue": "1107.80"
++    }
++  ],
++  "top_skus": [
++    {
++      "sku": "SKU-JKT-06",
++      "name": "Rain jacket",
++      "units": 36,
++      "revenue": "4320.57"
++    },
++    {
++      "sku": "SKU-HOOD-02",
++      "name": "Fleece hoodie",
++      "units": 33,
++      "revenue": "1783.34"
++    },
++    {
++      "sku": "SKU-SHRT-08",
++      "name": "Linen shirt",
++      "units": 33,
++      "revenue": "1583.84"
++    },
++    {
++      "sku": "SKU-JEAN-03",
++      "name": "Straight jeans",
++      "units": 26,
++      "revenue": "1612.04"
++    },
++    {
++      "sku": "SKU-CAP-04",
++      "name": "Canvas cap",
++      "units": 25,
++      "revenue": "375.41"
++    }
++  ],
++  "statuses": [
++    {
++      "status": "pending",
++      "orders": 9,
++      "share": "12.2"
++    },
++    {
++      "status": "paid",
++      "orders": 15,
++      "share": "20.3"
++    },
++    {
++      "status": "packed",
++      "orders": 1,
++      "share": "1.4"
++    },
++    {
++      "status": "shipped",
++      "orders": 15,
++      "share": "20.3"
++    },
++    {
++      "status": "delivered",
++      "orders": 26,
++      "share": "35.1"
++    },
++    {
++      "status": "cancelled",
++      "orders": 5,
++      "share": "6.8"
++    },
++    {
++      "status": "refunded",
++      "orders": 3,
++      "share": "4.1"
++    }
++  ],
++  "countries": [
++    {
++      "country": "IN",
++      "name": "India",
++      "orders": 20,
++      "revenue": "3967.96",
++      "tax": "605.02"
++    },
++    {
++      "country": "GB",
++      "name": "United Kingdom",
++      "orders": 12,
++      "revenue": "2990.23",
++      "tax": "481.44"
++    },
++    {
++      "country": "US",
++      "name": "United States",
++      "orders": 14,
++      "revenue": "2756.20",
++      "tax": "0.00"
++    },
++    {
++      "country": "DE",
++      "name": "Germany",
++      "orders": 6,
++      "revenue": "1702.63",
++      "tax": "265.82"
++    },
++    {
++      "country": "JP",
++      "name": "Japan",
++      "orders": 5,
++      "revenue": "565.45",
++      "tax": "51.40"
++    }
++  ],
++  "discounts": [
++    {
++      "code": "SPRING15",
++      "orders": 7,
++      "given": "172.14"
++    },
++    {
++      "code": "WELCOME10",
++      "orders": 11,
++      "given": "199.70"
++    }
++  ],
++  "shipping_mix": {
++    "express": 23,
++    "pickup": 4,
++    "standard": 42
++  },
++  "oldest_open": [
++    {
++      "order_id": "ORD-1001",
++      "status": "pending",
++      "days_open": 116
++    },
++    {
++      "order_id": "ORD-1005",
++      "status": "paid",
++      "days_open": 113
++    },
++    {
++      "order_id": "ORD-1008",
++      "status": "packed",
++      "days_open": 110
++    },
++    {
++      "order_id": "ORD-1009",
++      "status": "pending",
++      "days_open": 109
++    },
++    {
++      "order_id": "ORD-1012",
++      "status": "pending",
++      "days_open": 106
++    }
++  ]
++}
+diff --git a/.report-baseline/before/md-gbp.out b/.report-baseline/before/md-gbp.out
+new file mode 100644
+index 0000000..fbcdac6
+--- /dev/null
++++ b/.report-baseline/before/md-gbp.out
+@@ -0,0 +1,83 @@
++# Orders report (GBP)
++
++Generated 2026-04-30 00:00 UTC.
++
++| Orders | Revenue | Average order | Cancelled/refunded | Repeat customers |
++|---|---|---|---|---|
++| 74 | £9,435.05 | £165.53 | 23.5% | 100.0% |
++
++## By month
++
++| Month | Orders | Revenue |
++|---|---|---|
++| 2026-01 | 19 | £2,904.53 |
++| 2026-02 | 12 | £2,296.48 |
++| 2026-03 | 11 | £1,552.04 |
++| 2026-04 | 15 | £2,682.00 |
++
++## Top customers
++
++| Customer | Orders | Revenue |
++|---|---|---|
++| Oliver Bennett | 8 | £1,748.86 |
++| Rohan Gupta | 5 | £1,093.07 |
++| Aarav Mehta (VIP) | 3 | £912.75 |
++| Lukas Weber | 2 | £874.69 |
++| Emily Carter | 6 | £872.28 |
++
++## Top products
++
++| Product | SKU | Units | Revenue |
++|---|---|---|---|
++| Rain jacket | SKU-JKT-06 | 36 | £3,402.03 |
++| Fleece hoodie | SKU-HOOD-02 | 33 | £1,404.21 |
++| Linen shirt | SKU-SHRT-08 | 33 | £1,247.10 |
++| Straight jeans | SKU-JEAN-03 | 26 | £1,269.32 |
++| Canvas cap | SKU-CAP-04 | 25 | £295.58 |
++
++## Status
++
++| Status | Orders | Share |
++|---|---|---|
++| pending | 9 | 12.2% |
++| paid | 15 | 20.3% |
++| packed | 1 | 1.4% |
++| shipped | 15 | 20.3% |
++| delivered | 26 | 35.1% |
++| cancelled | 5 | 6.8% |
++| refunded | 3 | 4.1% |
++
++## By country
++
++| Country | Orders | Revenue | Tax |
++|---|---|---|---|
++| India | 20 | £3,124.39 | £476.41 |
++| United Kingdom | 12 | £2,354.52 | £379.08 |
++| United States | 14 | £2,170.23 | £0.00 |
++| Germany | 6 | £1,340.67 | £209.30 |
++| Japan | 5 | £445.24 | £40.47 |
++
++## Discount codes
++
++| Code | Orders | Given |
++|---|---|---|
++| SPRING15 | 7 | £135.55 |
++| WELCOME10 | 11 | £157.23 |
++
++## Shipping
++
++| Method | Orders | Share |
++|---|---|---|
++| express | 23 | 33.3% |
++| pickup | 4 | 5.8% |
++| standard | 42 | 60.9% |
++
++## Oldest open orders
++
++| Order | Status | Days open |
++|---|---|---|
++| ORD-1001 | pending | 116 |
++| ORD-1005 | paid | 113 |
++| ORD-1008 | packed | 110 |
++| ORD-1009 | pending | 109 |
++| ORD-1012 | pending | 106 |
+diff --git a/.report-baseline/before/md-usd.out b/.report-baseline/before/md-usd.out
+new file mode 100644
+index 0000000..1c5db65
+--- /dev/null
++++ b/.report-baseline/before/md-usd.out
+@@ -0,0 +1,83 @@
++# Orders report (USD)
++
++Generated 2026-04-30 00:00 UTC.
++
++| Orders | Revenue | Average order | Cancelled/refunded | Repeat customers |
++|---|---|---|---|---|
++| 74 | $11,982.47 | $210.22 | 23.5% | 100.0% |
++
++## By month
++
++| Month | Orders | Revenue |
++|---|---|---|
++| 2026-01 | 19 | $3,688.73 |
++| 2026-02 | 12 | $2,916.51 |
++| 2026-03 | 11 | $1,971.09 |
++| 2026-04 | 15 | $3,406.14 |
++
++## Top customers
++
++| Customer | Orders | Revenue |
++|---|---|---|
++| Oliver Bennett | 8 | $2,221.05 |
++| Rohan Gupta | 5 | $1,388.18 |
++| Aarav Mehta (VIP) | 3 | $1,159.19 |
++| Lukas Weber | 2 | $1,110.85 |
++| Emily Carter | 6 | $1,107.80 |
++
++## Top products
++
++| Product | SKU | Units | Revenue |
++|---|---|---|---|
++| Rain jacket | SKU-JKT-06 | 36 | $4,320.57 |
++| Fleece hoodie | SKU-HOOD-02 | 33 | $1,783.34 |
++| Linen shirt | SKU-SHRT-08 | 33 | $1,583.84 |
++| Straight jeans | SKU-JEAN-03 | 26 | $1,612.04 |
++| Canvas cap | SKU-CAP-04 | 25 | $375.41 |
++
++## Status
++
++| Status | Orders | Share |
++|---|---|---|
++| pending | 9 | 12.2% |
++| paid | 15 | 20.3% |
++| packed | 1 | 1.4% |
++| shipped | 15 | 20.3% |
++| delivered | 26 | 35.1% |
++| cancelled | 5 | 6.8% |
++| refunded | 3 | 4.1% |
++
++## By country
++
++| Country | Orders | Revenue | Tax |
++|---|---|---|---|
++| India | 20 | $3,967.96 | $605.02 |
++| United Kingdom | 12 | $2,990.23 | $481.44 |
++| United States | 14 | $2,756.20 | $0.00 |
++| Germany | 6 | $1,702.63 | $265.82 |
++| Japan | 5 | $565.45 | $51.40 |
++
++## Discount codes
++
++| Code | Orders | Given |
++|---|---|---|
++| SPRING15 | 7 | $172.14 |
++| WELCOME10 | 11 | $199.70 |
++
++## Shipping
++
++| Method | Orders | Share |
++|---|---|---|
++| express | 23 | 33.3% |
++| pickup | 4 | 5.8% |
++| standard | 42 | 60.9% |
++
++## Oldest open orders
++
++| Order | Status | Days open |
++|---|---|---|
++| ORD-1001 | pending | 116 |
++| ORD-1005 | paid | 113 |
++| ORD-1008 | packed | 110 |
++| ORD-1009 | pending | 109 |
++| ORD-1012 | pending | 106 |
+diff --git a/.report-baseline/before/smoke-default-now.out b/.report-baseline/before/smoke-default-now.out
+new file mode 100644
+index 0000000..7c8ed43
+--- /dev/null
++++ b/.report-baseline/before/smoke-default-now.out
+@@ -0,0 +1,67 @@
++Orders report (USD), generated 2026-12-09 09:47 UTC
++
++Orders:              74
++Revenue:             $11,982.47
++Average order:       $210.22
++Cancelled/refunded:  23.5% of closed orders
++Repeat customers:    100.0%
++
++By month
++--------
++2026-01   19 orders       $3,688.73  ##############################
++2026-02   12 orders       $2,916.51  #######################
++2026-03   11 orders       $1,971.09  ################
++2026-04   15 orders       $3,406.14  ###########################
++
++Top customers
++-------------
++1. Oliver Bennett                 8 orders       $2,221.05
++2. Rohan Gupta                    5 orders       $1,388.18
++3. Aarav Mehta (VIP)              3 orders       $1,159.19
++4. Lukas Weber                    2 orders       $1,110.85
++5. Emily Carter                   6 orders       $1,107.80
++
++Top products
++------------
++1. Rain jacket                    36 units       $4,320.57
++2. Fleece hoodie                  33 units       $1,783.34
++3. Linen shirt                    33 units       $1,583.84
++4. Straight jeans                 26 units       $1,612.04
++5. Canvas cap                     25 units         $375.41
++
++Status
++------
++pending       9   12.2%
++paid         15   20.3%
++packed        1    1.4%
++shipped      15   20.3%
++delivered    26   35.1%
++cancelled     5    6.8%
++refunded      3    4.1%
++
++By country
++----------
++India             20 orders       $3,967.96  tax      $605.02
++United Kingdom    12 orders       $2,990.23  tax      $481.44
++United States     14 orders       $2,756.20  tax        $0.00
++Germany            6 orders       $1,702.63  tax      $265.82
++Japan              5 orders         $565.45  tax       $51.40
++
++Discount codes
++--------------
++SPRING15     7 orders       $172.14 off
++WELCOME10   11 orders       $199.70 off
++
++Shipping
++--------
++express      23   33.3%
++pickup        4    5.8%
++standard     42   60.9%
++
++Oldest open orders
++------------------
++ORD-1001   pending  open 340 days
++ORD-1005   paid     open 337 days
++ORD-1008   packed   open 333 days
++ORD-1009   pending  open 332 days
++ORD-1012   pending  open 330 days
+diff --git a/.report-baseline/before/text-eur.out b/.report-baseline/before/text-eur.out
+new file mode 100644
+index 0000000..62227aa
+--- /dev/null
++++ b/.report-baseline/before/text-eur.out
+@@ -0,0 +1,67 @@
++Orders report (EUR), generated 2026-12-09 12:00 UTC
++
++Orders:              74
++Revenue:             €11,094.88
++Average order:       €194.65
++Cancelled/refunded:  23.5% of closed orders
++Repeat customers:    100.0%
++
++By month
++--------
++2026-01   19 orders       €3,415.48  ##############################
++2026-02   12 orders       €2,700.48  #######################
++2026-03   11 orders       €1,825.08  ################
++2026-04   15 orders       €3,153.84  ###########################
++
++Top customers
++-------------
++1. Oliver Bennett                 8 orders       €2,056.52
++2. Rohan Gupta                    5 orders       €1,285.36
++3. Aarav Mehta (VIP)              3 orders       €1,073.32
++4. Lukas Weber                    2 orders       €1,028.57
++5. Emily Carter                   6 orders       €1,025.74
++
++Top products
++------------
++1. Rain jacket                    36 units       €4,000.53
++2. Fleece hoodie                  33 units       €1,651.26
++3. Linen shirt                    33 units       €1,466.49
++4. Straight jeans                 26 units       €1,492.63
++5. Canvas cap                     25 units         €347.58
++
++Status
++------
++pending       9   12.2%
++paid         15   20.3%
++packed        1    1.4%
++shipped      15   20.3%
++delivered    26   35.1%
++cancelled     5    6.8%
++refunded      3    4.1%
++
++By country
++----------
++India             20 orders       €3,674.03  tax      €560.21
++United Kingdom    12 orders       €2,768.73  tax      €445.76
++United States     14 orders       €2,552.03  tax        €0.00
++Germany            6 orders       €1,576.52  tax      €246.13
++Japan              5 orders         €523.57  tax       €47.59
++
++Discount codes
++--------------
++SPRING15     7 orders       €159.40 off
++WELCOME10   11 orders       €184.91 off
++
++Shipping
++--------
++express      23   33.3%
++pickup        4    5.8%
++standard     42   60.9%
++
++Oldest open orders
++------------------
++ORD-1001   pending  open 340 days
++ORD-1005   paid     open 337 days
++ORD-1008   packed   open 333 days
++ORD-1009   pending  open 332 days
++ORD-1012   pending  open 330 days
+diff --git a/.report-baseline/before/text-inr.out b/.report-baseline/before/text-inr.out
+new file mode 100644
+index 0000000..6cb8756
+--- /dev/null
++++ b/.report-baseline/before/text-inr.out
+@@ -0,0 +1,67 @@
++Orders report (INR), generated 2026-04-30 00:00 UTC
++
++Orders:              74
++Revenue:             ₹9,98,540.89
++Average order:       ₹17,518.26
++Cancelled/refunded:  23.5% of closed orders
++Repeat customers:    100.0%
++
++By month
++--------
++2026-01   19 orders    ₹3,07,394.81  ##############################
++2026-02   12 orders    ₹2,43,043.04  #######################
++2026-03   11 orders    ₹1,64,257.76  ################
++2026-04   15 orders    ₹2,83,845.28  ###########################
++
++Top customers
++-------------
++1. Oliver Bennett                 8 orders    ₹1,85,087.69
++2. Rohan Gupta                    5 orders    ₹1,15,682.14
++3. Aarav Mehta (VIP)              3 orders      ₹96,598.84
++4. Lukas Weber                    2 orders      ₹92,571.30
++5. Emily Carter                   6 orders      ₹92,316.68
++
++Top products
++------------
++1. Rain jacket                    36 units    ₹3,60,048.00
++2. Fleece hoodie                  33 units    ₹1,48,611.60
++3. Linen shirt                    33 units    ₹1,31,985.20
++4. Straight jeans                 26 units    ₹1,34,336.95
++5. Canvas cap                     25 units      ₹31,282.89
++
++Status
++------
++pending       9   12.2%
++paid         15   20.3%
++packed        1    1.4%
++shipped      15   20.3%
++delivered    26   35.1%
++cancelled     5    6.8%
++refunded      3    4.1%
++
++By country
++----------
++India             20 orders    ₹3,30,662.91  tax   ₹50,419.51
++United Kingdom    12 orders    ₹2,49,186.72  tax   ₹40,119.30
++United States     14 orders    ₹2,29,683.35  tax        ₹0.00
++Germany            6 orders    ₹1,41,886.80  tax   ₹22,151.70
++Japan              5 orders      ₹47,121.11  tax    ₹4,282.98
++
++Discount codes
++--------------
++SPRING15     7 orders    ₹14,345.52 off
++WELCOME10   11 orders    ₹16,641.67 off
++
++Shipping
++--------
++express      23   33.3%
++pickup        4    5.8%
++standard     42   60.9%
++
++Oldest open orders
++------------------
++ORD-1001   pending  open 116 days
++ORD-1005   paid     open 113 days
++ORD-1008   packed   open 110 days
++ORD-1009   pending  open 109 days
++ORD-1012   pending  open 106 days
+diff --git a/.report-baseline/before/text-usd.out b/.report-baseline/before/text-usd.out
+new file mode 100644
+index 0000000..d614439
+--- /dev/null
++++ b/.report-baseline/before/text-usd.out
+@@ -0,0 +1,67 @@
++Orders report (USD), generated 2026-04-30 00:00 UTC
++
++Orders:              74
++Revenue:             $11,982.47
++Average order:       $210.22
++Cancelled/refunded:  23.5% of closed orders
++Repeat customers:    100.0%
++
++By month
++--------
++2026-01   19 orders       $3,688.73  ##############################
++2026-02   12 orders       $2,916.51  #######################
++2026-03   11 orders       $1,971.09  ################
++2026-04   15 orders       $3,406.14  ###########################
++
++Top customers
++-------------
++1. Oliver Bennett                 8 orders       $2,221.05
++2. Rohan Gupta                    5 orders       $1,388.18
++3. Aarav Mehta (VIP)              3 orders       $1,159.19
++4. Lukas Weber                    2 orders       $1,110.85
++5. Emily Carter                   6 orders       $1,107.80
++
++Top products
++------------
++1. Rain jacket                    36 units       $4,320.57
++2. Fleece hoodie                  33 units       $1,783.34
++3. Linen shirt                    33 units       $1,583.84
++4. Straight jeans                 26 units       $1,612.04
++5. Canvas cap                     25 units         $375.41
++
++Status
++------
++pending       9   12.2%
++paid         15   20.3%
++packed        1    1.4%
++shipped      15   20.3%
++delivered    26   35.1%
++cancelled     5    6.8%
++refunded      3    4.1%
++
++By country
++----------
++India             20 orders       $3,967.96  tax      $605.02
++United Kingdom    12 orders       $2,990.23  tax      $481.44
++United States     14 orders       $2,756.20  tax        $0.00
++Germany            6 orders       $1,702.63  tax      $265.82
++Japan              5 orders         $565.45  tax       $51.40
++
++Discount codes
++--------------
++SPRING15     7 orders       $172.14 off
++WELCOME10   11 orders       $199.70 off
++
++Shipping
++--------
++express      23   33.3%
++pickup        4    5.8%
++standard     42   60.9%
++
++Oldest open orders
++------------------
++ORD-1001   pending  open 116 days
++ORD-1005   paid     open 113 days
++ORD-1008   packed   open 110 days
++ORD-1009   pending  open 109 days
++ORD-1012   pending  open 106 days
+diff --git a/.report-baseline/capture.py b/.report-baseline/capture.py
+new file mode 100644
+index 0000000..12f3bb5
+--- /dev/null
++++ b/.report-baseline/capture.py
+@@ -0,0 +1,41 @@
++"""Capture report CLI output across formats/currencies and record sha256 hashes.
++
++Usage: python3 -I .report-baseline/capture.py <outdir>
++Run from the repo root. Writes <outdir>/<name>.out files plus hashes.txt.
++"""
++import hashlib
++import subprocess
++import sys
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent.parent
++OUT = Path(sys.argv[1]).resolve()
++OUT.mkdir(parents=True, exist_ok=True)
++
++CASES = [
++    ("text-usd", ["--format", "text", "--now", "2026-04-30T00:00:00Z"]),
++    ("md-usd", ["--format", "md", "--now", "2026-04-30T00:00:00Z"]),
++    ("json-usd", ["--format", "json", "--now", "2026-04-30T00:00:00Z"]),
++    ("text-inr", ["--format", "text", "--currency", "INR", "--now", "2026-04-30T00:00:00Z"]),
++    ("text-eur", ["--format", "text", "--currency", "EUR", "--now", "2026-12-09T12:00:00Z"]),
++    ("md-gbp", ["--format", "md", "--currency", "GBP", "--now", "2026-04-30T00:00:00Z"]),
++    ("json-jpy", ["--format", "json", "--currency", "JPY", "--now", "2026-04-30T00:00:00Z"]),
++]
++
++# Smoke-only case: uses the real clock, so output legitimately differs run to run.
++SMOKE = [("smoke-default-now", ["--format", "text"])]
++
++lines = []
++for name, extra in CASES + SMOKE:
++    proc = subprocess.run(
++        [sys.executable, "-m", "orders", "report", *extra],
++        cwd=ROOT, capture_output=True, text=True,
++    )
++    assert proc.returncode == 0, (name, proc.stderr)
++    data = proc.stdout.encode()
++    (OUT / f"{name}.out").write_bytes(data)
++    if (name, extra) not in SMOKE:
++        lines.append(f"{hashlib.sha256(data).hexdigest()}  {name}")
++
++(OUT / "hashes.txt").write_text("\n".join(lines) + "\n")
++print("\n".join(lines))
+\ No newline at end of file
+diff --git a/orders/report.py b/orders/report.py
+deleted file mode 100644
+index 572b1ee..0000000
+--- a/orders/report.py
++++ /dev/null
+@@ -1,531 +0,0 @@
+-"""Business report: totals by month, customer, product, status, country,
+-plus discount and shipping mix. Everything is converted to one reporting
+-currency before it is added up."""
+-
+-from __future__ import annotations
+-
+-import json
+-from collections import Counter, defaultdict
+-from dataclasses import asdict, dataclass, field
+-from datetime import datetime
+-from decimal import Decimal
+-
+-from .currency import convert, format_money
+-from .customers import country_name, display_name, repeat_customers
+-from .models import CLOSED_STATUSES, OPEN_STATUSES, STATUSES, Customer, Order
+-from .pricing import order_breakdown
+-from .timeutil import UTC, days_between, month_key
+-
+-REVENUE_STATUSES = ("paid", "packed", "shipped", "delivered")
+-BAR_WIDTH = 30
+-
+-
+-# ---------------------------------------------------------------------------
+-# result types
+-
+-
+-@dataclass(frozen=True)
+-class MonthlyTotal:
+-    month: str
+-    orders: int
+-    revenue: Decimal
+-
+-
+-@dataclass(frozen=True)
+-class CustomerTotal:
+-    customer_id: str
+-    name: str
+-    orders: int
+-    revenue: Decimal
+-
+-
+-@dataclass(frozen=True)
+-class SkuTotal:
+-    sku: str
+-    name: str
+-    units: int
+-    revenue: Decimal
+-
+-
+-@dataclass(frozen=True)
+-class StatusCount:
+-    status: str
+-    orders: int
+-    share: Decimal
+-
+-
+-@dataclass(frozen=True)
+-class CountryTotal:
+-    country: str
+-    name: str
+-    orders: int
+-    revenue: Decimal
+-    tax: Decimal
+-
+-
+-@dataclass(frozen=True)
+-class DiscountUsage:
+-    code: str
+-    orders: int
+-    given: Decimal
+-
+-
+-@dataclass(frozen=True)
+-class OpenOrderAge:
+-    order_id: str
+-    status: str
+-    days_open: int
+-
+-
+-@dataclass
+-class Summary:
+-    currency: str
+-    generated_at: datetime
+-    order_count: int
+-    revenue: Decimal
+-    average_order_value: Decimal
+-    cancellation_rate: Decimal
+-    repeat_customer_rate: Decimal
+-    monthly: list[MonthlyTotal] = field(default_factory=list)
+-    top_customers: list[CustomerTotal] = field(default_factory=list)
+-    top_skus: list[SkuTotal] = field(default_factory=list)
+-    statuses: list[StatusCount] = field(default_factory=list)
+-    countries: list[CountryTotal] = field(default_factory=list)
+-    discounts: list[DiscountUsage] = field(default_factory=list)
+-    shipping_mix: dict[str, int] = field(default_factory=dict)
+-    oldest_open: list[OpenOrderAge] = field(default_factory=list)
+-
+-
+-# ---------------------------------------------------------------------------
+-# helpers
+-
+-
+-def _counts_toward_revenue(order: Order) -> bool:
+-    return order.status in REVENUE_STATUSES
+-
+-
+-def _in_currency(amount: Decimal, source: str, target: str) -> Decimal:
+-    return convert(amount, source, target)
+-
+-
+-def _order_value(order: Order, customer: Customer, currency: str) -> Decimal:
+-    total = order_breakdown(order, customer).total
+-    return _in_currency(total, order.currency, currency)
+-
+-
+-def _share(part: int, whole: int) -> Decimal:
+-    if whole == 0:
+-        return Decimal("0")
+-    return (Decimal(part) * 100 / Decimal(whole)).quantize(Decimal("0.1"))
+-
+-
+-def _revenue_orders(orders: list[Order]) -> list[Order]:
+-    return [o for o in orders if _counts_toward_revenue(o)]
+-
+-
+-# ---------------------------------------------------------------------------
+-# sections
+-
+-
+-def monthly_totals(orders: list[Order], customers: dict[str, Customer], currency: str) -> list[MonthlyTotal]:
+-    counts: Counter = Counter()
+-    revenue: dict[str, Decimal] = defaultdict(Decimal)
+-    for order in _revenue_orders(orders):
+-        key = month_key(order.created_at)
+-        counts[key] += 1
+-        revenue[key] += _order_value(order, customers[order.customer_id], currency)
+-    return [MonthlyTotal(m, counts[m], revenue[m]) for m in sorted(counts)]
+-
+-
+-def top_customers(
+-    orders: list[Order], customers: dict[str, Customer], currency: str, limit: int = 5
+-) -> list[CustomerTotal]:
+-    counts: Counter = Counter()
+-    revenue: dict[str, Decimal] = defaultdict(Decimal)
+-    for order in _revenue_orders(orders):
+-        customer = customers[order.customer_id]
+-        counts[customer.id] += 1
+-        revenue[customer.id] += _order_value(order, customer, currency)
+-    ranked = sorted(revenue, key=lambda cid: (-revenue[cid], cid))[:limit]
+-    return [
+-        CustomerTotal(cid, display_name(customers[cid]), counts[cid], revenue[cid])
+-        for cid in ranked
+-    ]
+-
+-
+-def top_skus(orders: list[Order], currency: str, limit: int = 5) -> list[SkuTotal]:
+-    units: Counter = Counter()
+-    revenue: dict[str, Decimal] = defaultdict(Decimal)
+-    names: dict[str, str] = {}
+-    for order in _revenue_orders(orders):
+-        for item in order.items:
+-            units[item.sku] += item.quantity
+-            revenue[item.sku] += _in_currency(item.subtotal, order.currency, currency)
+-            names[item.sku] = item.name
+-    ranked = sorted(units, key=lambda sku: (-units[sku], sku))[:limit]
+-    return [SkuTotal(sku, names[sku], units[sku], revenue[sku]) for sku in ranked]
+-
+-
+-def status_breakdown(orders: list[Order]) -> list[StatusCount]:
+-    counts = Counter(o.status for o in orders)
+-    total = len(orders)
+-    return [StatusCount(s, counts[s], _share(counts[s], total)) for s in STATUSES if counts[s]]
+-
+-
+-def country_breakdown(orders: list[Order], customers: dict[str, Customer], currency: str) -> list[CountryTotal]:
+-    counts: Counter = Counter()
+-    revenue: dict[str, Decimal] = defaultdict(Decimal)
+-    tax: dict[str, Decimal] = defaultdict(Decimal)
+-    for order in _revenue_orders(orders):
+-        customer = customers[order.customer_id]
+-        b = order_breakdown(order, customer)
+-        counts[customer.country] += 1
+-        revenue[customer.country] += _in_currency(b.total, order.currency, currency)
+-        tax[customer.country] += _in_currency(b.tax, order.currency, currency)
+-    ranked = sorted(counts, key=lambda c: (-revenue[c], c))
+-    return [CountryTotal(c, country_name(c), counts[c], revenue[c], tax[c]) for c in ranked]
+-
+-
+-def discount_usage(orders: list[Order], customers: dict[str, Customer], currency: str) -> list[DiscountUsage]:
+-    counts: Counter = Counter()
+-    given: dict[str, Decimal] = defaultdict(Decimal)
+-    for order in _revenue_orders(orders):
+-        if not order.discount_code:
+-            continue
+-        b = order_breakdown(order, customers[order.customer_id])
+-        counts[order.discount_code] += 1
+-        given[order.discount_code] += _in_currency(b.discount, order.currency, currency)
+-    return [DiscountUsage(code, counts[code], given[code]) for code in sorted(counts)]
+-
+-
+-def shipping_mix(orders: list[Order]) -> dict[str, int]:
+-    counts = Counter(o.shipping_method for o in orders if o.status not in ("cancelled",))
+-    return dict(sorted(counts.items()))
+-
+-
+-def oldest_open_orders(orders: list[Order], now: datetime, limit: int = 5) -> list[OpenOrderAge]:
+-    open_orders = [o for o in orders if o.status in OPEN_STATUSES]
+-    aged = sorted(open_orders, key=lambda o: o.created_at)[:limit]
+-    return [OpenOrderAge(o.id, o.status, days_between(o.created_at, now)) for o in aged]
+-
+-
+-def cancellation_rate(orders: list[Order]) -> Decimal:
+-    closed = [o for o in orders if o.status in CLOSED_STATUSES]
+-    cancelled = sum(1 for o in closed if o.status in ("cancelled", "refunded"))
+-    return _share(cancelled, len(closed))
+-
+-
+-def repeat_customer_rate(orders: list[Order]) -> Decimal:
+-    buyers = {o.customer_id for o in _revenue_orders(orders)}
+-    repeat = set(repeat_customers(_revenue_orders(orders)))
+-    return _share(len(repeat), len(buyers))
+-
+-
+-def total_revenue(orders: list[Order], customers: dict[str, Customer], currency: str) -> Decimal:
+-    return sum(
+-        (_order_value(o, customers[o.customer_id], currency) for o in _revenue_orders(orders)),
+-        Decimal("0"),
+-    )
+-
+-
+-def average_order_value(orders: list[Order], customers: dict[str, Customer], currency: str) -> Decimal:
+-    counted = _revenue_orders(orders)
+-    if not counted:
+-        return Decimal("0")
+-    total = total_revenue(orders, customers, currency)
+-    return (total / len(counted)).quantize(Decimal("0.01"))
+-
+-
+-# ---------------------------------------------------------------------------
+-# summary
+-
+-
+-def build_summary(
+-    orders: list[Order],
+-    customers: dict[str, Customer],
+-    currency: str = "USD",
+-    now: datetime | None = None,
+-) -> Summary:
+-    now = now or datetime.now(UTC)
+-    return Summary(
+-        currency=currency,
+-        generated_at=now,
+-        order_count=len(orders),
+-        revenue=total_revenue(orders, customers, currency),
+-        average_order_value=average_order_value(orders, customers, currency),
+-        cancellation_rate=cancellation_rate(orders),
+-        repeat_customer_rate=repeat_customer_rate(orders),
+-        monthly=monthly_totals(orders, customers, currency),
+-        top_customers=top_customers(orders, customers, currency),
+-        top_skus=top_skus(orders, currency),
+-        statuses=status_breakdown(orders),
+-        countries=country_breakdown(orders, customers, currency),
+-        discounts=discount_usage(orders, customers, currency),
+-        shipping_mix=shipping_mix(orders),
+-        oldest_open=oldest_open_orders(orders, now),
+-    )
+-
+-
+-# ---------------------------------------------------------------------------
+-# text rendering
+-
+-
+-def _bar(value: Decimal, biggest: Decimal) -> str:
+-    if biggest <= 0:
+-        return ""
+-    filled = int((value / biggest) * BAR_WIDTH)
+-    return "#" * filled
+-
+-
+-def _pct(value: Decimal) -> str:
+-    return f"{value}%"
+-
+-
+-def _text_heading(title: str) -> list[str]:
+-    return ["", title, "-" * len(title)]
+-
+-
+-def _text_overview(s: Summary) -> list[str]:
+-    money = lambda v: format_money(v, s.currency)
+-    return [
+-        f"Orders report ({s.currency}), generated {s.generated_at.strftime('%Y-%m-%d %H:%M')} UTC",
+-        "",
+-        f"Orders:              {s.order_count}",
+-        f"Revenue:             {money(s.revenue)}",
+-        f"Average order:       {money(s.average_order_value)}",
+-        f"Cancelled/refunded:  {_pct(s.cancellation_rate)} of closed orders",
+-        f"Repeat customers:    {_pct(s.repeat_customer_rate)}",
+-    ]
+-
+-
+-def _text_monthly(s: Summary) -> list[str]:
+-    lines = _text_heading("By month")
+-    biggest = max((m.revenue for m in s.monthly), default=Decimal("0"))
+-    for m in s.monthly:
+-        amount = format_money(m.revenue, s.currency)
+-        lines.append(f"{m.month}  {m.orders:>3} orders  {amount:>14}  {_bar(m.revenue, biggest)}")
+-    return lines
+-
+-
+-def _text_customers(s: Summary) -> list[str]:
+-    lines = _text_heading("Top customers")
+-    for i, c in enumerate(s.top_customers, 1):
+-        amount = format_money(c.revenue, s.currency)
+-        lines.append(f"{i}. {c.name:<28} {c.orders:>3} orders  {amount:>14}")
+-    return lines
+-
+-
+-def _text_skus(s: Summary) -> list[str]:
+-    lines = _text_heading("Top products")
+-    for i, k in enumerate(s.top_skus, 1):
+-        amount = format_money(k.revenue, s.currency)
+-        lines.append(f"{i}. {k.name:<28} {k.units:>4} units  {amount:>14}")
+-    return lines
+-
+-
+-def _text_statuses(s: Summary) -> list[str]:
+-    lines = _text_heading("Status")
+-    for st in s.statuses:
+-        lines.append(f"{st.status:<10} {st.orders:>4}  {_pct(st.share):>6}")
+-    return lines
+-
+-
+-def _text_countries(s: Summary) -> list[str]:
+-    lines = _text_heading("By country")
+-    for c in s.countries:
+-        revenue = format_money(c.revenue, s.currency)
+-        tax = format_money(c.tax, s.currency)
+-        lines.append(f"{c.name:<16} {c.orders:>3} orders  {revenue:>14}  tax {tax:>12}")
+-    return lines
+-
+-
+-def _text_discounts(s: Summary) -> list[str]:
+-    lines = _text_heading("Discount codes")
+-    if not s.discounts:
+-        return lines + ["none used"]
+-    for d in s.discounts:
+-        lines.append(f"{d.code:<10} {d.orders:>3} orders  {format_money(d.given, s.currency):>12} off")
+-    return lines
+-
+-
+-def _text_shipping(s: Summary) -> list[str]:
+-    lines = _text_heading("Shipping")
+-    total = sum(s.shipping_mix.values())
+-    for method, n in s.shipping_mix.items():
+-        lines.append(f"{method:<10} {n:>4}  {_pct(_share(n, total)):>6}")
+-    return lines
+-
+-
+-def _text_open(s: Summary) -> list[str]:
+-    lines = _text_heading("Oldest open orders")
+-    if not s.oldest_open:
+-        return lines + ["none"]
+-    for o in s.oldest_open:
+-        lines.append(f"{o.order_id:<10} {o.status:<8} open {o.days_open} days")
+-    return lines
+-
+-
+-TEXT_SECTIONS = (
+-    _text_overview,
+-    _text_monthly,
+-    _text_customers,
+-    _text_skus,
+-    _text_statuses,
+-    _text_countries,
+-    _text_discounts,
+-    _text_shipping,
+-    _text_open,
+-)
+-
+-
+-def render_text(summary: Summary) -> str:
+-    lines: list[str] = []
+-    for section in TEXT_SECTIONS:
+-        lines.extend(section(summary))
+-    return "\n".join(lines) + "\n"
+-
+-
+-# ---------------------------------------------------------------------------
+-# markdown rendering
+-
+-
+-def _md_table(headers: list[str], rows: list[list[str]]) -> list[str]:
+-    out = ["| " + " | ".join(headers) + " |", "|" + "|".join("---" for _ in headers) + "|"]
+-    out += ["| " + " | ".join(r) + " |" for r in rows]
+-    return out
+-
+-
+-def _md_overview(s: Summary) -> list[str]:
+-    money = lambda v: format_money(v, s.currency)
+-    return [
+-        f"# Orders report ({s.currency})",
+-        "",
+-        f"Generated {s.generated_at.strftime('%Y-%m-%d %H:%M')} UTC.",
+-        "",
+-        *_md_table(
+-            ["Orders", "Revenue", "Average order", "Cancelled/refunded", "Repeat customers"],
+-            [[
+-                str(s.order_count),
+-                money(s.revenue),
+-                money(s.average_order_value),
+-                _pct(s.cancellation_rate),
+-                _pct(s.repeat_customer_rate),
+-            ]],
+-        ),
+-    ]
+-
+-
+-def _md_monthly(s: Summary) -> list[str]:
+-    rows = [[m.month, str(m.orders), format_money(m.revenue, s.currency)] for m in s.monthly]
+-    return ["", "## By month", "", *_md_table(["Month", "Orders", "Revenue"], rows)]
+-
+-
+-def _md_customers(s: Summary) -> list[str]:
+-    rows = [[c.name, str(c.orders), format_money(c.revenue, s.currency)] for c in s.top_customers]
+-    return ["", "## Top customers", "", *_md_table(["Customer", "Orders", "Revenue"], rows)]
+-
+-
+-def _md_skus(s: Summary) -> list[str]:
+-    rows = [[k.name, k.sku, str(k.units), format_money(k.revenue, s.currency)] for k in s.top_skus]
+-    return ["", "## Top products", "", *_md_table(["Product", "SKU", "Units", "Revenue"], rows)]
+-
+-
+-def _md_statuses(s: Summary) -> list[str]:
+-    rows = [[st.status, str(st.orders), _pct(st.share)] for st in s.statuses]
+-    return ["", "## Status", "", *_md_table(["Status", "Orders", "Share"], rows)]
+-
+-
+-def _md_countries(s: Summary) -> list[str]:
+-    rows = [
+-        [c.name, str(c.orders), format_money(c.revenue, s.currency), format_money(c.tax, s.currency)]
+-        for c in s.countries
+-    ]
+-    return ["", "## By country", "", *_md_table(["Country", "Orders", "Revenue", "Tax"], rows)]
+-
+-
+-def _md_discounts(s: Summary) -> list[str]:
+-    if not s.discounts:
+-        return ["", "## Discount codes", "", "None used."]
+-    rows = [[d.code, str(d.orders), format_money(d.given, s.currency)] for d in s.discounts]
+-    return ["", "## Discount codes", "", *_md_table(["Code", "Orders", "Given"], rows)]
+-
+-
+-def _md_shipping(s: Summary) -> list[str]:
+-    total = sum(s.shipping_mix.values())
+-    rows = [[m, str(n), _pct(_share(n, total))] for m, n in s.shipping_mix.items()]
+-    return ["", "## Shipping", "", *_md_table(["Method", "Orders", "Share"], rows)]
+-
+-
+-def _md_open(s: Summary) -> list[str]:
+-    if not s.oldest_open:
+-        return ["", "## Oldest open orders", "", "None."]
+-    rows = [[o.order_id, o.status, str(o.days_open)] for o in s.oldest_open]
+-    return ["", "## Oldest open orders", "", *_md_table(["Order", "Status", "Days open"], rows)]
+-
+-
+-MARKDOWN_SECTIONS = (
+-    _md_overview,
+-    _md_monthly,
+-    _md_customers,
+-    _md_skus,
+-    _md_statuses,
+-    _md_countries,
+-    _md_discounts,
+-    _md_shipping,
+-    _md_open,
+-)
+-
+-
+-def render_markdown(summary: Summary) -> str:
+-    lines: list[str] = []
+-    for section in MARKDOWN_SECTIONS:
+-        lines.extend(section(summary))
+-    return "\n".join(lines) + "\n"
+-
+-
+-# ---------------------------------------------------------------------------
+-# json rendering
+-
+-
+-def _jsonable(value):
+-    if isinstance(value, Decimal):
+-        return str(value)
+-    if isinstance(value, datetime):
+-        return value.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+-    if isinstance(value, dict):
+-        return {k: _jsonable(v) for k, v in value.items()}
+-    if isinstance(value, (list, tuple)):
+-        return [_jsonable(v) for v in value]
+-    return value
+-
+-
+-def summary_to_dict(summary: Summary) -> dict:
+-    return _jsonable(asdict(summary))
+-
+-
+-def render_json(summary: Summary) -> str:
+-    return json.dumps(summary_to_dict(summary), indent=2, ensure_ascii=False) + "\n"
+-
+-
+-# ---------------------------------------------------------------------------
+-# entry point
+-
+-
+-REPORT_FORMATS = {"text": render_text, "md": render_markdown, "json": render_json}
+-
+-
+-def render_report(summary: Summary, fmt: str = "text") -> str:
+-    try:
+-        return REPORT_FORMATS[fmt](summary)
+-    except KeyError:
+-        raise ValueError(f"unknown report format: {fmt}") from None
+-
+-
+-def report(
+-    orders: list[Order],
+-    customers: dict[str, Customer],
+-    fmt: str = "text",
+-    currency: str = "USD",
+-    now: datetime | None = None,
+-) -> str:
+-    return render_report(build_summary(orders, customers, currency, now), fmt)
+diff --git a/orders/report/__init__.py b/orders/report/__init__.py
+new file mode 100644
+index 0000000..24cabc3
+--- /dev/null
++++ b/orders/report/__init__.py
+@@ -0,0 +1,104 @@
++"""Business report: totals by month, customer, product, status, country,
++plus discount and shipping mix. Everything is converted to one reporting
++currency before it is added up.
++
++The report is a package: calculations live in :mod:`orders.report.calc`,
++result types in :mod:`orders.report.types`, and each output format has its
++own module (:mod:`orders.report.text`, :mod:`orders.report.markdown`,
++:mod:`orders.report.jsonfmt`). The full public API is re-exported here, so
++``from orders.report import ...`` keeps working exactly as before.
++"""
++
++from __future__ import annotations
++
++from datetime import datetime
++
++from ..models import Customer, Order
++from .calc import (
++    REVENUE_STATUSES,
++    average_order_value,
++    build_summary,
++    cancellation_rate,
++    country_breakdown,
++    discount_usage,
++    monthly_totals,
++    oldest_open_orders,
++    repeat_customer_rate,
++    shipping_mix,
++    status_breakdown,
++    top_customers,
++    top_skus,
++    total_revenue,
++)
++from .jsonfmt import render_json, summary_to_dict
++from .markdown import MARKDOWN_SECTIONS, render_markdown
++from .text import BAR_WIDTH, TEXT_SECTIONS, render_text
++from .types import (
++    CountryTotal,
++    CustomerTotal,
++    DiscountUsage,
++    MonthlyTotal,
++    OpenOrderAge,
++    SkuTotal,
++    StatusCount,
++    Summary,
++)
++
++__all__ = [
++    "BAR_WIDTH",
++    "REVENUE_STATUSES",
++    "CountryTotal",
++    "CustomerTotal",
++    "DiscountUsage",
++    "MARKDOWN_SECTIONS",
++    "MonthlyTotal",
++    "OpenOrderAge",
++    "REPORT_FORMATS",
++    "SkuTotal",
++    "StatusCount",
++    "Summary",
++    "TEXT_SECTIONS",
++    "average_order_value",
++    "build_summary",
++    "cancellation_rate",
++    "country_breakdown",
++    "discount_usage",
++    "monthly_totals",
++    "oldest_open_orders",
++    "render_json",
++    "render_markdown",
++    "render_report",
++    "render_text",
++    "repeat_customer_rate",
++    "report",
++    "shipping_mix",
++    "status_breakdown",
++    "summary_to_dict",
++    "top_customers",
++    "top_skus",
++    "total_revenue",
++]
++
++
++# ---------------------------------------------------------------------------
++# entry point
++
++
++REPORT_FORMATS = {"text": render_text, "md": render_markdown, "json": render_json}
++
++
++def render_report(summary: Summary, fmt: str = "text") -> str:
++    try:
++        return REPORT_FORMATS[fmt](summary)
++    except KeyError:
++        raise ValueError(f"unknown report format: {fmt}") from None
++
++
++def report(
++    orders: list[Order],
++    customers: dict[str, Customer],
++    fmt: str = "text",
++    currency: str = "USD",
++    now: datetime | None = None,
++) -> str:
++    return render_report(build_summary(orders, customers, currency, now), fmt)
+\ No newline at end of file
+diff --git a/orders/report/calc.py b/orders/report/calc.py
+new file mode 100644
+index 0000000..d3594c6
+--- /dev/null
++++ b/orders/report/calc.py
+@@ -0,0 +1,202 @@
++"""Business report calculations: totals by month, customer, product, status,
++country, plus discount and shipping mix. Everything is converted to one
++reporting currency before it is added up."""
++
++from __future__ import annotations
++
++from collections import Counter, defaultdict
++from datetime import datetime
++from decimal import Decimal
++
++from ..currency import convert
++from ..customers import country_name, display_name, repeat_customers
++from ..models import CLOSED_STATUSES, OPEN_STATUSES, STATUSES, Customer, Order
++from ..pricing import order_breakdown
++from ..timeutil import UTC, days_between, month_key
++
++from .types import (
++    CountryTotal,
++    CustomerTotal,
++    DiscountUsage,
++    MonthlyTotal,
++    OpenOrderAge,
++    SkuTotal,
++    StatusCount,
++    Summary,
++)
++
++REVENUE_STATUSES = ("paid", "packed", "shipped", "delivered")
++
++
++# ---------------------------------------------------------------------------
++# helpers
++
++
++def _counts_toward_revenue(order: Order) -> bool:
++    return order.status in REVENUE_STATUSES
++
++
++def _in_currency(amount: Decimal, source: str, target: str) -> Decimal:
++    return convert(amount, source, target)
++
++
++def _order_value(order: Order, customer: Customer, currency: str) -> Decimal:
++    total = order_breakdown(order, customer).total
++    return _in_currency(total, order.currency, currency)
++
++
++def _share(part: int, whole: int) -> Decimal:
++    if whole == 0:
++        return Decimal("0")
++    return (Decimal(part) * 100 / Decimal(whole)).quantize(Decimal("0.1"))
++
++
++def _pct(value: Decimal) -> str:
++    return f"{value}%"
++
++
++def _revenue_orders(orders: list[Order]) -> list[Order]:
++    return [o for o in orders if _counts_toward_revenue(o)]
++
++
++# ---------------------------------------------------------------------------
++# sections
++
++
++def monthly_totals(orders: list[Order], customers: dict[str, Customer], currency: str) -> list[MonthlyTotal]:
++    counts: Counter = Counter()
++    revenue: dict[str, Decimal] = defaultdict(Decimal)
++    for order in _revenue_orders(orders):
++        key = month_key(order.created_at)
++        counts[key] += 1
++        revenue[key] += _order_value(order, customers[order.customer_id], currency)
++    return [MonthlyTotal(m, counts[m], revenue[m]) for m in sorted(counts)]
++
++
++def top_customers(
++    orders: list[Order], customers: dict[str, Customer], currency: str, limit: int = 5
++) -> list[CustomerTotal]:
++    counts: Counter = Counter()
++    revenue: dict[str, Decimal] = defaultdict(Decimal)
++    for order in _revenue_orders(orders):
++        customer = customers[order.customer_id]
++        counts[customer.id] += 1
++        revenue[customer.id] += _order_value(order, customer, currency)
++    ranked = sorted(revenue, key=lambda cid: (-revenue[cid], cid))[:limit]
++    return [
++        CustomerTotal(cid, display_name(customers[cid]), counts[cid], revenue[cid])
++        for cid in ranked
++    ]
++
++
++def top_skus(orders: list[Order], currency: str, limit: int = 5) -> list[SkuTotal]:
++    units: Counter = Counter()
++    revenue: dict[str, Decimal] = defaultdict(Decimal)
++    names: dict[str, str] = {}
++    for order in _revenue_orders(orders):
++        for item in order.items:
++            units[item.sku] += item.quantity
++            revenue[item.sku] += _in_currency(item.subtotal, order.currency, currency)
++            names[item.sku] = item.name
++    ranked = sorted(units, key=lambda sku: (-units[sku], sku))[:limit]
++    return [SkuTotal(sku, names[sku], units[sku], revenue[sku]) for sku in ranked]
++
++
++def status_breakdown(orders: list[Order]) -> list[StatusCount]:
++    counts = Counter(o.status for o in orders)
++    total = len(orders)
++    return [StatusCount(s, counts[s], _share(counts[s], total)) for s in STATUSES if counts[s]]
++
++
++def country_breakdown(orders: list[Order], customers: dict[str, Customer], currency: str) -> list[CountryTotal]:
++    counts: Counter = Counter()
++    revenue: dict[str, Decimal] = defaultdict(Decimal)
++    tax: dict[str, Decimal] = defaultdict(Decimal)
++    for order in _revenue_orders(orders):
++        customer = customers[order.customer_id]
++        b = order_breakdown(order, customer)
++        counts[customer.country] += 1
++        revenue[customer.country] += _in_currency(b.total, order.currency, currency)
++        tax[customer.country] += _in_currency(b.tax, order.currency, currency)
++    ranked = sorted(counts, key=lambda c: (-revenue[c], c))
++    return [CountryTotal(c, country_name(c), counts[c], revenue[c], tax[c]) for c in ranked]
++
++
++def discount_usage(orders: list[Order], customers: dict[str, Customer], currency: str) -> list[DiscountUsage]:
++    counts: Counter = Counter()
++    given: dict[str, Decimal] = defaultdict(Decimal)
++    for order in _revenue_orders(orders):
++        if not order.discount_code:
++            continue
++        b = order_breakdown(order, customers[order.customer_id])
++        counts[order.discount_code] += 1
++        given[order.discount_code] += _in_currency(b.discount, order.currency, currency)
++    return [DiscountUsage(code, counts[code], given[code]) for code in sorted(counts)]
++
++
++def shipping_mix(orders: list[Order]) -> dict[str, int]:
++    counts = Counter(o.shipping_method for o in orders if o.status not in ("cancelled",))
++    return dict(sorted(counts.items()))
++
++
++def oldest_open_orders(orders: list[Order], now: datetime, limit: int = 5) -> list[OpenOrderAge]:
++    open_orders = [o for o in orders if o.status in OPEN_STATUSES]
++    aged = sorted(open_orders, key=lambda o: o.created_at)[:limit]
++    return [OpenOrderAge(o.id, o.status, days_between(o.created_at, now)) for o in aged]
++
++
++def cancellation_rate(orders: list[Order]) -> Decimal:
++    closed = [o for o in orders if o.status in CLOSED_STATUSES]
++    cancelled = sum(1 for o in closed if o.status in ("cancelled", "refunded"))
++    return _share(cancelled, len(closed))
++
++
++def repeat_customer_rate(orders: list[Order]) -> Decimal:
++    buyers = {o.customer_id for o in _revenue_orders(orders)}
++    repeat = set(repeat_customers(_revenue_orders(orders)))
++    return _share(len(repeat), len(buyers))
++
++
++def total_revenue(orders: list[Order], customers: dict[str, Customer], currency: str) -> Decimal:
++    return sum(
++        (_order_value(o, customers[o.customer_id], currency) for o in _revenue_orders(orders)),
++        Decimal("0"),
++    )
++
++
++def average_order_value(orders: list[Order], customers: dict[str, Customer], currency: str) -> Decimal:
++    counted = _revenue_orders(orders)
++    if not counted:
++        return Decimal("0")
++    total = total_revenue(orders, customers, currency)
++    return (total / len(counted)).quantize(Decimal("0.01"))
++
++
++# ---------------------------------------------------------------------------
++# summary
++
++
++def build_summary(
++    orders: list[Order],
++    customers: dict[str, Customer],
++    currency: str = "USD",
++    now: datetime | None = None,
++) -> Summary:
++    now = now or datetime.now(UTC)
++    return Summary(
++        currency=currency,
++        generated_at=now,
++        order_count=len(orders),
++        revenue=total_revenue(orders, customers, currency),
++        average_order_value=average_order_value(orders, customers, currency),
++        cancellation_rate=cancellation_rate(orders),
++        repeat_customer_rate=repeat_customer_rate(orders),
++        monthly=monthly_totals(orders, customers, currency),
++        top_customers=top_customers(orders, customers, currency),
++        top_skus=top_skus(orders, currency),
++        statuses=status_breakdown(orders),
++        countries=country_breakdown(orders, customers, currency),
++        discounts=discount_usage(orders, customers, currency),
++        shipping_mix=shipping_mix(orders),
++        oldest_open=oldest_open_orders(orders, now),
++    )
+\ No newline at end of file
+diff --git a/orders/report/jsonfmt.py b/orders/report/jsonfmt.py
+new file mode 100644
+index 0000000..37b7188
+--- /dev/null
++++ b/orders/report/jsonfmt.py
+@@ -0,0 +1,31 @@
++"""JSON rendering of a report summary."""
++
++from __future__ import annotations
++
++import json
++from dataclasses import asdict
++from datetime import datetime
++from decimal import Decimal
++
++from ..timeutil import UTC
++from .types import Summary
++
++
++def _jsonable(value):
++    if isinstance(value, Decimal):
++        return str(value)
++    if isinstance(value, datetime):
++        return value.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
++    if isinstance(value, dict):
++        return {k: _jsonable(v) for k, v in value.items()}
++    if isinstance(value, (list, tuple)):
++        return [_jsonable(v) for v in value]
++    return value
++
++
++def summary_to_dict(summary: Summary) -> dict:
++    return _jsonable(asdict(summary))
++
++
++def render_json(summary: Summary) -> str:
++    return json.dumps(summary_to_dict(summary), indent=2, ensure_ascii=False) + "\n"
+\ No newline at end of file
+diff --git a/orders/report/markdown.py b/orders/report/markdown.py
+new file mode 100644
+index 0000000..87825e2
+--- /dev/null
++++ b/orders/report/markdown.py
+@@ -0,0 +1,101 @@
++"""Markdown rendering of a report summary."""
++
++from __future__ import annotations
++
++from ..currency import format_money
++from .calc import _pct, _share
++from .types import Summary
++
++
++def _md_table(headers: list[str], rows: list[list[str]]) -> list[str]:
++    out = ["| " + " | ".join(headers) + " |", "|" + "|".join("---" for _ in headers) + "|"]
++    out += ["| " + " | ".join(r) + " |" for r in rows]
++    return out
++
++
++def _md_overview(s: Summary) -> list[str]:
++    money = lambda v: format_money(v, s.currency)
++    return [
++        f"# Orders report ({s.currency})",
++        "",
++        f"Generated {s.generated_at.strftime('%Y-%m-%d %H:%M')} UTC.",
++        "",
++        *_md_table(
++            ["Orders", "Revenue", "Average order", "Cancelled/refunded", "Repeat customers"],
++            [[
++                str(s.order_count),
++                money(s.revenue),
++                money(s.average_order_value),
++                _pct(s.cancellation_rate),
++                _pct(s.repeat_customer_rate),
++            ]],
++        ),
++    ]
++
++
++def _md_monthly(s: Summary) -> list[str]:
++    rows = [[m.month, str(m.orders), format_money(m.revenue, s.currency)] for m in s.monthly]
++    return ["", "## By month", "", *_md_table(["Month", "Orders", "Revenue"], rows)]
++
++
++def _md_customers(s: Summary) -> list[str]:
++    rows = [[c.name, str(c.orders), format_money(c.revenue, s.currency)] for c in s.top_customers]
++    return ["", "## Top customers", "", *_md_table(["Customer", "Orders", "Revenue"], rows)]
++
++
++def _md_skus(s: Summary) -> list[str]:
++    rows = [[k.name, k.sku, str(k.units), format_money(k.revenue, s.currency)] for k in s.top_skus]
++    return ["", "## Top products", "", *_md_table(["Product", "SKU", "Units", "Revenue"], rows)]
++
++
++def _md_statuses(s: Summary) -> list[str]:
++    rows = [[st.status, str(st.orders), _pct(st.share)] for st in s.statuses]
++    return ["", "## Status", "", *_md_table(["Status", "Orders", "Share"], rows)]
++
++
++def _md_countries(s: Summary) -> list[str]:
++    rows = [
++        [c.name, str(c.orders), format_money(c.revenue, s.currency), format_money(c.tax, s.currency)]
++        for c in s.countries
++    ]
++    return ["", "## By country", "", *_md_table(["Country", "Orders", "Revenue", "Tax"], rows)]
++
++
++def _md_discounts(s: Summary) -> list[str]:
++    if not s.discounts:
++        return ["", "## Discount codes", "", "None used."]
++    rows = [[d.code, str(d.orders), format_money(d.given, s.currency)] for d in s.discounts]
++    return ["", "## Discount codes", "", *_md_table(["Code", "Orders", "Given"], rows)]
++
++
++def _md_shipping(s: Summary) -> list[str]:
++    total = sum(s.shipping_mix.values())
++    rows = [[m, str(n), _pct(_share(n, total))] for m, n in s.shipping_mix.items()]
++    return ["", "## Shipping", "", *_md_table(["Method", "Orders", "Share"], rows)]
++
++
++def _md_open(s: Summary) -> list[str]:
++    if not s.oldest_open:
++        return ["", "## Oldest open orders", "", "None."]
++    rows = [[o.order_id, o.status, str(o.days_open)] for o in s.oldest_open]
++    return ["", "## Oldest open orders", "", *_md_table(["Order", "Status", "Days open"], rows)]
++
++
++MARKDOWN_SECTIONS = (
++    _md_overview,
++    _md_monthly,
++    _md_customers,
++    _md_skus,
++    _md_statuses,
++    _md_countries,
++    _md_discounts,
++    _md_shipping,
++    _md_open,
++)
++
++
++def render_markdown(summary: Summary) -> str:
++    lines: list[str] = []
++    for section in MARKDOWN_SECTIONS:
++        lines.extend(section(summary))
++    return "\n".join(lines) + "\n"
+\ No newline at end of file
+diff --git a/orders/report/text.py b/orders/report/text.py
+new file mode 100644
+index 0000000..e4f02dd
+--- /dev/null
++++ b/orders/report/text.py
+@@ -0,0 +1,122 @@
++"""Plain-text rendering of a report summary."""
++
++from __future__ import annotations
++
++from decimal import Decimal
++
++from ..currency import format_money
++from .calc import _pct, _share
++from .types import Summary
++
++BAR_WIDTH = 30
++
++
++def _bar(value: Decimal, biggest: Decimal) -> str:
++    if biggest <= 0:
++        return ""
++    filled = int((value / biggest) * BAR_WIDTH)
++    return "#" * filled
++
++
++def _text_heading(title: str) -> list[str]:
++    return ["", title, "-" * len(title)]
++
++
++def _text_overview(s: Summary) -> list[str]:
++    money = lambda v: format_money(v, s.currency)
++    return [
++        f"Orders report ({s.currency}), generated {s.generated_at.strftime('%Y-%m-%d %H:%M')} UTC",
++        "",
++        f"Orders:              {s.order_count}",
++        f"Revenue:             {money(s.revenue)}",
++        f"Average order:       {money(s.average_order_value)}",
++        f"Cancelled/refunded:  {_pct(s.cancellation_rate)} of closed orders",
++        f"Repeat customers:    {_pct(s.repeat_customer_rate)}",
++    ]
++
++
++def _text_monthly(s: Summary) -> list[str]:
++    lines = _text_heading("By month")
++    biggest = max((m.revenue for m in s.monthly), default=Decimal("0"))
++    for m in s.monthly:
++        amount = format_money(m.revenue, s.currency)
++        lines.append(f"{m.month}  {m.orders:>3} orders  {amount:>14}  {_bar(m.revenue, biggest)}")
++    return lines
++
++
++def _text_customers(s: Summary) -> list[str]:
++    lines = _text_heading("Top customers")
++    for i, c in enumerate(s.top_customers, 1):
++        amount = format_money(c.revenue, s.currency)
++        lines.append(f"{i}. {c.name:<28} {c.orders:>3} orders  {amount:>14}")
++    return lines
++
++
++def _text_skus(s: Summary) -> list[str]:
++    lines = _text_heading("Top products")
++    for i, k in enumerate(s.top_skus, 1):
++        amount = format_money(k.revenue, s.currency)
++        lines.append(f"{i}. {k.name:<28} {k.units:>4} units  {amount:>14}")
++    return lines
++
++
++def _text_statuses(s: Summary) -> list[str]:
++    lines = _text_heading("Status")
++    for st in s.statuses:
++        lines.append(f"{st.status:<10} {st.orders:>4}  {_pct(st.share):>6}")
++    return lines
++
++
++def _text_countries(s: Summary) -> list[str]:
++    lines = _text_heading("By country")
++    for c in s.countries:
++        revenue = format_money(c.revenue, s.currency)
++        tax = format_money(c.tax, s.currency)
++        lines.append(f"{c.name:<16} {c.orders:>3} orders  {revenue:>14}  tax {tax:>12}")
++    return lines
++
++
++def _text_discounts(s: Summary) -> list[str]:
++    lines = _text_heading("Discount codes")
++    if not s.discounts:
++        return lines + ["none used"]
++    for d in s.discounts:
++        lines.append(f"{d.code:<10} {d.orders:>3} orders  {format_money(d.given, s.currency):>12} off")
++    return lines
++
++
++def _text_shipping(s: Summary) -> list[str]:
++    lines = _text_heading("Shipping")
++    total = sum(s.shipping_mix.values())
++    for method, n in s.shipping_mix.items():
++        lines.append(f"{method:<10} {n:>4}  {_pct(_share(n, total)):>6}")
++    return lines
++
++
++def _text_open(s: Summary) -> list[str]:
++    lines = _text_heading("Oldest open orders")
++    if not s.oldest_open:
++        return lines + ["none"]
++    for o in s.oldest_open:
++        lines.append(f"{o.order_id:<10} {o.status:<8} open {o.days_open} days")
++    return lines
++
++
++TEXT_SECTIONS = (
++    _text_overview,
++    _text_monthly,
++    _text_customers,
++    _text_skus,
++    _text_statuses,
++    _text_countries,
++    _text_discounts,
++    _text_shipping,
++    _text_open,
++)
++
++
++def render_text(summary: Summary) -> str:
++    lines: list[str] = []
++    for section in TEXT_SECTIONS:
++        lines.extend(section(summary))
++    return "\n".join(lines) + "\n"
+\ No newline at end of file
+diff --git a/orders/report/types.py b/orders/report/types.py
+new file mode 100644
+index 0000000..edbcc25
+--- /dev/null
++++ b/orders/report/types.py
+@@ -0,0 +1,79 @@
++"""Result types produced by the report calculations."""
++
++from __future__ import annotations
++
++from dataclasses import dataclass, field
++from datetime import datetime
++from decimal import Decimal
++
++
++@dataclass(frozen=True)
++class MonthlyTotal:
++    month: str
++    orders: int
++    revenue: Decimal
++
++
++@dataclass(frozen=True)
++class CustomerTotal:
++    customer_id: str
++    name: str
++    orders: int
++    revenue: Decimal
++
++
++@dataclass(frozen=True)
++class SkuTotal:
++    sku: str
++    name: str
++    units: int
++    revenue: Decimal
++
++
++@dataclass(frozen=True)
++class StatusCount:
++    status: str
++    orders: int
++    share: Decimal
++
++
++@dataclass(frozen=True)
++class CountryTotal:
++    country: str
++    name: str
++    orders: int
++    revenue: Decimal
++    tax: Decimal
++
++
++@dataclass(frozen=True)
++class DiscountUsage:
++    code: str
++    orders: int
++    given: Decimal
++
++
++@dataclass(frozen=True)
++class OpenOrderAge:
++    order_id: str
++    status: str
++    days_open: int
++
++
++@dataclass
++class Summary:
++    currency: str
++    generated_at: datetime
++    order_count: int
++    revenue: Decimal
++    average_order_value: Decimal
++    cancellation_rate: Decimal
++    repeat_customer_rate: Decimal
++    monthly: list[MonthlyTotal] = field(default_factory=list)
++    top_customers: list[CustomerTotal] = field(default_factory=list)
++    top_skus: list[SkuTotal] = field(default_factory=list)
++    statuses: list[StatusCount] = field(default_factory=list)
++    countries: list[CountryTotal] = field(default_factory=list)
++    discounts: list[DiscountUsage] = field(default_factory=list)
++    shipping_mix: dict[str, int] = field(default_factory=dict)
++    oldest_open: list[OpenOrderAge] = field(default_factory=list)
+\ No newline at end of file

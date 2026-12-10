@@ -1,0 +1,41 @@
+diff --git a/orders/currency.py b/orders/currency.py
+index a103c9e..d808933 100644
+--- a/orders/currency.py
++++ b/orders/currency.py
+@@ -52,6 +52,10 @@ def _group_digits(integer_part: str, currency: str) -> str:
+     return f"{int(integer_part):,}"
+ 
+ 
++def format_money(amount: Decimal, currency: str) -> str:
++    return format_amount(amount, currency)
++
++
+ def format_amount(amount: Decimal, currency: str) -> str:
+     _check(currency)
+     value = quantize(amount, currency)
+diff --git a/orders/query.py b/orders/query.py
+index 010459e..c431197 100644
+--- a/orders/query.py
++++ b/orders/query.py
+@@ -50,7 +50,7 @@ def sort_orders(orders: list[Order], customers: dict[str, Customer], key: str =
+ def paginate(items: list, page: int, per_page: int) -> list:
+     if page < 1 or per_page < 1:
+         raise ValueError("page and per_page start at 1")
+-    start = page * per_page
++    start = (page - 1) * per_page
+     return items[start : start + per_page]
+ 
+ 
+diff --git a/orders/storage.py b/orders/storage.py
+index 08e4710..b88929d 100644
+--- a/orders/storage.py
++++ b/orders/storage.py
+@@ -18,7 +18,7 @@ def _item_from_dict(raw: dict) -> LineItem:
+     return LineItem(
+         sku=raw["sku"],
+         name=raw["name"],
+-        quantity=int(raw["qty"]),
++        quantity=int(raw["quantity"]),
+         unit_price=Decimal(str(raw["unit_price"])),
+     )
+ 

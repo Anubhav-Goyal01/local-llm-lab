@@ -1,0 +1,40 @@
+diff --git a/orders/currency.py b/orders/currency.py
+index 13d7aaf..1965d95 100644
+--- a/orders/currency.py
++++ b/orders/currency.py
+@@ -35,7 +35,10 @@ def convert(amount: Decimal, source: str, target: str) -> Decimal:
+     _check(target)
+     if source == target:
+         return amount
+-    usd = quantize(amount * RATES_TO_USD[source], "USD")
++    # Cross via USD without rounding the intermediate. Rounding the USD leg to
++    # cents first throws away up to half a cent per order (~Rs 0.42 into INR),
++    # and the report sums these, so the total drifts away from the finance sheet.
++    usd = amount * RATES_TO_USD[source]
+     return quantize(usd / RATES_TO_USD[target], target)
+ 
+ 
+diff --git a/tests/test_currency.py b/tests/test_currency.py
+index 1fc9cf2..5a29328 100644
+--- a/tests/test_currency.py
++++ b/tests/test_currency.py
+@@ -21,6 +21,19 @@ class CurrencyTests(unittest.TestCase):
+         self.assertEqual(convert(Decimal("100"), "GBP", "USD"), Decimal("127.00"))
+         self.assertEqual(convert(Decimal("10"), "USD", "USD"), Decimal("10"))
+ 
++    def test_convert_to_usd_rounds_once(self):
++        # The USD report is the control -- converting *into* USD must not move.
++        self.assertEqual(convert(Decimal("17.79"), "GBP", "USD"), Decimal("22.59"))
++        self.assertEqual(convert(Decimal("1234.56"), "INR", "USD"), Decimal("14.81"))
++
++    def test_convert_out_of_usd_rounds_once(self):
++        # Rounding the USD leg to cents before dividing loses up to ~Rs 0.42 per
++        # order. The report sums these, so the INR total drifts off the finance
++        # sheet. 17.79 GBP -> 22.5933 USD -> 1882.775 INR, one rounding only.
++        self.assertEqual(convert(Decimal("17.79"), "GBP", "INR"), Decimal("1882.78"))
++        self.assertEqual(convert(Decimal("100"), "USD", "INR"), Decimal("8333.33"))
++        self.assertNotEqual(convert(Decimal("17.79"), "GBP", "INR"), Decimal("1882.50"))
++
+     def test_unknown(self):
+         with self.assertRaises(UnknownCurrency):
+             convert(Decimal("1"), "USD", "XYZ")

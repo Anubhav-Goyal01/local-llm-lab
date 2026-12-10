@@ -1,0 +1,33 @@
+diff --git a/orders/currency.py b/orders/currency.py
+index 13d7aaf..86a33a9 100644
+--- a/orders/currency.py
++++ b/orders/currency.py
+@@ -35,7 +35,10 @@ def convert(amount: Decimal, source: str, target: str) -> Decimal:
+     _check(target)
+     if source == target:
+         return amount
+-    usd = quantize(amount * RATES_TO_USD[source], "USD")
++    # Round only once, in the target currency. Quantizing the intermediate
++    # USD value would double-round and drift from the finance sheet's
++    # single-step conversion (total * rate_src / rate_tgt).
++    usd = amount * RATES_TO_USD[source]
+     return quantize(usd / RATES_TO_USD[target], target)
+ 
+ 
+diff --git a/tests/test_currency.py b/tests/test_currency.py
+index 1fc9cf2..7fded4d 100644
+--- a/tests/test_currency.py
++++ b/tests/test_currency.py
+@@ -21,6 +21,12 @@ class CurrencyTests(unittest.TestCase):
+         self.assertEqual(convert(Decimal("100"), "GBP", "USD"), Decimal("127.00"))
+         self.assertEqual(convert(Decimal("10"), "USD", "USD"), Decimal("10"))
+ 
++    def test_convert_rounds_once_in_target_currency(self):
++        # Matches the finance sheet: total * rate_src / rate_tgt, rounded
++        # once. No intermediate rounding through USD.
++        self.assertEqual(convert(Decimal("14.67"), "GBP", "INR"), Decimal("1552.58"))
++        self.assertEqual(convert(Decimal("3960"), "JPY", "INR"), Decimal("2211.00"))
++
+     def test_unknown(self):
+         with self.assertRaises(UnknownCurrency):
+             convert(Decimal("1"), "USD", "XYZ")

@@ -1,0 +1,67 @@
+diff --git a/orders/timeutil.py b/orders/timeutil.py
+index 4383f16..afa762c 100644
+--- a/orders/timeutil.py
++++ b/orders/timeutil.py
+@@ -38,7 +38,7 @@ def to_local(dt: datetime, tz_name: str) -> datetime:
+ 
+ def local_date(dt: datetime, tz_name: str) -> date:
+     """The calendar date of `dt` as seen in `tz_name`."""
+-    return dt.astimezone(UTC).replace(tzinfo=ZoneInfo(tz_name)).date()
++    return dt.astimezone(ZoneInfo(tz_name)).date()
+ 
+ 
+ def month_key(dt: datetime) -> str:
+diff --git a/tests/test_timeutil.py b/tests/test_timeutil.py
+index 9849fc6..5ed8643 100644
+--- a/tests/test_timeutil.py
++++ b/tests/test_timeutil.py
+@@ -1,7 +1,15 @@
+ import unittest
+ from datetime import date, datetime, timezone
+ 
+-from orders.timeutil import add_business_days, days_between, format_timestamp, month_key, parse_date, parse_timestamp
++from orders.timeutil import (
++    add_business_days,
++    days_between,
++    format_timestamp,
++    local_date,
++    month_key,
++    parse_date,
++    parse_timestamp,
++)
+ 
+ 
+ class TimeutilTests(unittest.TestCase):
+@@ -26,6 +34,32 @@ class TimeutilTests(unittest.TestCase):
+     def test_month_key(self):
+         self.assertEqual(month_key(datetime(2026, 3, 31, 12, tzinfo=timezone.utc)), "2026-03")
+ 
++    def test_local_date_positive_offset_rolls_to_next_day(self):
++        # Asia/Kolkata is UTC+5:30, so 23:18Z is already the following day locally.
++        dt = parse_timestamp("2026-01-10T23:18:00Z")
++        self.assertEqual(local_date(dt, "Asia/Kolkata"), date(2026, 1, 11))
++
++    def test_local_date_negative_offset_rolls_to_previous_day(self):
++        # America/Los_Angeles is UTC-8 in January.
++        dt = parse_timestamp("2026-01-06T07:21:00Z")
++        self.assertEqual(local_date(dt, "America/Los_Angeles"), date(2026, 1, 5))
++
++    def test_local_date_unchanged_when_same_calendar_day(self):
++        dt = parse_timestamp("2026-03-04T10:30:00Z")
++        self.assertEqual(local_date(dt, "Asia/Kolkata"), date(2026, 3, 4))
++        self.assertEqual(local_date(dt, "UTC"), date(2026, 3, 4))
++
++    def test_local_date_handles_dst(self):
++        # New York is UTC-5 before the March 2026 spring-forward, UTC-4 after.
++        before = parse_timestamp("2026-03-06T04:30:00Z")
++        after = parse_timestamp("2026-03-09T03:30:00Z")
++        self.assertEqual(local_date(before, "America/New_York"), date(2026, 3, 5))
++        self.assertEqual(local_date(after, "America/New_York"), date(2026, 3, 8))
++
++    def test_local_date_accepts_non_utc_input(self):
++        aware = parse_timestamp("2026-01-11T05:00:00+09:00")  # 2026-01-10T20:00Z
++        self.assertEqual(local_date(aware, "Asia/Kolkata"), date(2026, 1, 11))
++
+     def test_business_days_skip_weekend(self):
+         self.assertEqual(add_business_days(date(2026, 3, 6), 1), date(2026, 3, 9))
+         self.assertEqual(add_business_days(date(2026, 3, 2), 5), date(2026, 3, 9))

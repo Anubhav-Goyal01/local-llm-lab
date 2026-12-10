@@ -1,0 +1,37 @@
+diff --git a/orders/customers.py b/orders/customers.py
+index 54ad39b..be3e128 100644
+--- a/orders/customers.py
++++ b/orders/customers.py
+@@ -28,12 +28,8 @@ def order_counts(orders: list[Order]) -> Counter:
+ 
+ 
+ def repeat_customers(orders: list[Order], minimum: int = 2) -> list[str]:
+-    repeat: list[str] = []
+-    for order in orders:
+-        placed = sum(1 for other in orders if other.customer_id == order.customer_id)
+-        if placed >= minimum and order.customer_id not in repeat:
+-            repeat.append(order.customer_id)
+-    return sorted(repeat)
++    counts: Counter = Counter(o.customer_id for o in orders)
++    return sorted(cid for cid, n in counts.items() if n >= minimum)
+ 
+ 
+ def find_customer(customers: dict[str, Customer], query: str) -> list[Customer]:
+diff --git a/orders/report.py b/orders/report.py
+index ddff01c..ebb1f07 100644
+--- a/orders/report.py
++++ b/orders/report.py
+@@ -146,10 +146,9 @@ def top_customers(
+         customer = customers[order.customer_id]
+         counts[customer.id] += 1
+         revenue[customer.id] += _order_value(order, customer, currency)
+-    ranked = sorted(
+-        revenue,
+-        key=lambda cid: (-total_revenue([o for o in orders if o.customer_id == cid], customers, currency), cid),
+-    )[:limit]
++    # `revenue[cid]` already holds each customer's converted revenue; ranking
++    # on it avoids re-scanning the full order list per customer (O(customers*orders)).
++    ranked = sorted(revenue, key=lambda cid: (-revenue[cid], cid))[:limit]
+     return [
+         CustomerTotal(cid, display_name(customers[cid]), counts[cid], revenue[cid])
+         for cid in ranked

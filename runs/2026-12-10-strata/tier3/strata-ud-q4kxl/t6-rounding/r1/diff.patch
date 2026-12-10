@@ -1,0 +1,61 @@
+diff --git a/orders/currency.py b/orders/currency.py
+index 13d7aaf..49d859d 100644
+--- a/orders/currency.py
++++ b/orders/currency.py
+@@ -31,12 +31,17 @@ def quantize(amount: Decimal, currency: str) -> Decimal:
+ 
+ 
+ def convert(amount: Decimal, source: str, target: str) -> Decimal:
++    """Convert via the USD pivot, rounding only once — at the end.
++
++    Rounding the intermediate USD value would bake a display-precision loss
++    into every downstream calculation; the cross rate is applied in one step
++    and the result is quantized a single time, in the target currency.
++    """
+     _check(source)
+     _check(target)
+     if source == target:
+-        return amount
+-    usd = quantize(amount * RATES_TO_USD[source], "USD")
+-    return quantize(usd / RATES_TO_USD[target], target)
++        return quantize(amount, target)
++    return quantize(amount * RATES_TO_USD[source] / RATES_TO_USD[target], target)
+ 
+ 
+ def _group_digits(integer_part: str, currency: str) -> str:
+diff --git a/tests/test_currency.py b/tests/test_currency.py
+index 1fc9cf2..4696b30 100644
+--- a/tests/test_currency.py
++++ b/tests/test_currency.py
+@@ -1,7 +1,7 @@
+ import unittest
+ from decimal import Decimal
+ 
+-from orders.currency import UnknownCurrency, convert, format_money
++from orders.currency import RATES_TO_USD, UnknownCurrency, convert, format_money, quantize
+ 
+ 
+ class CurrencyTests(unittest.TestCase):
+@@ -21,6 +21,22 @@ class CurrencyTests(unittest.TestCase):
+         self.assertEqual(convert(Decimal("100"), "GBP", "USD"), Decimal("127.00"))
+         self.assertEqual(convert(Decimal("10"), "USD", "USD"), Decimal("10"))
+ 
++    def test_convert_does_not_round_the_usd_pivot(self):
++        # 14.67 GBP -> 18.6309 USD -> 1552.575 INR. Rounding the intermediate
++        # USD value to cents first gives 1552.50, which drifts from the
++        # spreadsheet once summed over many orders.
++        self.assertEqual(convert(Decimal("14.67"), "GBP", "INR"), Decimal("1552.58"))
++
++    def test_convert_matches_single_step_cross_rate(self):
++        for source in RATES_TO_USD:
++            for target in RATES_TO_USD:
++                self.assertEqual(
++                    convert(Decimal("1234.56"), source, target),
++                    quantize(
++                        Decimal("1234.56") * RATES_TO_USD[source] / RATES_TO_USD[target], target
++                    ),
++                )
++
+     def test_unknown(self):
+         with self.assertRaises(UnknownCurrency):
+             convert(Decimal("1"), "USD", "XYZ")

@@ -1,0 +1,47 @@
+{
+  "label": "strata-ud-q4kxl",
+  "base": "http://localhost:8080",
+  "model": "qwen4-35b-a3b-ud-q4_k_xl",
+  "extra": {},
+  "cold": {
+    "ttft_s": 2.88,
+    "total_s": 8.43,
+    "prompt_tokens": 2034,
+    "completion_tokens": 500,
+    "prefill_tps": 705.9,
+    "decode_tps": 90.0
+  },
+  "warm": [
+    {
+      "ttft_s": 1.28,
+      "total_s": 6.76,
+      "prompt_tokens": 2034,
+      "completion_tokens": 500,
+      "prefill_tps": 1589.3,
+      "decode_tps": 91.1
+    },
+    {
+      "ttft_s": 1.27,
+      "total_s": 6.53,
+      "prompt_tokens": 2034,
+      "completion_tokens": 500,
+      "prefill_tps": 1596.5,
+      "decode_tps": 95.0
+    },
+    {
+      "ttft_s": 1.28,
+      "total_s": 6.72,
+      "prompt_tokens": 2034,
+      "completion_tokens": 500,
+      "prefill_tps": 1594.2,
+      "decode_tps": 91.7
+    }
+  ],
+  "median": {
+    "ttft_s": 1.28,
+    "prefill_tps": 1594.2,
+    "decode_tps": 91.7,
+    "completion_tokens": 500
+  },
+  "ok": true
+}

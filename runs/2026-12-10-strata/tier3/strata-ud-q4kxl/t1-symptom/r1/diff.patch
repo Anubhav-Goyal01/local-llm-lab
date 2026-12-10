@@ -1,0 +1,60 @@
+diff --git a/orders/timeutil.py b/orders/timeutil.py
+index 4383f16..ebe113c 100644
+--- a/orders/timeutil.py
++++ b/orders/timeutil.py
+@@ -38,7 +38,7 @@ def to_local(dt: datetime, tz_name: str) -> datetime:
+ 
+ def local_date(dt: datetime, tz_name: str) -> date:
+     """The calendar date of `dt` as seen in `tz_name`."""
+-    return dt.astimezone(UTC).replace(tzinfo=ZoneInfo(tz_name)).date()
++    return to_local(dt, tz_name).date()
+ 
+ 
+ def month_key(dt: datetime) -> str:
+diff --git a/tests/test_timeutil.py b/tests/test_timeutil.py
+index 9849fc6..5896308 100644
+--- a/tests/test_timeutil.py
++++ b/tests/test_timeutil.py
+@@ -1,7 +1,17 @@
+ import unittest
+ from datetime import date, datetime, timezone
++from zoneinfo import ZoneInfo
+ 
+-from orders.timeutil import add_business_days, days_between, format_timestamp, month_key, parse_date, parse_timestamp
++from orders.timeutil import (
++    add_business_days,
++    days_between,
++    format_timestamp,
++    local_date,
++    month_key,
++    parse_date,
++    parse_timestamp,
++    to_local,
++)
+ 
+ 
+ class TimeutilTests(unittest.TestCase):
+@@ -35,3 +45,23 @@ class TimeutilTests(unittest.TestCase):
+         b = datetime(2026, 1, 11, 5, tzinfo=timezone.utc)
+         self.assertEqual(days_between(a, b), 10)
+         self.assertEqual(days_between(b, a), 10)
++
++    def test_local_date_rolls_forward_past_midnight_utc(self):
++        # 2026-01-09T19:49Z is 2026-01-10 01:19 in Kolkata, so the customer's
++        # own date is the 10th, not the 9th the UTC clock says.
++        dt = parse_timestamp("2026-01-09T19:49:00Z")
++        self.assertEqual(local_date(dt, "Asia/Kolkata"), date(2026, 1, 10))
++
++    def test_local_date_rolls_back_behind_utc(self):
++        # Zones behind UTC move the other way: 2026-01-05T05:00Z is still
++        # 2026-01-04 21:00 in Los Angeles.
++        dt = parse_timestamp("2026-01-05T05:00:00Z")
++        self.assertEqual(local_date(dt, "America/Los_Angeles"), date(2026, 1, 4))
++
++    def test_local_date_matches_the_wall_clock_it_shows(self):
++        # The date must be the calendar day of the converted instant, so it has
++        # to agree with to_local() rather than just relabelling the UTC clock.
++        for tz in ("Asia/Kolkata", "America/Los_Angeles", "Europe/Berlin", "UTC"):
++            with self.subTest(tz=tz):
++                dt = parse_timestamp("2026-03-31T23:30:00Z")
++                self.assertEqual(local_date(dt, tz), to_local(dt, tz).date())

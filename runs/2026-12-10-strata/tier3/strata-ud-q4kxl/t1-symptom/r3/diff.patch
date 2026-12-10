@@ -1,0 +1,66 @@
+diff --git a/orders/timeutil.py b/orders/timeutil.py
+index 4383f16..afa762c 100644
+--- a/orders/timeutil.py
++++ b/orders/timeutil.py
+@@ -38,7 +38,7 @@ def to_local(dt: datetime, tz_name: str) -> datetime:
+ 
+ def local_date(dt: datetime, tz_name: str) -> date:
+     """The calendar date of `dt` as seen in `tz_name`."""
+-    return dt.astimezone(UTC).replace(tzinfo=ZoneInfo(tz_name)).date()
++    return dt.astimezone(ZoneInfo(tz_name)).date()
+ 
+ 
+ def month_key(dt: datetime) -> str:
+diff --git a/tests/test_timeutil.py b/tests/test_timeutil.py
+index 9849fc6..8514a65 100644
+--- a/tests/test_timeutil.py
++++ b/tests/test_timeutil.py
+@@ -1,7 +1,15 @@
+ import unittest
+ from datetime import date, datetime, timezone
+ 
+-from orders.timeutil import add_business_days, days_between, format_timestamp, month_key, parse_date, parse_timestamp
++from orders.timeutil import (
++    add_business_days,
++    days_between,
++    format_timestamp,
++    local_date,
++    month_key,
++    parse_date,
++    parse_timestamp,
++)
+ 
+ 
+ class TimeutilTests(unittest.TestCase):
+@@ -35,3 +43,31 @@ class TimeutilTests(unittest.TestCase):
+         b = datetime(2026, 1, 11, 5, tzinfo=timezone.utc)
+         self.assertEqual(days_between(a, b), 10)
+         self.assertEqual(days_between(b, a), 10)
++
++    def test_local_date_ist_evening_order_rolls_to_next_day(self):
++        # 20:00 UTC on Dec 9 is 01:30 IST on Dec 10; the customer-placed
++        # date must be Dec 10, not the UTC date.
++        dt = parse_timestamp("2026-12-09T20:00:00Z")
++        self.assertEqual(local_date(dt, "Asia/Kolkata"), date(2026, 12, 10))
++
++    def test_local_date_ist_morning_order_same_day(self):
++        # 03:00 UTC on Dec 10 is 08:30 IST on Dec 10.
++        dt = parse_timestamp("2026-12-10T03:00:00Z")
++        self.assertEqual(local_date(dt, "Asia/Kolkata"), date(2026, 12, 10))
++
++    def test_local_date_us_west_evening_order_stays_same_day(self):
++        # 20:00 UTC on Dec 9 is 12:00 PST on Dec 9.
++        dt = parse_timestamp("2026-12-09T20:00:00Z")
++        self.assertEqual(local_date(dt, "America/Los_Angeles"), date(2026, 12, 9))
++
++    def test_local_date_us_east_evening_order_stays_same_day(self):
++        # 02:00 UTC on Dec 10 is 21:00 EST on Dec 9.
++        dt = parse_timestamp("2026-12-10T02:00:00Z")
++        self.assertEqual(local_date(dt, "America/New_York"), date(2026, 12, 9))
++
++    def test_local_date_handles_non_utc_input(self):
++        # Same instant expressed with an offset must give the same local date.
++        dt = parse_timestamp("2026-12-09T20:00:00Z")
++        self.assertEqual(local_date(dt, "Asia/Kolkata"), date(2026, 12, 10))
++        dt2 = datetime.fromisoformat("2026-12-10T01:30:00+05:30")
++        self.assertEqual(local_date(dt2, "Asia/Kolkata"), date(2026, 12, 10))

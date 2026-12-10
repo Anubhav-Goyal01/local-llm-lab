@@ -1,0 +1,1 @@
+{"task": "t6-rounding", "pass": false, "checks": {"suite": true, "reports_match_finance": false, "convert_fixed_at_source": false, "rates_unchanged": true}}

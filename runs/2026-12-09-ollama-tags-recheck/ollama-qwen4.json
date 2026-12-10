@@ -1,0 +1,47 @@
+{
+  "label": "ollama-qwen4",
+  "base": "http://localhost:11434",
+  "model": "qwen4",
+  "extra": {},
+  "cold": {
+    "ttft_s": 8.46,
+    "total_s": 16.86,
+    "prompt_tokens": 2034,
+    "completion_tokens": 500,
+    "prefill_tps": 240.5,
+    "decode_tps": 59.4
+  },
+  "warm": [
+    {
+      "ttft_s": 1.56,
+      "total_s": 12.07,
+      "prompt_tokens": 2034,
+      "completion_tokens": 500,
+      "prefill_tps": 1303.1,
+      "decode_tps": 47.5
+    },
+    {
+      "ttft_s": 1.55,
+      "total_s": 10.74,
+      "prompt_tokens": 2034,
+      "completion_tokens": 500,
+      "prefill_tps": 1310.5,
+      "decode_tps": 54.3
+    },
+    {
+      "ttft_s": 1.4,
+      "total_s": 10.24,
+      "prompt_tokens": 2034,
+      "completion_tokens": 500,
+      "prefill_tps": 1451.8,
+      "decode_tps": 56.4
+    }
+  ],
+  "median": {
+    "ttft_s": 1.55,
+    "prefill_tps": 1310.5,
+    "decode_tps": 54.3,
+    "completion_tokens": 500
+  },
+  "ok": true
+}

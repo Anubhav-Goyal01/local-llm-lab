@@ -1,0 +1,33 @@
+# after-strata  2026-12-10 02:21:00
+
+## disk
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1s1   926Gi    13Gi   350Gi     4%    487k  3.7G    0%   /
+/dev/disk3s5     926Gi   533Gi   350Gi    61%    4.2M  3.7G    0%   /System/Volumes/Data
+
+## memory
+Pages free: 801791 
+Pages active: 342683 
+Pages inactive: 1561912 
+Pages wired down: 272481 
+System-wide memory free percentage: 86%
+
+## swap
+total = 6144.00M  used = 4893.12M  free = 1250.88M  (encrypted)
+
+## gpu wired limit
+0
+
+## model dirs
+ 85G	/Users/anubhavgoyal/.ollama/models
+197G	/Users/anubhavgoyal/.cache/huggingface
+ 39G	/Users/anubhavgoyal/.omlx
+
+## brew
+llama.cpp 1.1.1
+ollama 0.40.21
+uv 0.13.13
+
+## casks
+lm-studio 0.4.30,2
+unsloth 0.1.929-beta

@@ -1,0 +1,1 @@
+{"task": "t7-format", "pass": false, "checks": {"suite": true, "data_file_is_v2": false, "data_values_exact": false, "views_unchanged": true, "reads_old_format": true, "saves_v2_round_trip": false}}

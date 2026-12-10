@@ -1,0 +1,67 @@
+diff --git a/orders/timeutil.py b/orders/timeutil.py
+index 4383f16..ebe113c 100644
+--- a/orders/timeutil.py
++++ b/orders/timeutil.py
+@@ -38,7 +38,7 @@ def to_local(dt: datetime, tz_name: str) -> datetime:
+ 
+ def local_date(dt: datetime, tz_name: str) -> date:
+     """The calendar date of `dt` as seen in `tz_name`."""
+-    return dt.astimezone(UTC).replace(tzinfo=ZoneInfo(tz_name)).date()
++    return to_local(dt, tz_name).date()
+ 
+ 
+ def month_key(dt: datetime) -> str:
+diff --git a/tests/test_timeutil.py b/tests/test_timeutil.py
+index 9849fc6..83a3490 100644
+--- a/tests/test_timeutil.py
++++ b/tests/test_timeutil.py
+@@ -1,7 +1,16 @@
+ import unittest
+ from datetime import date, datetime, timezone
+ 
+-from orders.timeutil import add_business_days, days_between, format_timestamp, month_key, parse_date, parse_timestamp
++from orders.timeutil import (
++    add_business_days,
++    days_between,
++    format_timestamp,
++    local_date,
++    month_key,
++    parse_date,
++    parse_timestamp,
++    to_local,
++)
+ 
+ 
+ class TimeutilTests(unittest.TestCase):
+@@ -30,6 +39,31 @@ class TimeutilTests(unittest.TestCase):
+         self.assertEqual(add_business_days(date(2026, 3, 6), 1), date(2026, 3, 9))
+         self.assertEqual(add_business_days(date(2026, 3, 2), 5), date(2026, 3, 9))
+ 
++    def test_local_date_uses_customer_timezone(self):
++        # 2026-01-03T20:30Z is 2026-01-04 02:00 in Asia/Kolkata (+05:30):
++        # the local date must be Jan 4, not the UTC date Jan 3.
++        dt = parse_timestamp("2026-01-03T20:30:00Z")
++        self.assertEqual(local_date(dt, "Asia/Kolkata"), date(2026, 1, 4))
++
++    def test_local_date_negative_offset(self):
++        # 2026-02-11T03:00Z is 2026-02-10 22:00 in America/New_York:
++        # the local date must be Feb 10, not the UTC date Feb 11.
++        dt = parse_timestamp("2026-02-11T03:00:00Z")
++        self.assertEqual(local_date(dt, "America/New_York"), date(2026, 2, 10))
++
++    def test_local_date_same_day(self):
++        dt = parse_timestamp("2026-02-10T15:00:00Z")
++        self.assertEqual(local_date(dt, "America/New_York"), date(2026, 2, 10))
++        self.assertEqual(local_date(dt, "Asia/Kolkata"), date(2026, 2, 10))
++
++    def test_to_local_converts_instant(self):
++        dt = parse_timestamp("2026-01-03T20:30:00Z")
++        local = to_local(dt, "Asia/Kolkata")
++        self.assertEqual(local.hour, 2)
++        self.assertEqual(local.day, 4)
++        # same instant, just re-expressed in the customer's zone
++        self.assertEqual(local.astimezone(dt.tzinfo), dt)
++
+     def test_days_between(self):
+         a = datetime(2026, 1, 1, tzinfo=timezone.utc)
+         b = datetime(2026, 1, 11, 5, tzinfo=timezone.utc)

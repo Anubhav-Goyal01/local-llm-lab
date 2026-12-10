@@ -1,0 +1,37 @@
+diff --git a/orders/currency.py b/orders/currency.py
+index 13d7aaf..1dd9653 100644
+--- a/orders/currency.py
++++ b/orders/currency.py
+@@ -35,8 +35,12 @@ def convert(amount: Decimal, source: str, target: str) -> Decimal:
+     _check(target)
+     if source == target:
+         return amount
+-    usd = quantize(amount * RATES_TO_USD[source], "USD")
+-    return quantize(usd / RATES_TO_USD[target], target)
++    # Convert in one step: amount * rate(source) / rate(target), rounded once
++    # to the target currency. Rounding the intermediate USD value to cents
++    # first would lose up to half a cent per order, and dividing by a small
++    # rate (e.g. INR's 0.012) amplifies that loss ~83x in the converted
++    # total, so report sums would drift from the finance sheet.
++    return quantize(amount * RATES_TO_USD[source] / RATES_TO_USD[target], target)
+ 
+ 
+ def _group_digits(integer_part: str, currency: str) -> str:
+diff --git a/tests/test_currency.py b/tests/test_currency.py
+index 1fc9cf2..4b39380 100644
+--- a/tests/test_currency.py
++++ b/tests/test_currency.py
+@@ -21,6 +21,13 @@ class CurrencyTests(unittest.TestCase):
+         self.assertEqual(convert(Decimal("100"), "GBP", "USD"), Decimal("127.00"))
+         self.assertEqual(convert(Decimal("10"), "USD", "USD"), Decimal("10"))
+ 
++    def test_convert_rounds_once_to_target(self):
++        # Conversion must be a single step: amount * rate(source) / rate(target),
++        # rounded once to the target. An intermediate round to USD cents would
++        # be amplified when dividing by a small rate (INR: 0.012).
++        self.assertEqual(convert(Decimal("3960"), "JPY", "INR"), Decimal("2211.00"))
++        self.assertEqual(convert(Decimal("14.67"), "GBP", "INR"), Decimal("1552.58"))
++
+     def test_unknown(self):
+         with self.assertRaises(UnknownCurrency):
+             convert(Decimal("1"), "USD", "XYZ")

@@ -1,0 +1,62 @@
+diff --git a/orders/currency.py b/orders/currency.py
+index 13d7aaf..480bb29 100644
+--- a/orders/currency.py
++++ b/orders/currency.py
+@@ -35,7 +35,12 @@ def convert(amount: Decimal, source: str, target: str) -> Decimal:
+     _check(target)
+     if source == target:
+         return amount
+-    usd = quantize(amount * RATES_TO_USD[source], "USD")
++    # Convert in one step and round once, at the end. Rounding the intermediate
++    # USD figure to cents first loses real money: the discarded sub-cent is
++    # magnified by 1/rate[target] on the way out (a half-cent becomes ~42 paise
++    # for INR). It also hides the error for USD reports, where the target rate
++    # is 1 and the intermediate rounding happens to be the final one.
++    usd = amount * RATES_TO_USD[source]
+     return quantize(usd / RATES_TO_USD[target], target)
+ 
+ 
+diff --git a/tests/test_currency.py b/tests/test_currency.py
+index 1fc9cf2..26b871a 100644
+--- a/tests/test_currency.py
++++ b/tests/test_currency.py
+@@ -1,7 +1,7 @@
+ import unittest
+ from decimal import Decimal
+ 
+-from orders.currency import UnknownCurrency, convert, format_money
++from orders.currency import RATES_TO_USD, UnknownCurrency, convert, format_money, quantize
+ 
+ 
+ class CurrencyTests(unittest.TestCase):
+@@ -21,6 +21,30 @@ class CurrencyTests(unittest.TestCase):
+         self.assertEqual(convert(Decimal("100"), "GBP", "USD"), Decimal("127.00"))
+         self.assertEqual(convert(Decimal("10"), "USD", "USD"), Decimal("10"))
+ 
++    def test_convert_rounds_once(self):
++        # Regression: rounding the intermediate USD figure to cents before
++        # dividing by the target rate loses money. 17.79 GBP * 1.27 = 22.5933,
++        # which rounds to 22.59; 22.59 / 0.012 is 1882.50, but the correct
++        # single-rounding answer is 22.5933 / 0.012 = 1882.775 -> 1882.78.
++        self.assertEqual(convert(Decimal("17.79"), "GBP", "INR"), Decimal("1882.78"))
++
++    def test_convert_matches_direct_conversion(self):
++        # Any conversion must equal the direct rate math, rounded once. This is
++        # what finance's spreadsheet does, and what USD reports always got right
++        # because the USD rate is 1 and no second rounding can diverge.
++        cases = [
++            (Decimal("17.79"), "GBP", "INR"),
++            (Decimal("1234.56"), "EUR", "INR"),
++            (Decimal("20790"), "JPY", "INR"),
++            (Decimal("996.00"), "INR", "GBP"),
++            (Decimal("42.42"), "INR", "EUR"),
++            (Decimal("22.5933"), "GBP", "USD"),
++        ]
++        for amount, source, target in cases:
++            with self.subTest(source=source, target=target):
++                raw = amount * RATES_TO_USD[source] / RATES_TO_USD[target]
++                self.assertEqual(convert(amount, source, target), quantize(raw, target))
++
+     def test_unknown(self):
+         with self.assertRaises(UnknownCurrency):
+             convert(Decimal("1"), "USD", "XYZ")
